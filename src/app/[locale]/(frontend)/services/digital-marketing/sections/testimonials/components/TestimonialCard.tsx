@@ -1,6 +1,9 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { TestimonialItem } from "../data/testimonialsData";
+import { animateCardTilt } from "@/lib/animations/gsap";
 
 interface TestimonialCardProps {
   item: TestimonialItem;
@@ -8,7 +11,7 @@ interface TestimonialCardProps {
 
 /**
  * StarRating Component
- * 
+ *
  * 5 Stars with #FE724C color matching Figma specs
  */
 const StarRating: React.FC<{ rating: number }> = ({ rating = 5 }) => (
@@ -29,7 +32,7 @@ const StarRating: React.FC<{ rating: number }> = ({ rating = 5 }) => (
 
 /**
  * TestimonialCard Component
- * 
+ *
  * Strict Figma Pixel-Perfect Card Specs:
  * - Width: 410px, border-radius: 10px, background: #FFFFFF
  * - Normal Cards: border: 1px solid #E1E1E1
@@ -38,15 +41,20 @@ const StarRating: React.FC<{ rating: number }> = ({ rating = 5 }) => (
  * - Stars: 5x 20px #FE724C
  * - Tagline / Content: 18px Manrope Regular, line-height 27px, color #495162
  * - Profile: 50x50 Avatar circle, Name: 16px Manrope Bold #092856, Role: 14px Manrope Regular #495162
+ * - Tactile 3D hover tilt via GSAP `animateCardTilt`
  */
 export const TestimonialCard: React.FC<TestimonialCardProps> = ({ item }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!cardRef.current) return;
+    return animateCardTilt(cardRef.current, { maxTilt: 3.5, scale: 1.01 });
+  }, []);
+
   return (
     <div
-      className={`w-full max-w-[410px] rounded-[10px] bg-white p-7 sm:p-[30px_35px] flex flex-col justify-between transition-all duration-300 ${
-        item.isFeatured
-          ? "shadow-[0px_10px_80px_rgba(30,96,221,0.12)] border border-transparent"
-          : "border border-solid border-[#E1E1E1] shadow-none hover:shadow-sm"
-      }`}
+      ref={cardRef}
+      className="w-full max-w-[410px] rounded-[10px] bg-white p-7 sm:p-[30px_35px] flex flex-col justify-between border border-solid border-[#E1E1E1] shadow-none transition-all duration-300 cursor-pointer hover:border-transparent hover:shadow-[0px_10px_80px_rgba(30,96,221,0.12)]"
     >
       <div className="flex flex-col gap-5 sm:gap-[25px]">
         {/* Star Rating */}

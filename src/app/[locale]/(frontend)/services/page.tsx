@@ -40,7 +40,7 @@ export async function generateMetadata({
  */
 export default function ServicesPage() {
   return (
-    <BaseLayout footerVariant="secondary">
+    <BaseLayout footerVariant="default">
       <PageContent />
     </BaseLayout>
   );

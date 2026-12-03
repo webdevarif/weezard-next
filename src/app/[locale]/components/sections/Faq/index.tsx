@@ -100,10 +100,10 @@ const Faq = ({
                             key={`faq-${activeCategoryIndex}-${index}`}
                             value={`item-${index + 1}`}
                             className={cn(
-                                'group overflow-hidden border border-[#E5E7EB] p-[18px] sm:p-[22px] lg:p-[24px] !rounded-[12px] sm:!rounded-[14px] bg-background transition-all duration-200',
+                                'group overflow-hidden !border border-solid !border-[#CECECE] p-[16px] sm:p-[20px] lg:p-[24px] !rounded-[10px] lg:!rounded-[14px] bg-white transition-all duration-200',
                                 data.variant === 'center' || data.variant === 'double' 
-                                    ? 'data-[state=open]:bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] data-[state=open]:text-white data-[state=open]:border-transparent shadow-[0_2px_10px_rgba(0,0,0,0.03)]' 
-                                    : 'data-[state=open]:bg-navy data-[state=open]:text-navy-foreground'
+                                    ? 'data-[state=open]:bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] data-[state=open]:text-white data-[state=open]:!border-transparent shadow-[0_2px_10px_rgba(0,0,0,0.03)]' 
+                                    : 'data-[state=open]:bg-navy data-[state=open]:text-navy-foreground data-[state=open]:!border-transparent'
                             )}
                             >
                             <AccordionTrigger 
@@ -143,7 +143,7 @@ const Faq = ({
                                 <span className="text-left font-semibold">{item.title}</span>
                                 </div>
                             </AccordionTrigger>
-                            <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[6px]", data.variant !== "center" && data.variant !== "double" && "ps-[45px] lg:ps-[50px]")}>
+                            <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[4px]", data.variant !== "center" && data.variant !== "double" && "ps-[42px] lg:ps-[52px]")}>
                                 <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-normal font-dm-sans leading-[1.65] text-secondary group-data-[state=open]:text-white/90">
                                     {item.content}
                                 </p>

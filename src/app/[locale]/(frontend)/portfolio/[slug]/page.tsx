@@ -4,36 +4,37 @@ import { PageContent } from "./PageContent";
 import { BaseLayout } from "@/app/layouts/BaseLayout";
 
 interface CaseStudiesSinglePageProps {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 /**
- * Generate metadata for the services page
+ * Generate metadata for the case study single page
  */
 export async function generateMetadata({
   params,
 }: CaseStudiesSinglePageProps): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale, slug } = await params;
 
   return generatePageMetadata(
     {
-      title: "Case Studies Single Page",
-      description: "Explore our professional services and solutions",
-      path: "/services",
-      keywords: ["services", "solutions", "professional"],
+      title: "Finance Management App — Case Study",
+      description:
+        "Explore how Weezard designed and developed the Finance Management App case study.",
+      path: `/portfolio/${slug}`,
+      keywords: ["case study", "portfolio", "fintech", "app development"],
     },
     locale
   );
 }
 
 /**
- * Services Page
- * 
- * Route: /[locale]/services
+ * Portfolio Case Study Single Page
+ *
+ * Route: /[locale]/portfolio/[slug]
  */
 export default function CaseStudiesSinglePage() {
   return (
-      <BaseLayout footerVariant="secondary">
+      <BaseLayout footerVariant="default">
         <PageContent />
       </BaseLayout>
     );

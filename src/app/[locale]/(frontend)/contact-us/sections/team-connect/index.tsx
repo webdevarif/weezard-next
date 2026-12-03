@@ -1,0 +1,105 @@
+/**
+ * TeamConnectSection Container
+ *
+ * Implements Figma node 65068:12397 pairing the TeamInfoCard on the left with
+ * the smiling Weezard team photograph on the right. Animated with GSAP text
+ * reveal, card tilt, and subtle image parallax.
+ */
+
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import {
+  gsap,
+  animateTextReveal,
+  animateParallax,
+  animateCardTilt,
+} from "@/lib/animations/gsap";
+import TeamBanner from "./assets/team-banner.webp";
+import { TeamInfoCard } from "./components/TeamInfoCard";
+
+/**
+ * Who Will You Talk With Section
+ */
+export default function TeamConnectSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+
+    const ctx = gsap.context(() => {
+      if (titleRef.current) {
+        animateTextReveal(titleRef.current, {
+          duration: 0.85,
+          y: 28,
+          blur: 8,
+          scrollTrigger: true,
+        });
+      }
+
+      if (descRef.current) {
+        animateTextReveal(descRef.current, {
+          duration: 0.75,
+          delay: 0.12,
+          y: 20,
+          blur: 5,
+          scrollTrigger: true,
+        });
+      }
+
+      if (imageRef.current && sectionRef.current) {
+        animateParallax(imageRef.current, {
+          yPercent: -5,
+          trigger: sectionRef.current,
+          scrub: 1,
+        });
+      }
+
+      if (cardRef.current) {
+        cleanups.push(
+          animateCardTilt(cardRef.current, { maxTilt: 3, scale: 1.01 })
+        );
+      }
+    }, sectionRef);
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-[64px] sm:py-[90px] lg:py-[120px] bg-white overflow-hidden"
+    >
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-[616fr_674fr] gap-[24px] lg:gap-[30px] items-stretch">
+          <TeamInfoCard titleRef={titleRef} descRef={descRef} cardRef={cardRef} />
+
+          <div
+            ref={imageRef}
+            className="relative overflow-hidden rounded-[16px] min-h-[260px] sm:min-h-[360px] lg:min-h-[430px]"
+          >
+            <Image
+              src={TeamBanner}
+              alt="Weezard digital experts smiling during a collaborative discussion"
+              width={674}
+              height={430}
+              className="w-full h-full object-cover block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,40,86,0)_65%,rgba(9,40,86,0.22)_100%)]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

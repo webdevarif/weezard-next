@@ -1,6 +1,9 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import HeroLeftContent from "./components/HeroLeftContent";
 import HeroBannerIllustration from "./components/HeroBannerIllustration";
+import { gsap, animateParallax } from "@/lib/animations/gsap";
 
 interface HeroSectionProps {
   data: {
@@ -19,16 +22,33 @@ interface HeroSectionProps {
 
 /**
  * DigitalMarketingHero Component
- * 
+ *
  * Section 1: Hero Section for Digital Marketing
  * Sourced directly from Figma CSS & layout specifications:
  * - Canvas Background: 3-layer gradient matching Figma Rectangle 8910
  * - Left Frame: 752px container with DM Sans 72px bold title, Manrope 24px description, and 310px CTA button
- * - Right Frame: 634x590 vector banner illustration from hero_banner.svg
+ * - Right Frame: 634x590 vector banner illustration with GSAP Layer 3 `animateParallax`
  */
 export const DigitalMarketingHero: React.FC<HeroSectionProps> = ({ data }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const visualRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (visualRef.current && sectionRef.current) {
+        animateParallax(visualRef.current, {
+          yPercent: -6,
+          trigger: sectionRef.current,
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="relative w-full pt-[95px] pb-12 sm:pt-[115px] sm:pb-16 lg:pt-36 lg:pb-24 overflow-hidden"
       style={{
         background: `
@@ -47,8 +67,8 @@ export const DigitalMarketingHero: React.FC<HeroSectionProps> = ({ data }) => {
             cta={data.cta}
           />
 
-          {/* Right Column: Hero Banner Vector Graphic */}
-          <div className="flex justify-center lg:justify-end w-full">
+          {/* Right Column: Hero Banner Vector Graphic with subtle scroll parallax */}
+          <div ref={visualRef} className="flex justify-center lg:justify-end w-full">
             <HeroBannerIllustration />
           </div>
         </div>

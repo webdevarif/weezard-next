@@ -274,6 +274,261 @@ export function refreshScrollTrigger(): void {
   ScrollTrigger.refresh();
 }
 
+/**
+ * Layer 1 (Lightswind + Six2Eight): Blur + upward slide reveal for headings/text
+ */
+export function animateTextReveal(
+  element: HTMLElement,
+  options: AnimationOptions & { y?: number; blur?: number; scrollTrigger?: boolean } = {}
+): gsap.core.Tween {
+  const {
+    duration = 0.85,
+    delay = 0,
+    ease = "power3.out",
+    y = 32,
+    blur = 8,
+    scrollTrigger = false,
+    onComplete,
+  } = options;
+
+  if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return gsap.set(element, { opacity: 1, y: 0, filter: "blur(0px)" }) as unknown as gsap.core.Tween;
+  }
+
+  gsap.set(element, { opacity: 0, y, filter: `blur(${blur}px)` });
+
+  return gsap.to(element, {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    duration,
+    delay,
+    ease,
+    onComplete,
+    ...(scrollTrigger
+      ? {
+          scrollTrigger: {
+            trigger: element,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      : {}),
+  });
+}
+
+/**
+ * Layer 3 (Lightswind): Scroll-linked multi-layer parallax depth
+ */
+export function animateParallax(
+  element: HTMLElement,
+  options: { yPercent?: number; xPercent?: number; trigger?: HTMLElement; scrub?: number | boolean } = {}
+): gsap.core.Tween {
+  const { yPercent = -12, xPercent = 0, trigger = element, scrub = 1 } = options;
+
+  return gsap.to(element, {
+    yPercent,
+    xPercent,
+    ease: "none",
+    scrollTrigger: {
+      trigger,
+      start: "top bottom",
+      end: "bottom top",
+      scrub,
+    },
+  });
+}
+
+/**
+ * Layer 5 (Six2Eight): Smooth ScrollTrigger number count-up
+ */
+export function animateCounter(
+  element: HTMLElement,
+  targetValue: number,
+  options: { duration?: number; suffix?: string; prefix?: string; decimals?: number } = {}
+): gsap.core.Tween {
+  const { duration = 1.8, suffix = "", prefix = "", decimals = 0 } = options;
+  const counter = { val: 0 };
+
+  return gsap.to(counter, {
+    val: targetValue,
+    duration,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: element,
+      start: "top 85%",
+      once: true,
+    },
+    onUpdate: () => {
+      const formatted =
+        decimals > 0
+          ? counter.val.toFixed(decimals)
+          : Math.round(counter.val).toLocaleString();
+      element.textContent = `${prefix}${formatted}${suffix}`;
+    },
+  });
+}
+
+/**
+ * Layer 3 (Lightswind): Scroll-driven timeline progress line & step stagger
+ */
+export function animateScrollTimeline(
+  container: HTMLElement,
+  lineElement: HTMLElement | null,
+  stepSelector: string
+): gsap.Context {
+  return gsap.context(() => {
+    if (lineElement) {
+      gsap.fromTo(
+        lineElement,
+        { scaleX: 0, transformOrigin: "left center" },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: container,
+            start: "top 75%",
+            end: "bottom 65%",
+            scrub: 0.8,
+          },
+        }
+      );
+    }
+
+    const steps = container.querySelectorAll(stepSelector);
+    if (steps.length) {
+      gsap.from(steps, {
+        opacity: 0,
+        y: 36,
+        duration: 0.75,
+        stagger: 0.14,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }
+  }, container);
+}
+
+/**
+ * Layer 4 (FeralUI + 21st.dev): Tactile 3D tilt-reactive card hover
+ * Returns a cleanup function to remove event listeners.
+ */
+export function animateCardTilt(
+  card: HTMLElement,
+  options: { maxTilt?: number; scale?: number } = {}
+): () => void {
+  const { maxTilt = 6, scale = 1.015 } = options;
+
+  const handleMouseMove = (e: MouseEvent) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+    gsap.to(card, {
+      rotateY: x * maxTilt * 2,
+      rotateX: -y * maxTilt * 2,
+      scale,
+      transformPerspective: 900,
+      duration: 0.35,
+      ease: "power2.out",
+    });
+  };
+
+  const handleMouseLeave = () => {
+    gsap.to(card, {
+      rotateY: 0,
+      rotateX: 0,
+      scale: 1,
+      duration: 0.5,
+      ease: "power3.out",
+    });
+  };
+
+  card.addEventListener("mousemove", handleMouseMove);
+  card.addEventListener("mouseleave", handleMouseLeave);
+
+  return () => {
+    card.removeEventListener("mousemove", handleMouseMove);
+    card.removeEventListener("mouseleave", handleMouseLeave);
+  };
+}
+
+/**
+ * Layer 4 (FeralUI): Subtle magnetic pointer-follow pull for CTA buttons
+ * Returns a cleanup function.
+ */
+export function animateMagnetic(
+  element: HTMLElement,
+  strength: number = 0.25
+): () => void {
+  const handleMouseMove = (e: MouseEvent) => {
+    const rect = element.getBoundingClientRect();
+    const x = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const y = (e.clientY - (rect.top + rect.height / 2)) * strength;
+
+    gsap.to(element, {
+      x,
+      y,
+      duration: 0.3,
+      ease: "power2.out",
+    });
+  };
+
+  const handleMouseLeave = () => {
+    gsap.to(element, {
+      x: 0,
+      y: 0,
+      duration: 0.5,
+      ease: "elastic.out(1, 0.4)",
+    });
+  };
+
+  element.addEventListener("mousemove", handleMouseMove);
+  element.addEventListener("mouseleave", handleMouseLeave);
+
+  return () => {
+    element.removeEventListener("mousemove", handleMouseMove);
+    element.removeEventListener("mouseleave", handleMouseLeave);
+  };
+}
+
+/**
+ * Layer 4 (21st.dev): Seamless infinite horizontal marquee with pause-on-hover
+ */
+export function animateMarquee(
+  track: HTMLElement,
+  options: { duration?: number; reverse?: boolean; pauseOnHover?: boolean } = {}
+): () => void {
+  const { duration = 24, reverse = false, pauseOnHover = true } = options;
+
+  const tween = gsap.fromTo(
+    track,
+    { xPercent: reverse ? -50 : 0 },
+    {
+      xPercent: reverse ? 0 : -50,
+      duration,
+      ease: "none",
+      repeat: -1,
+    }
+  );
+
+  const onEnter = () => pauseOnHover && tween.pause();
+  const onLeave = () => pauseOnHover && tween.resume();
+
+  track.addEventListener("mouseenter", onEnter);
+  track.addEventListener("mouseleave", onLeave);
+
+  return () => {
+    tween.kill();
+    track.removeEventListener("mouseenter", onEnter);
+    track.removeEventListener("mouseleave", onLeave);
+  };
+}
+
 // Re-export gsap and ScrollTrigger for direct use
 export { gsap, ScrollTrigger };
 

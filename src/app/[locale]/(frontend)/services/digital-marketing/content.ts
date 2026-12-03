@@ -19,7 +19,7 @@ export const digitalMarketingData = {
     description:
       "If you are looking for a digital marketing agency for small businesses, Weezard got you covered! We help small businesses get found, get noticed, and get customers. Our tailored digital marketing strategies combine SEO, content, social media, and more, so you can focus on your business while we grow your online presence.",
     cta: {
-      label: "Audit Your Website for Free",
+      label: "Get Your Free Marketing Audit",
       href: "/contact-us",
     },
   },
@@ -317,73 +317,73 @@ export const digitalMarketingData = {
     },
   },
 
-  // Section 5: Comparison Table Data (Freelancers vs Other Agencies vs Weezard)
+  // Section 6: Comparison Table Data (Figma 65283:7483: Freelancers vs Other Agencies vs Weezard)
   comparisonTable: {
     header: {
-      title: "What You Get with Weezard's Digital Marketing Services",
+      title: "What Makes Our Marketing Services Stand Out",
       subtitle:
-        "Compare what typical freelancers, traditional agencies, and Weezard bring to the table. We prioritize measurable ROI, full transparency, and zero fluff.",
+        "At Weezard, we’ve designed our digital marketing services to support every stage of your business growth. From strategy to SEO analytics, our solutions cover everything small businesses need to stay visible and competitive.",
     },
     rows: [
       {
-        feature: "Full-Funnel Strategy",
-        freelancers: { type: "cross", text: "Single channel only" },
-        otherAgencies: { type: "check", text: "Often rigid templates" },
-        weezard: { type: "check", text: "Tailored multi-channel roadmap" },
+        feature: "Strategy Customization",
+        freelancers: { type: "cross", text: "Often generic" },
+        otherAgencies: { type: "check", text: "Sometimes tailored" },
+        weezard: { type: "check", text: "Tailored for small businesses" },
       },
       {
-        feature: "Ad Spend Transparency",
-        freelancers: { type: "cross", text: "Unclear markup" },
-        otherAgencies: { type: "warning", text: "15-25% hidden fee" },
-        weezard: { type: "check", text: "100% direct in your account" },
+        feature: "Platform Expertise",
+        freelancers: { type: "warning", text: "Limited to few" },
+        otherAgencies: { type: "check", text: "Broad" },
+        weezard: { type: "check", text: "Full-stack expertise (SEO, Social, Email)" },
       },
       {
-        feature: "Conversion Tracking Setup",
-        freelancers: { type: "cross", text: "Often incomplete" },
-        otherAgencies: { type: "check", text: "Charged as an extra" },
-        weezard: { type: "check", text: "GA4, Pixel & API included" },
+        feature: "Transparent Reporting",
+        freelancers: { type: "cross", text: "Rarely provided" },
+        otherAgencies: { type: "check", text: "Monthly reports" },
+        weezard: { type: "check", text: "Performance-based monthly reports" },
       },
       {
-        feature: "Creative & Copywriting",
-        freelancers: { type: "warning", text: "Basic AI copy" },
-        otherAgencies: { type: "check", text: "Separate creative team bill" },
-        weezard: { type: "check", text: "High-converting creatives included" },
+        feature: "Content Creation",
+        freelancers: { type: "cross", text: "Requires add-ons" },
+        otherAgencies: { type: "check" },
+        weezard: { type: "check", text: "Included in plans" },
       },
       {
-        feature: "A/B Testing & Optimization",
-        freelancers: { type: "cross", text: "Rarely done" },
-        otherAgencies: { type: "check", text: "Monthly only" },
-        weezard: { type: "check", text: "Weekly iterative testing" },
+        feature: "Ad Management",
+        freelancers: { type: "warning", text: "Basic setups" },
+        otherAgencies: { type: "check", text: "Full service" },
+        weezard: { type: "check", text: "Ongoing ad strategy included" },
       },
       {
-        feature: "Live Dashboard & Reporting",
-        freelancers: { type: "cross", text: "Screenshot pdfs" },
-        otherAgencies: { type: "warning", text: "Generic end-of-month report" },
-        weezard: { type: "check", text: "Real-time 24/7 client dashboard" },
+        feature: "Email Marketing",
+        freelancers: { type: "cross", text: "Not offered" },
+        otherAgencies: { type: "check", text: "Paid extra" },
+        weezard: { type: "check", text: "Included in Growth+" },
       },
       {
-        feature: "Dedicated Growth Manager",
-        freelancers: { type: "warning", text: "Varies with workload" },
-        otherAgencies: { type: "cross", text: "Passed to junior intern" },
-        weezard: { type: "check", text: "Senior dedicated strategist" },
+        feature: "SEO Optimization",
+        freelancers: { type: "cross", text: "Keyword stuffing" },
+        otherAgencies: { type: "check" },
+        weezard: { type: "check", text: "Strategy + Execution" },
+      },
+      {
+        feature: "Turnaround Time",
+        freelancers: { type: "warning", text: "Unpredictable" },
+        otherAgencies: { type: "check" },
+        weezard: { type: "check", text: "Efficient and milestone-based" },
       },
       {
         feature: "Contract Flexibility",
-        freelancers: { type: "check", text: "No lock-in" },
-        otherAgencies: { type: "cross", text: "6 to 12 month lock-in" },
-        weezard: { type: "check", text: "Month-to-month, cancel anytime" },
+        freelancers: { type: "cross", text: "Rigid terms" },
+        otherAgencies: { type: "warning", text: "Long-term only" },
+        weezard: { type: "check", text: "Flexible, no long-term lock-in" },
       },
       {
-        feature: "Fast Turnaround on Requests",
-        freelancers: { type: "warning", text: "Unpredictable" },
-        otherAgencies: { type: "cross", text: "Slow ticket system" },
-        weezard: { type: "check", text: "Direct Slack & 24h response" },
-      },
-      {
-        feature: "Ownership of Accounts & Assets",
-        freelancers: { type: "cross", text: "Often locked" },
-        otherAgencies: { type: "cross", text: "Retain ownership of data" },
-        weezard: { type: "check", text: "You own 100% of accounts & assets" },
+        feature: "Small Business Focus",
+        freelancers: { type: "cross", text: "Not specialized" },
+        otherAgencies: { type: "cross", text: "Mostly large clients" },
+        weezard: { type: "check", text: "Built for small business needs" },
       },
     ] as ComparisonRowData[],
   },
@@ -708,6 +708,49 @@ export const digitalMarketingData = {
     ],
   },
 
+  // Section 9: Resources & Marketing Insights (Blogs)
+  blogs: {
+    badge: "Resources & Insights",
+    title: "Latest Marketing Insights & Growth Guides",
+    subtitle:
+      "Stay ahead of industry shifts with our proven playbooks on local SEO, paid acquisition, and conversion rate optimization.",
+    items: [
+      {
+        id: "blog-local-seo",
+        category: "SEO Strategy",
+        readTime: "6 min read",
+        date: "Jul 27, 2025",
+        title: "How Small Businesses Win Local Search in 2025",
+        excerpt:
+          "46% of Google searches have local intent. Learn the exact Google Business Profile and on-page checklist we use to rank local brands.",
+        href: "/blogs",
+        accentColor: "#305CD8",
+      },
+      {
+        id: "blog-paid-ads",
+        category: "Paid Media",
+        readTime: "5 min read",
+        date: "Jul 24, 2025",
+        title: "Meta & Google Ads Frameworks Without Wasted Spend",
+        excerpt:
+          "Stop boosting random posts. Structure full-funnel retargeting and high-intent search campaigns that lower your cost per lead.",
+        href: "/blogs",
+        accentColor: "#903DD1",
+      },
+      {
+        id: "blog-cro",
+        category: "Conversion",
+        readTime: "7 min read",
+        date: "Jul 19, 2025",
+        title: "Turning Website Clicks Into Qualified Sales Calls",
+        excerpt:
+          "Discover five practical landing page and email automation tweaks that double visitor-to-lead conversion rates in under 30 days.",
+        href: "/blogs",
+        accentColor: "#1AADFE",
+      },
+    ],
+  },
+
   // Section 10: High-Impact CTA Banner
   ctaBanner: {
     title: "Ready to Turn Your Traffic into Predictable Revenue?",
@@ -723,7 +766,16 @@ export const digitalMarketingData = {
     },
   },
 
-  // Section 7: FAQs (Shared Global Faq Component format)
+  // Section 11: Lead Generation CTA Form
+  ctaForm: {
+    badge: "Start Your Growth",
+    title: "Get Your Free Marketing Audit & Proposal",
+    subtitle:
+      "Tell us about your business goals and current marketing channels. We'll map out quick wins and a tailored growth roadmap within 24 hours.",
+    ctaLabel: "Request Free Audit",
+  },
+
+  // Section 12: FAQs (Shared Global Faq Component format matching Figma 64939:5072)
   faq: {
     title: "Need Help? We’ve Got You Covered!",
     info: "Got questions? You’re not alone. Here are a few common things small business owners ask us before they get started.",
@@ -733,9 +785,9 @@ export const digitalMarketingData = {
         slug: "digital-marketing",
         items: [
           {
-            title: "What kind of results can I expect from digital marketing?",
+            title: "What kind of results can I expect?",
             content:
-              "You can expect measurable improvements in website traffic, online visibility, and lead generation. Depending on your goals, this includes more qualified inquiries, higher conversion rates, and a lower cost per acquisition.",
+              "You can expect measurable improvements in website traffic, online visibility, and lead generation. Depending on your goals, this could include more inquiries, higher social engagement, or improved search rankings.",
           },
           {
             title: "How soon will I see results?",
@@ -748,25 +800,28 @@ export const digitalMarketingData = {
               "No. We believe in earning your trust month over month. All our standard marketing packages run month-to-month, allowing you to scale up or pause anytime with zero lock-in penalties.",
           },
           {
-            title: "Can I change or upgrade my plan later?",
+            title: "Can I change or cancel my plan later?",
             content:
-              "Yes! You can seamlessly upgrade or customize your marketing package as your business expands, adding channels like paid advertising, CRO, or omnichannel scaling whenever you are ready.",
+              "Yes! You can seamlessly upgrade, adjust, or cancel your marketing package as your business evolves, with zero long-term lock-in traps.",
           },
           {
-            title: "Will I own all the accounts, content and data?",
+            title: "Will I own the content and data?",
             content:
-              "Absolutely. You retain 100% ownership of your ad accounts, pixel data, creative assets, and analytics. We believe in complete transparency with zero hostage holding.",
+              "Absolutely. You retain 100% ownership of your ad accounts, pixel data, creative assets, and analytics. We believe in complete transparency.",
           },
         ],
       },
     ],
     question: {
-      title: "Still have questions?",
+      title: "Still have a questions?",
       button_label: "Contact Us",
       button_url: "/contact-us",
     },
-    description:
-      "Choosing the right digital marketing partner can make all the difference in how your business grows online. At Weezard, we combine thoughtful strategy, reliable data tracking, and creative execution to give small businesses a powerful digital presence. With our transparent pricing, dedicated support, and scalable solutions, we’re here to help you grow. No guesswork, no hidden fees.",
+  },
+
+  // Section 13: Conclusion Card (Figma 64939:5143)
+  conclusion: {
+    text: "At Weezard, we don’t just provide fully managed IT services, we create stories of success. Whether it’s designing a sleek, user-friendly website, building a custom development solution, or crafting a strategic marketing plan, our fully managed services are tailored to fit your needs. We’re here to support your business every step of the way.",
   },
 };
 

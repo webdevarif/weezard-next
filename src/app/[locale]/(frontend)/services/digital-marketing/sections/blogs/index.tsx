@@ -1,47 +1,86 @@
-import React from "react";
+"use client";
 
-interface Props {
-  title?: string;
-  subtitle?: string;
+import React, { useEffect, useRef } from "react";
+import { gsap, animateTextReveal } from "@/lib/animations/gsap";
+import { BlogCard, BlogArticleItem } from "./components/BlogCard";
+
+interface DigitalMarketingBlogsProps {
+  data?: {
+    badge?: string;
+    title: string;
+    subtitle: string;
+    items: BlogArticleItem[];
+  };
 }
 
 /**
  * DigitalMarketingBlogs Component
- * 
- * Section 9: Resources & Marketing Insights
- * Matches Y: 9000 - 10000 in Digital Marketing SVG
+ *
+ * Resources & Marketing Insights section:
+ * - Centered header with GSAP `animateTextReveal`
+ * - Responsive 3-column grid of tilt-reactive `BlogCard` items
  */
-export const DigitalMarketingBlogs: React.FC<Props> = ({
-  title = "Latest Marketing Insights & Growth Guides",
-  subtitle = "Stay ahead of industry shifts with our proven playbooks on SEO, paid ads, and conversion optimization.",
+export const DigitalMarketingBlogs: React.FC<DigitalMarketingBlogsProps> = ({
+  data,
 }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const badgeRef = useRef<HTMLSpanElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (badgeRef.current) {
+        animateTextReveal(badgeRef.current, { duration: 0.65, y: 18, blur: 4, scrollTrigger: true });
+      }
+      if (titleRef.current) {
+        animateTextReveal(titleRef.current, { duration: 0.85, delay: 0.08, y: 28, blur: 6, scrollTrigger: true });
+      }
+      if (subtitleRef.current) {
+        animateTextReveal(subtitleRef.current, { duration: 0.8, delay: 0.16, y: 22, blur: 4, scrollTrigger: true });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  if (!data || !data.items?.length) return null;
+
   return (
-    <section className="py-20 md:py-28 bg-white relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-[1320px]">
+    <section
+      ref={sectionRef}
+      className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1320px]">
         {/* Section Header */}
-        <div className="text-center max-w-[850px] mx-auto mb-14 md:mb-16">
-          <span className="text-[#305CD8] font-dm-sans font-semibold text-sm uppercase tracking-wider mb-3 inline-block">
-            Resources & Insights
-          </span>
-          <h2 className="text-[#092856] font-dm-sans font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] leading-tight lg:leading-[52px] tracking-tight mb-4">
-            {title}
+        <div className="text-center max-w-[850px] mx-auto mb-12 md:mb-14">
+          {data.badge && (
+            <span
+              ref={badgeRef}
+              className="inline-block px-4 py-1.5 rounded-full bg-[#305CD8]/10 text-[#305CD8] font-dm-sans font-semibold text-xs sm:text-sm uppercase tracking-wider mb-3"
+            >
+              {data.badge}
+            </span>
+          )}
+          <h2
+            ref={titleRef}
+            className="text-[#092856] font-dm-sans font-bold text-3xl sm:text-4xl lg:text-[45px] leading-tight lg:leading-[54px] tracking-[-0.02em] mb-4"
+          >
+            {data.title}
           </h2>
-          <p className="text-[#495162] font-manrope text-base sm:text-lg leading-relaxed max-w-[760px] mx-auto">
-            {subtitle}
+          <p
+            ref={subtitleRef}
+            className="text-[#495162] font-manrope text-base sm:text-lg leading-[27px] max-w-[760px] mx-auto"
+          >
+            {data.subtitle}
           </p>
         </div>
 
-        {/* Placeholder / Layout Frame */}
-        <div className="w-full min-h-[360px] rounded-2xl bg-[#F8FAFC] border border-dashed border-[#CAD6F4] flex flex-col items-center justify-center p-8 text-center shadow-sm">
-          <div className="w-16 h-16 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-2xl mb-4">
-            📰
-          </div>
-          <h3 className="text-[#092856] font-dm-sans font-bold text-xl mb-2">
-            Marketing Articles & Guides Grid
-          </h3>
-          <p className="text-[#495162] font-manrope text-sm sm:text-base max-w-md">
-            Blog post cards and article links ready for section-by-section styling.
-          </p>
+        {/* 3-Column Blog Articles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {data.items.map((article) => (
+            <BlogCard key={article.id} article={article} />
+          ))}
         </div>
       </div>
     </section>

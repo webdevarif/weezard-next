@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import { animateCardTilt } from "@/lib/animations/gsap";
 
 interface CaseStudiesCardStackProps {
   imageSrc: string;
@@ -8,29 +11,29 @@ interface CaseStudiesCardStackProps {
 
 /**
  * CaseStudiesCardStack Component
- * 
+ *
  * Strict Figma Pixel-Perfect 3-Layer Card Stack (Frame 1686558382):
- * - Layer 3 (Bottom Purple - Rectangle 9012):
- *   - Width: 719px, Height: 430px, left: 601px, top: 80px
- *   - Background: linear-gradient(117.05deg, #DBB0FE 10.45%, #903DD1 77.87%, #4A1F6B 132.39%)
- *   - Border-radius: 16px
- * - Layer 2 (Middle Blue - Rectangle 9011):
- *   - Width: 703px, Height: 450px, left: 617px, top: 40px
- *   - Background: linear-gradient(116.55deg, #AAC1FF 0%, #305CD8 13.77%, #193172 149.21%)
- *   - Shadow: 0px 20px 60px rgba(37, 75, 148, 0.13)
- *   - Border-radius: 16px
- * - Layer 1 (Top Photo Card - Rectangle 9010):
- *   - Width: 686px, Height: 470px, left: 634px, top: 0px
- *   - Border: 1px solid #EE3838 (or dynamic active border)
- *   - Shadow: 0px 20px 60px rgba(37, 75, 148, 0.13)
- *   - Border-radius: 16px
+ * - Layer 3 (Bottom Purple - Rectangle 9012): 719x430, purple gradient
+ * - Layer 2 (Middle Blue - Rectangle 9011): 703x450, blue gradient
+ * - Layer 1 (Top Photo Card - Rectangle 9010): 686x470, dynamic active border
+ * - Tactile 3D hover tilt via GSAP `animateCardTilt`
  */
 export const CaseStudiesCardStack: React.FC<CaseStudiesCardStackProps> = ({
   imageSrc,
   activeBorderColor = "#EE3838",
 }) => {
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!stackRef.current) return;
+    return animateCardTilt(stackRef.current, { maxTilt: 3.5, scale: 1.01 });
+  }, []);
+
   return (
-    <div className="relative w-full lg:w-[719px] h-[320px] sm:h-[440px] lg:h-[510px] flex-shrink-0">
+    <div
+      ref={stackRef}
+      className="relative w-full lg:w-[719px] h-[320px] sm:h-[440px] lg:h-[510px] flex-shrink-0 cursor-pointer"
+    >
       {/* Layer 3: Bottom Purple Gradient Card (Rectangle 9012) */}
       <div
         style={{

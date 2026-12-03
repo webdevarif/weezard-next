@@ -1,6 +1,9 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import { Link } from "@/lib/i18n/routing";
 import { ProcessCardIcon, IconType } from "./ProcessCardIcon";
+import { animateCardTilt } from "@/lib/animations/gsap";
 
 export interface ProcessItemData {
   id: string;
@@ -19,30 +22,28 @@ interface ProcessCardProps {
 
 /**
  * ProcessCard Component
- * 
- * Strict Figma Pixel-Perfect Sizing:
- * - Inactive Card (Frame 1686558334 / Frame 1686558335):
- *   - Height: 140px fixed
- *   - Background: #305CD8 with opacity: 0.5
- *   - Title: font-family: 'DM Sans'; font-weight: 700; font-size: 24px; line-height: 32px;
- *   - Subtitle: font-family: 'Manrope'; font-weight: 400; font-size: 18px; line-height: 27px;
- * - Active Card (Frame 1686558240):
- *   - Height: 210px fixed
- *   - Background: #305CD8 with opacity: 1.0
- *   - Title: font-family: 'DM Sans'; font-weight: 600; font-size: 32px; line-height: 45px;
- *   - Subtitle: font-family: 'Manrope'; font-weight: 400; font-size: 24px; line-height: 36px;
- * - Learn More Button (Frame 1686558335):
- *   - Width: 133px; Height: 43px; border-radius: 999px;
- *   - Background: rgba(255, 255, 255, 0.1);
- *   - Font: font-family: 'Manrope'; font-size: 18px; line-height: 27px; color: #FFFFFF;
+ *
+ * Strict Figma Pixel-Perfect Sizing (64923:5526):
+ * - Inactive Card: min-h 140px, #305CD8 opacity 0.5, 24px DM Sans Bold title + 18px Manrope subtitle
+ * - Active Card: min-h 210px, #305CD8 opacity 1.0, 32px DM Sans Semibold title + 24px Manrope subtitle
+ * - Learn More Button: 133px x 43px, rgba(255, 255, 255, 0.1), rounded-full
+ * - Tactile subtle 3D tilt hover via GSAP `animateCardTilt`
  */
 export const ProcessCard: React.FC<ProcessCardProps> = ({
   item,
   isActive,
   onActivate,
 }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!cardRef.current) return;
+    return animateCardTilt(cardRef.current, { maxTilt: 2.5, scale: 1.008 });
+  }, []);
+
   return (
     <div
+      ref={cardRef}
       onClick={onActivate}
       className={`group relative flex flex-col justify-center rounded-[12px] bg-[#305CD8] transition-all duration-300 cursor-pointer w-full max-w-[672px] lg:w-[672px] flex-shrink-0 select-none ${
         isActive

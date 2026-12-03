@@ -143,7 +143,7 @@ export function PageContent() {
       footer: {
         title: `Create a custom price quote with <strong>Weezard</strong>`,
         button_label: "Get Your Custom Quote",
-        button_url: "#"
+        button_url: "/contact-us"
       }
     },
     
@@ -298,7 +298,7 @@ export function PageContent() {
         <TestimonialsSection />
         <WorkProcess />
         <BlogSection />
-        <CtaVision primaryButton={{ label: "Book a Free Consultation", href: "#" }}/>
+        <CtaVision primaryButton={{ label: "Book a Free Consultation", href: "/contact-us" }}/>
         <Faq data={data.faqs}/>
     </>
   );

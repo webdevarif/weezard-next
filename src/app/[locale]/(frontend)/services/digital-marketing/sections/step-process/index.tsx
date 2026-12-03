@@ -1,7 +1,10 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import { ProcessLeftContent } from "./components/ProcessLeftContent";
 import { ProcessScrollList } from "./components/ProcessScrollList";
 import { ProcessItemData } from "./components/ProcessCard";
+import { gsap, animateParallax } from "@/lib/animations/gsap";
 
 interface ProcessProps {
   data: {
@@ -19,26 +22,49 @@ interface ProcessProps {
 
 /**
  * DigitalMarketingProcess Component
- * 
- * "What’s Included in Our Marketing Services" Section (Figma Frame 1686558341):
+ *
+ * "What’s Included in Our Marketing Services" Dark Services Section (Figma 64923:5765):
  * - Deep navy canvas background: #092856
- * - Ambient white blush glow (left) & royal blue glow (right)
+ * - Ambient white blush glow (left) & royal blue glow (right) with GSAP `animateParallax`
  * - Left side: 45px DM Sans Bold headline + Manrope description + Purple #903DD1 Pill Button
- * - Right side: Vertical interactive 10-step service cards with custom yellow (#EAD53F) scroll indicator
+ * - Right side: Vertical interactive service cards with custom yellow (#EAD53F) scroll indicator
  */
 export const DigitalMarketingProcess: React.FC<ProcessProps> = ({ data }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const leftGlowRef = useRef<HTMLDivElement>(null);
+  const rightGlowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (!sectionRef.current) return;
+      if (leftGlowRef.current) {
+        animateParallax(leftGlowRef.current, { yPercent: -12, trigger: sectionRef.current });
+      }
+      if (rightGlowRef.current) {
+        animateParallax(rightGlowRef.current, { yPercent: 14, trigger: sectionRef.current });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative w-full py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#092856]">
+    <section
+      ref={sectionRef}
+      className="relative w-full py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#092856]"
+    >
       {/* Background Ambient Glow Orbs */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
         {/* Left White / Soft Lavender Blush Glow */}
         <div
+          ref={leftGlowRef}
           className="absolute -left-[300px] sm:-left-[450px] top-[200px] w-[550px] sm:w-[787px] h-[650px] sm:h-[978px] rounded-full bg-white opacity-15 blur-[90px] sm:blur-[110px]"
           aria-hidden="true"
         />
 
         {/* Right Royal Blue Glow */}
         <div
+          ref={rightGlowRef}
           className="absolute -right-[150px] sm:-right-[220px] -top-[120px] sm:-top-[256px] w-[450px] sm:w-[569px] h-[400px] sm:h-[492px] rounded-full bg-[#305CD8] opacity-80 blur-[130px] sm:blur-[160px]"
           aria-hidden="true"
         />

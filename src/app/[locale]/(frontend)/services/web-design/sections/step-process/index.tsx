@@ -12,20 +12,53 @@
 
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "@/lib/animations/gsap";
 import StepProcessHeader from "./components/StepProcessHeader";
 import StepProcessSlider from "./components/StepProcessSlider";
 import StepProcessBottomCta from "./components/StepProcessBottomCta";
 
 export const StepProcessSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const sliderWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (sliderWrapRef.current) {
+        gsap.fromTo(
+          sliderWrapRef.current,
+          { opacity: 0, y: 32 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sliderWrapRef.current,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative overflow-hidden pt-12 sm:pt-16 lg:pt-20 pb-14 sm:pb-18 lg:pb-20 bg-[#EEF2F9]">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden pt-12 sm:pt-16 lg:pt-20 pb-14 sm:pb-18 lg:pb-20 bg-[#EEF2F9]"
+    >
       <div className="max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
         {/* Section Header */}
         <StepProcessHeader />
 
         {/* 10-Step Process Slider with Timeline & Progress Track */}
-        <StepProcessSlider />
+        <div ref={sliderWrapRef}>
+          <StepProcessSlider />
+        </div>
 
         {/* Mobile-only full-width bottom CTA */}
         <StepProcessBottomCta />

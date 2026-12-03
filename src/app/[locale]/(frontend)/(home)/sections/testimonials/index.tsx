@@ -1,6 +1,9 @@
+"use client";
+
 import { staggerContainer } from '@/lib/animations';
+import { gsap, animateTextReveal, animateCardTilt } from '@/lib/animations/gsap';
 import { motion } from 'framer-motion';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Link } from '@/lib/i18n/routing';
 import type { StaticImageData } from 'next/image';
@@ -12,6 +15,41 @@ import { Button } from '@/app/[locale]/components/ui/button';
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 
 const TestimonialsSection = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    const descRef = useRef<HTMLDivElement>(null);
+
+    // Unified 5-Layer GSAP choreography: Scroll header reveal & 3D card tilt (compatible with Embla Carousel)
+    useEffect(() => {
+        const cleanups: Array<() => void> = [];
+        const prefersReducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const ctx = gsap.context(() => {
+            // Layer 2: Header & paragraph blur + slide reveal on scroll
+            if (headingRef.current) {
+                animateTextReveal(headingRef.current, { scrollTrigger: true });
+            }
+            if (descRef.current) {
+                animateTextReveal(descRef.current, { scrollTrigger: true, delay: 0.12, y: 20, blur: 5 });
+            }
+
+            // Layer 4: 3D tilt-reactive testimonial cards without interfering with Embla slider transforms
+            if (!prefersReducedMotion) {
+                const cards = sectionRef.current?.querySelectorAll<HTMLElement>(".testimonial-tilt-card");
+                cards?.forEach((card) => {
+                    cleanups.push(animateCardTilt(card, { maxTilt: 5, scale: 1.015 }));
+                });
+            }
+        }, sectionRef);
+
+        return () => {
+            cleanups.forEach((cleanup) => cleanup());
+            ctx.revert();
+        };
+    }, []);
+
     const data = {
         caption: "Testimonials",
         title: "See Our Client Testimonials and Be the Judge",
@@ -56,20 +94,22 @@ const TestimonialsSection = () => {
         ]
     }
     return (
-        <motion.section className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
+        <motion.section ref={sectionRef} className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
             variants={staggerContainer}
             initial="hidden"
             animate="visible">
             <div className="container max-w-[1050px]">
                 <div className="space-y-[10px] lg:text-center">
                     <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>Testimonials</span>
-                    <h3 className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">See Our Client Testimonials and Be the Judge</h3>
-                    <ExpandableParagraph 
-                        text={data.content}
-                        className="text-heading-2 font-normal text-secondary"
-                        variant="blue"
-                        align="left"
-                    />
+                    <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">See Our Client Testimonials and Be the Judge</h3>
+                    <div ref={descRef}>
+                        <ExpandableParagraph 
+                            text={data.content}
+                            className="text-heading-2 font-normal text-secondary"
+                            variant="blue"
+                            align="left"
+                        />
+                    </div>
                 </div>
             </div>
 
@@ -115,7 +155,7 @@ const TestimonialCard = ({ card }: { card: TestimonialCard }) => {
     const totalStars = 5;
 
     return (
-        <div className="flex flex-col h-full text-center">
+        <div className="testimonial-tilt-card flex flex-col h-full text-center">
             {/* AUTHOR PIC */}
             <div className="mx-auto relative z-[1] -mb-[30px] lg:-mb-[50px] w-[90px] min-w-[90px] lg:w-[115px] lg:min-w-[115px] aspect-[1] relative rounded-full border-[2px] border-solid border-[#495162]">
                 <Image src={card.authorPic} alt={''} fill style={{objectFit: 'cover', objectPosition: 'center'}}/>

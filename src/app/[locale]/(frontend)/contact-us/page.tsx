@@ -3,24 +3,31 @@ import { generatePageMetadata } from "@/lib/metadata";
 import { PageContent } from "./PageContent";
 import { BaseLayout } from "@/app/layouts/BaseLayout";
 
-interface ContactPageProps {
+interface ContactUsPageProps {
   params: Promise<{ locale: string }>;
 }
 
 /**
- * Generate metadata for the contact us page
+ * Generate metadata for the Contact Us page.
  */
 export async function generateMetadata({
   params,
-}: ContactPageProps): Promise<Metadata> {
+}: ContactUsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
   return generatePageMetadata(
     {
       title: "Contact Us",
-      description: "Get in touch with us. We'd love to hear from you.",
+      description:
+        "Contact Weezard to get managed IT services, web design, development, and digital marketing tailored for small businesses.",
       path: "/contact-us",
-      keywords: ["contact", "support", "help", "get in touch"],
+      keywords: [
+        "contact weezard",
+        "managed IT services",
+        "small business web design",
+        "digital marketing",
+        "consultation",
+      ],
     },
     locale
   );
@@ -28,14 +35,13 @@ export async function generateMetadata({
 
 /**
  * Contact Us Page
- * 
+ *
  * Route: /[locale]/contact-us
  */
-export default function ContactPage() {
+export default function ContactUsPage() {
   return (
     <BaseLayout footerVariant="secondary">
       <PageContent />
     </BaseLayout>
   );
 }
-

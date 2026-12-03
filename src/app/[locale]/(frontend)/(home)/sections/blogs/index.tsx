@@ -1,6 +1,9 @@
+"use client";
+
 import { staggerContainer } from '@/lib/animations';
+import { gsap, animateTextReveal, animateCardTilt } from '@/lib/animations/gsap';
 import { motion } from 'framer-motion';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Link } from '@/lib/i18n/routing';
 import type { StaticImageData } from 'next/image';
@@ -11,6 +14,41 @@ import { Carousel, CarouselContent, CarouselItem } from "@/app/[locale]/componen
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 
 const BlogSection = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    const descRef = useRef<HTMLDivElement>(null);
+
+    // Unified 5-Layer GSAP choreography: Scroll header reveal & 3D tilt-reactive blog cards
+    useEffect(() => {
+        const cleanups: Array<() => void> = [];
+        const prefersReducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const ctx = gsap.context(() => {
+            // Layer 2: Section heading & paragraph reveal on scroll
+            if (headingRef.current) {
+                animateTextReveal(headingRef.current, { scrollTrigger: true });
+            }
+            if (descRef.current) {
+                animateTextReveal(descRef.current, { scrollTrigger: true, delay: 0.12, y: 20, blur: 5 });
+            }
+
+            // Layer 4: Tactile 3D tilt on blog cards
+            if (!prefersReducedMotion) {
+                const cards = sectionRef.current?.querySelectorAll<HTMLElement>(".blog-tilt-card");
+                cards?.forEach((card) => {
+                    cleanups.push(animateCardTilt(card, { maxTilt: 6, scale: 1.015 }));
+                });
+            }
+        }, sectionRef);
+
+        return () => {
+            cleanups.forEach((cleanup) => cleanup());
+            ctx.revert();
+        };
+    }, []);
+
     const data = {
         list: [
             {
@@ -37,7 +75,7 @@ const BlogSection = () => {
         ]
     }
     return (
-        <motion.section className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
+        <motion.section ref={sectionRef} className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
             variants={staggerContainer}
             initial="hidden"
             animate="visible">
@@ -45,9 +83,9 @@ const BlogSection = () => {
                 <div className="grid grid-cols-1 gap-[20px] lg:grid-cols-[6fr_5fr] text-start">
                     <div className="grid_item space-y-[10px]">
                         <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>Blog</span>
-                        <h3 className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">Dive into Our Resources for Greater Insights</h3>
+                        <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">Dive into Our Resources for Greater Insights</h3>
                     </div>
-                    <div className="grid_item">
+                    <div ref={descRef} className="grid_item">
                         <ExpandableParagraph 
                             text="At Weezard, we believe in empowering our partners with the tools and insights they need to succeed. We offer a range of tools, including expert blog posts and downloadable guides, to help you navigate the world of design, development, and digital marketing. Unlock your next big idea with the magic of Weezard."
                             className="text-heading-2 font-normal"
@@ -92,7 +130,7 @@ interface BlogCard {
 
 const BlogCard = ({ card }: { card: BlogCard }) => (
     
-    <div className="grid__item flex flex-col h-full">
+    <div className="blog-tilt-card grid__item flex flex-col h-full">
         {/* BANNER */}
         <div className="w-full aspect-[5/4] relative rounded-[15px] overflow-hidden">
             <Image src={card.banner} alt={card.title} fill style={{objectFit: 'cover', objectPosition: 'center'}}/>

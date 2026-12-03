@@ -1,23 +1,48 @@
+"use client";
+
 import { CheckIcon } from '@/lib/icons';
 import { cn } from '@/lib/utils';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from '@/lib/i18n/routing';
 import { Button } from '../../ui/button';
 import { PricingCardDataProps } from './types';
+import { gsap, animateCardTilt } from '@/lib/animations/gsap';
 
 /**
  * CardPricing Component
- * Renders individual pricing tier cards (Starter, Growth, Scale)
- * Matches exact Figma mobile (430px) and desktop specifications
+ * Renders individual pricing tier cards (Starter, Growth, Scale) with subtle 3D tilt hover.
+ * Matches exact Figma mobile (430px) and desktop specifications.
  */
 const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
   const isGrowth = Boolean(data.isFeatured || data.title?.toLowerCase() === 'growth');
   const isScale = data.title?.toLowerCase() === 'scale';
   const buttonLabel = data.actionButton?.label || (isGrowth ? 'Get Growth Package' : isScale ? 'Claim This Package' : 'Talk to us');
 
+  useEffect(() => {
+    if (!cardRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Layer 4: Subtle tactile 3D tilt-reactive hover while preserving featured card styling
+    let cleanupTilt: (() => void) | undefined;
+    const ctx = gsap.context(() => {
+      cleanupTilt = animateCardTilt(cardRef.current!, {
+        maxTilt: 3.5,
+        scale: 1.01,
+      });
+    }, cardRef);
+
+    return () => {
+      cleanupTilt?.();
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <div className={cn(
-      `rounded-[16px] h-full p-[20px] sm:p-[28px] lg:p-[30px] relative z-[1] border border-solid gap-y-[20px] sm:gap-y-[24px] lg:gap-y-[32px] flex flex-col transition-all duration-300`,
+    <div
+      ref={cardRef}
+      className={cn(
+      `rounded-[16px] h-full p-[20px] sm:p-[28px] lg:p-[30px] relative z-[1] border border-solid gap-y-[20px] sm:gap-y-[24px] lg:gap-y-[32px] flex flex-col transition-shadow duration-300`,
       isGrowth 
         ? 'bg-[#305CD8] border-[#4C75F2] shadow-[0px_20px_50px_rgba(48,92,216,0.35)]' 
         : 'bg-[#092856] bg-[linear-gradient(180deg,_#305CD8_-71.64%,_rgba(48,92,216,0)_37.88%)] border-[#305CD8] shadow-[0px_20px_60px_rgba(37,75,148,0.13)]'

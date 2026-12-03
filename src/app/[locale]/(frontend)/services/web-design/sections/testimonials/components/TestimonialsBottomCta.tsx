@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/routing";
 import { ExternalArrowIcon } from "./TestimonialIcons";
 
 /**
@@ -16,7 +16,7 @@ export const TestimonialsBottomCta: React.FC = () => {
   return (
     <div className="w-full mt-6 sm:mt-8 block lg:hidden">
       <Link
-        href="#reviews"
+        href="/reviews"
         className="w-full flex items-center justify-center gap-2.5 h-[52px] sm:h-[56px] px-6 rounded-full text-[#092856] font-dm-sans font-bold text-[15px] sm:text-[16px] transition-all duration-300 hover:bg-[#092856] hover:text-white group border-[1.5px] border-solid border-[#092856]"
       >
         <span>See More Reviews</span>

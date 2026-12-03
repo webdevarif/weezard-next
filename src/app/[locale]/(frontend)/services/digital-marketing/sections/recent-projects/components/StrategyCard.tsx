@@ -1,4 +1,7 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import { animateCardTilt } from "@/lib/animations/gsap";
 
 interface StrategyCardProps {
   stepNumber: number;
@@ -9,7 +12,7 @@ interface StrategyCardProps {
 
 /**
  * StrategyCard Component
- * 
+ *
  * Strict Figma Pixel-Perfect Card (252px x 120px):
  * - Step 1: #F6EBFE (Discovery & Audit)
  * - Step 2: #ECEDF9 (Strategy Planning)
@@ -18,16 +21,25 @@ interface StrategyCardProps {
  * - Step 5: #D7ECFE (Reporting & Optimization)
  * - Decorative inner wave stroke matching Figma Vector 116
  * - Title: 20px DM Sans Bold, line-height 27px, color #092856
+ * - Tactile 3D hover tilt via GSAP `animateCardTilt`
  */
 export const StrategyCard: React.FC<StrategyCardProps> = ({
   title,
   bgColor,
   waveColor,
 }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!cardRef.current) return;
+    return animateCardTilt(cardRef.current, { maxTilt: 5, scale: 1.02 });
+  }, []);
+
   return (
     <div
+      ref={cardRef}
       style={{ backgroundColor: bgColor }}
-      className="relative w-full max-w-[252px] h-[120px] rounded-[12px] p-[25px_30px] flex items-center overflow-hidden shadow-sm flex-shrink-0"
+      className="relative w-full max-w-[252px] h-[120px] rounded-[12px] p-[25px_30px] flex items-center overflow-hidden shadow-sm flex-shrink-0 cursor-pointer"
     >
       {/* Decorative Wave Mask matching Figma Vector 116 */}
       <svg

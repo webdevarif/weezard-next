@@ -1,0 +1,123 @@
+"use client";
+
+/**
+ * Pricing Hero Section
+ *
+ * Implements Figma node `65385:7176` ("Hero") with:
+ * - Soft luminous light-blue/sky gradient backdrop and top ambient glow
+ * - Layer 1 GSAP entrance (`animateTextReveal` + staggered subtitle/CTA reveal)
+ * - Layer 3 GSAP scroll parallax on surrounding 3D floating badges
+ */
+
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import {
+  gsap,
+  animateTextReveal,
+  animateParallax,
+} from "@/lib/animations/gsap";
+import BgShapeLeft from "./assets/bg-shape-left.svg";
+import BgShapeRight from "./assets/bg-shape-right.svg";
+import {
+  HeroFloatingAssets,
+  HeroFloatingAssetsMobile,
+} from "./components/HeroFloatingAssets";
+import { HeroHeadline } from "./components/HeroHeadline";
+
+export function PricingHeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const ctaWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      // Layer 1: Headline blur + upward slide reveal at 0ms
+      if (titleRef.current) {
+        animateTextReveal(titleRef.current, { duration: 0.85, y: 28, blur: 8 });
+      }
+
+      // Layer 1: Subtitle & CTA staggered entrance at 150ms / 280ms
+      if (subtitleRef.current) {
+        animateTextReveal(subtitleRef.current, {
+          duration: 0.75,
+          delay: 0.15,
+          y: 24,
+          blur: 6,
+        });
+      }
+      if (ctaWrapRef.current) {
+        gsap.fromTo(
+          ctaWrapRef.current,
+          { opacity: 0, y: 20, scale: 0.96 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            delay: 0.28,
+            ease: "power3.out",
+          }
+        );
+      }
+
+      // Layer 3: Scroll-linked parallax for surrounding floating illustrations
+      const parallaxNodes = section.querySelectorAll<HTMLElement>("[data-parallax-y]");
+      parallaxNodes.forEach((node) => {
+        const yPercent = Number(node.dataset.parallaxY || "-12");
+        animateParallax(node, { yPercent, trigger: section, scrub: 1 });
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[linear-gradient(180deg,_#FFFFFF_0%,_#F5F7FA_100%)] pt-[60px] pb-[48px] sm:pt-[135px] sm:pb-[100px] lg:pt-[156px] lg:pb-[130px]"
+    >
+      {/* Ambient Radial Sky/Blue Backdrops & Organic Curved Shapes matching Figma 65385:7176 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+      >
+        {/* Top-left & top-right ambient radial washes (Rectangle 8910) */}
+        <span className="absolute -top-[160px] -left-[160px] w-[520px] h-[520px] lg:w-[760px] lg:h-[760px] rounded-full bg-[#9577FE]/12 blur-[130px]" />
+        <span className="absolute -top-[180px] -right-[120px] w-[520px] h-[520px] lg:w-[780px] lg:h-[780px] rounded-full bg-[#77BEFE]/28 blur-[130px]" />
+        {/* Top-center purple-blue glow (Ellipse 106: 1128x71px) */}
+        <span className="absolute top-0 left-1/2 -translate-x-1/2 w-[90%] max-w-[1128px] h-[71px] rounded-full bg-[linear-gradient(90deg,rgba(48,92,216,0.18)_0%,rgba(144,61,209,0.18)_50%,rgba(48,92,216,0.18)_100%)] blur-[70px]" />
+
+        {/* Left organic curved vector shape (Figma 65219:6689) */}
+        <Image
+          src={BgShapeLeft}
+          alt=""
+          className="hidden md:block absolute -left-[340px] xl:-left-[280px] 2xl:-left-[200px] -top-[280px] w-[720px] xl:w-[880px] h-auto opacity-85"
+        />
+
+        {/* Right organic curved vector shape (Figma 65219:6688) */}
+        <Image
+          src={BgShapeRight}
+          alt=""
+          className="hidden md:block absolute -right-[320px] xl:-right-[260px] 2xl:-right-[180px] top-[60px] w-[640px] xl:w-[780px] h-auto opacity-85"
+        />
+      </div>
+
+      {/* Floating 3D Assets */}
+      <HeroFloatingAssets />
+
+      {/* Centered Hero Copy & CTA */}
+      <div className="container relative z-10">
+        <HeroHeadline
+          titleRef={titleRef}
+          subtitleRef={subtitleRef}
+          ctaWrapRef={ctaWrapRef}
+        />
+        <HeroFloatingAssetsMobile />
+      </div>
+    </section>
+  );
+}

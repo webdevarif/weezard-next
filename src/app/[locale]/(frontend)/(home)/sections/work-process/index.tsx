@@ -1,4 +1,6 @@
-import React from 'react';
+"use client";
+
+import React, { useEffect, useRef } from 'react';
 import { Button } from '@/app/[locale]/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselDots } from "@/app/[locale]/components/ui/carousel"
 import MettingIcon from './assets/metting-icon.svg';
@@ -9,11 +11,57 @@ import Image from 'next/image';
 import { GoArrowUpRight } from 'react-icons/go';
 import { Link } from '@/lib/i18n/routing';
 import { motion } from 'framer-motion';
-import { fadeInLeft, fadeInUp, revealFromLeft, staggerContainer, animationModes, childAnimations } from '@/lib/animations/framer';
+import { animationModes, childAnimations } from '@/lib/animations/framer';
+import { gsap, animateScrollTimeline, animateTextReveal, animateMagnetic } from '@/lib/animations/gsap';
 
 const ProcessSection = () => {
   // Animation mode options: 'onLoad' | 'onScroll' | 'onScrollSlow'
   const animationMode = 'onScroll'; // Change this to switch modes
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const timelineContainerRef = useRef<HTMLDivElement>(null);
+  const timelineLineRef = useRef<HTMLDivElement>(null);
+  const ctaButtonRef = useRef<HTMLDivElement>(null);
+
+  // Unified 5-Layer GSAP choreography: Scroll-driven step timeline, header reveal, and magnetic CTA
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let timelineCtx: gsap.Context | undefined;
+
+    const ctx = gsap.context(() => {
+      // Layer 2: Section heading reveal on scroll
+      if (headingRef.current) {
+        animateTextReveal(headingRef.current, { scrollTrigger: true });
+      }
+
+      if (!prefersReducedMotion) {
+        // Layer 3: Scroll-linked connector line & staggered step cards
+        if (timelineContainerRef.current) {
+          timelineCtx = animateScrollTimeline(
+            timelineContainerRef.current,
+            timelineLineRef.current,
+            ".process-step"
+          );
+        }
+
+        // Layer 4: Magnetic CTA button
+        if (ctaButtonRef.current) {
+          cleanups.push(animateMagnetic(ctaButtonRef.current, 0.25));
+        }
+      }
+    }, sectionRef);
+
+    return () => {
+      cleanups.forEach((cleanup) => cleanup());
+      timelineCtx?.revert();
+      ctx.revert();
+    };
+  }, []);
   
   const steps = [
     {
@@ -44,6 +92,7 @@ const ProcessSection = () => {
 
   return (
     <motion.section 
+        ref={sectionRef}
         className="relative w-full z-[0] py-24 bg-background overflow-hidden" 
         {...animationModes[animationMode]}
     >
@@ -64,7 +113,7 @@ const ProcessSection = () => {
                 HOW IT WORKS
               </span>
               
-              <h2 className="text-3xl lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] leading-tight mb-6 max-w-[480px]">
+              <h2 ref={headingRef} className="text-3xl lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] leading-tight mb-6 max-w-[480px]">
                 See Our Work Process for Fully managed IT Services
               </h2>
             </div>
@@ -81,11 +130,17 @@ const ProcessSection = () => {
         {/* Process Steps */}
         <div className="process-steps mt-[50px]">
           {/* Desktop: Grid Layout */}
-          <div className="hidden lg:block">
+          <div className="hidden lg:block" ref={timelineContainerRef}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-[70px] relative">
+              {/* Scroll-driven horizontal progress connector across step icons */}
+              <div
+                ref={timelineLineRef}
+                aria-hidden="true"
+                className="hidden lg:block absolute top-[48px] left-[12.5%] right-[12.5%] h-[2px] bg-gradient-to-r from-[#305CD8]/30 via-[#903DD1]/45 to-[#305CD8]/30 rounded-full -z-[1] pointer-events-none"
+              />
             {steps.map((step, index) => {
               return (
-                <motion.div variants={childAnimations[animationMode].fadeInLeft} key={index} className="process-step text-center relative">
+                <div key={index} className="process-step text-center relative">
                     {/* Connector Lines - Desktop Only */}
                     {index > 0 && (
                         <div className="hidden lg:block absolute bottom-[10px] end-[calc(50%+30px)] w-full h-[calc(100%-60px)] pointer-events-none">
@@ -112,7 +167,7 @@ const ProcessSection = () => {
                   <span className="inline-block text-[18px] leading-[27px] font-semibold text-[#969696]">
                     {step.stepNumber}
                   </span>
-                </motion.div>
+                </div>
               );
             })}
             </div>
@@ -165,12 +220,14 @@ const ProcessSection = () => {
         </div>
         {/* CTA Button */}
         <motion.div variants={childAnimations[animationMode].fadeInUp} className="text-center mt-12">
-            <Button variant={'outline'} size={'lg'} className='w-full md:w-auto rounded-full border border-solid border-navy text-navy hover:border-navy hover:bg-navy hover:text-navy-foreground font-semibold items-center' asChild>
-                <Link href={'#'}>
-                    <span>Schedule a Free Meeting</span>
-                    <GoArrowUpRight className="!h-[24px] !w-[24px]" />
-                </Link>
-            </Button>
+            <div ref={ctaButtonRef} className="inline-flex w-full md:w-auto">
+              <Button variant={'outline'} size={'lg'} className='w-full md:w-auto rounded-full border border-solid border-navy text-navy hover:border-navy hover:bg-navy hover:text-navy-foreground font-semibold items-center' asChild>
+                  <Link href={'#'}>
+                      <span>Schedule a Free Meeting</span>
+                      <GoArrowUpRight className="!h-[24px] !w-[24px]" />
+                  </Link>
+              </Button>
+            </div>
         </motion.div>
       </div>
 

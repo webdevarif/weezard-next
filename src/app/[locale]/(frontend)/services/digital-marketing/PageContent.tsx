@@ -9,26 +9,31 @@ import Pricing from "@/app/[locale]/components/sections/Pricing";
 import DigitalMarketingComparisonTable from "./sections/comparison-table";
 import DigitalMarketingCaseStudies from "./sections/case-studies";
 import DigitalMarketingTestimonials from "./sections/testimonials";
-import Faq from "@/app/[locale]/components/sections/Faq";
+import DigitalMarketingBlogs from "./sections/blogs";
+import DigitalMarketingCtaBanner from "./sections/cta-banner";
+import DigitalMarketingCtaForm from "./sections/cta-form";
+import DigitalMarketingFaq from "./sections/faq";
+import DigitalMarketingConclusion from "./sections/conclusion";
 import { digitalMarketingData } from "./content";
 
 /**
  * Digital Marketing Services Page Content
- * 
- * Complete 12-Section Architecture Extracted from Digital Marketing SVG:
+ *
+ * Complete 13-Section Modular Architecture aligned with Figma 64834:16059:
  * 1.  HeroSection: sections/hero/index.tsx
- * 2.  FeaturesSection (Why Choose Us): sections/features/index.tsx
- * 3.  StepProcessSection: sections/step-process/index.tsx
- * 4.  RecentProjectsSection: sections/recent-projects/index.tsx
+ * 2.  FeaturesSection (Why Digital Marketing): sections/features/index.tsx
+ * 3.  ServicesSection (Dark #092856 What's Included, Figma 64923:5765): sections/step-process/index.tsx
+ * 4.  StepProcessSection (How We Craft Your Marketing Strategy): sections/recent-projects/index.tsx
  * 5.  PricingSection: @/app/[locale]/components/sections/Pricing
- * 6.  ComparisonTableSection: sections/comparison-table/index.tsx
+ * 6.  ComparisonTableSection (Figma 65283:7483): sections/comparison-table/index.tsx
  * 7.  CaseStudiesSection: sections/case-studies/index.tsx
  * 8.  TestimonialsSection: sections/testimonials/index.tsx
- * 9.  BlogsSection: sections/blogs/index.tsx
- * 10. CtaBannerSection: sections/cta-banner/index.tsx
- * 11. CtaFormSection: sections/cta-form/index.tsx
- * 12. FaqSection: @/app/[locale]/components/sections/Faq
- * 
+ * 9.  BlogsSection (Resources & Insights): sections/blogs/index.tsx
+ * 10. CtaBannerSection (High-Impact Growth CTA): sections/cta-banner/index.tsx
+ * 11. CtaFormSection (Interactive Free Audit Form): sections/cta-form/index.tsx
+ * 12. FaqSection (Figma 64939:5072): sections/faq/index.tsx
+ * 13. ConclusionSection (Figma 64939:5143): sections/conclusion/index.tsx
+ *
  * Single Source of Truth: content.ts
  */
 export function PageContent() {
@@ -39,19 +44,19 @@ export function PageContent() {
       {/* 1. Hero Section */}
       <DigitalMarketingHero data={data.hero} />
 
-      {/* 2. Why Choose Us / Features */}
+      {/* 2. Why Digital Marketing / Features */}
       <DigitalMarketingFeatures data={data.features} />
 
-      {/* 3. Step-by-Step Growth Process */}
+      {/* 3. Dark #092856 Marketing Services Section (Figma 64923:5765) */}
       <DigitalMarketingProcess data={data.process} />
 
-      {/* 4. Recent Marketing Projects & Campaigns (Strategy Roadmap) */}
+      {/* 4. How We Craft Your Marketing Strategy (5-Step Roadmap) */}
       <DigitalMarketingRecentProjects data={data.strategy} />
 
-      {/* 5. Pricing (Starter, Growth, Scale) */}
+      {/* 5. Pricing (Starter Growth, Growth Acceleration, Scale Enterprise) */}
       <Pricing data={data.pricing} />
 
-      {/* 6. Dynamic Comparison Table */}
+      {/* 6. Dynamic Comparison Table (Figma 65283:7483) */}
       <DigitalMarketingComparisonTable data={data.comparisonTable} />
 
       {/* 7. Real Case Studies & Impact */}
@@ -60,17 +65,20 @@ export function PageContent() {
       {/* 8. Client Testimonials & Feedback */}
       <DigitalMarketingTestimonials data={data.testimonials} />
 
-      {/* 9. Global FAQ Section with Ambient Shapes */}
-      <Faq
-        data={data.faq}
-        shapes={
-          <>
-            <span className="hidden lg:inline-block bg-[#86DDF1] w-[565px] aspect-[6/10] rounded-[50%] opacity-20 blur-[300px] absolute top-0 start-0 -z-[1]"></span>
-            <span className="hidden lg:inline-block bg-[#EAD53F] opacity-10 w-[565px] aspect-[6/10] rounded-[50%] blur-[250px] absolute bottom-[10%] start-[20%] -z-[1]"></span>
-            <span className="inline-block bg-purple h-[230px] w-[230px] lg:h-[450px] lg:max-h-[45vw] lg:max-w-[30vw] lg:w-[365px] rounded-[50%] blur-[200px] absolute bottom-[20%] start-0 lg:start-auto lg:bottom-0 lg:end-0 -z-[1] opacity-15"></span>
-          </>
-        }
-      />
+      {/* 9. Latest Marketing Insights & Growth Guides */}
+      <DigitalMarketingBlogs data={data.blogs} />
+
+      {/* 10. High-Impact Growth CTA Banner */}
+      <DigitalMarketingCtaBanner data={data.ctaBanner} />
+
+      {/* 11. Interactive Free Marketing Audit Form */}
+      <DigitalMarketingCtaForm data={data.ctaForm} />
+
+      {/* 12. FAQ Section with "Still have a questions?" Banner (Figma 64939:5072) */}
+      <DigitalMarketingFaq data={data.faq} />
+
+      {/* 13. Conclusion Summary Card with Gradient Accent Border (Figma 64939:5143) */}
+      <DigitalMarketingConclusion data={data.conclusion} />
     </main>
   );
 }
