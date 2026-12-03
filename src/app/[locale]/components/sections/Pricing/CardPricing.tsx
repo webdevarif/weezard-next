@@ -1,23 +1,48 @@
+"use client";
+
 import { CheckIcon } from '@/lib/icons';
 import { cn } from '@/lib/utils';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from '@/lib/i18n/routing';
 import { Button } from '../../ui/button';
 import { PricingCardDataProps } from './types';
+import { gsap, animateCardTilt } from '@/lib/animations/gsap';
 
 /**
  * CardPricing Component
- * Renders individual pricing tier cards (Starter, Growth, Scale)
- * Matches exact Figma mobile (430px) and desktop specifications
+ * Renders individual pricing tier cards (Starter, Growth, Scale) with subtle 3D tilt hover.
+ * Matches exact Figma mobile (430px) and desktop specifications.
  */
 const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
   const isGrowth = Boolean(data.isFeatured || data.title?.toLowerCase() === 'growth');
   const isScale = data.title?.toLowerCase() === 'scale';
   const buttonLabel = data.actionButton?.label || (isGrowth ? 'Get Growth Package' : isScale ? 'Claim This Package' : 'Talk to us');
 
+  useEffect(() => {
+    if (!cardRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Layer 4: Subtle tactile 3D tilt-reactive hover while preserving featured card styling
+    let cleanupTilt: (() => void) | undefined;
+    const ctx = gsap.context(() => {
+      cleanupTilt = animateCardTilt(cardRef.current!, {
+        maxTilt: 3.5,
+        scale: 1.01,
+      });
+    }, cardRef);
+
+    return () => {
+      cleanupTilt?.();
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <div className={cn(
-      `rounded-[16px] h-full p-[20px] sm:p-[28px] lg:p-[30px] relative z-[1] border border-solid gap-y-[20px] sm:gap-y-[24px] lg:gap-y-[32px] flex flex-col transition-all duration-300`,
+    <div
+      ref={cardRef}
+      className={cn(
+      `rounded-[16px] h-full p-[20px] sm:p-[28px] lg:p-[30px] relative z-[1] border border-solid gap-y-[20px] sm:gap-y-[24px] lg:gap-y-[32px] flex flex-col transition-shadow duration-300`,
       isGrowth 
         ? 'bg-[#305CD8] border-[#4C75F2] shadow-[0px_20px_50px_rgba(48,92,216,0.35)]' 
         : 'bg-[#092856] bg-[linear-gradient(180deg,_#305CD8_-71.64%,_rgba(48,92,216,0)_37.88%)] border-[#305CD8] shadow-[0px_20px_60px_rgba(37,75,148,0.13)]'
@@ -147,21 +172,28 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
               asChild
               variant={'default'} 
               className={cn(
-                'text-body-small font-bold w-full h-[48px] rounded-full py-[14px] px-[16px] items-center justify-center gap-[8px] transition-all duration-200',
+                'w-full max-w-[360px] mx-auto h-[48px] rounded-full py-[12px] px-[24px] items-center justify-center gap-[5px] transition-all duration-200 font-manrope text-[14px] leading-[20px] font-bold tracking-[-0.01em]',
                 isGrowth 
                   ? 'bg-yellow hover:bg-yellow/90 text-navy shadow-md' 
                   : isScale
-                    ? 'border border-[#305CD8] bg-transparent hover:bg-[#305CD8]/20 text-white'
+                    ? 'bg-[rgba(15,64,151,0.6)] hover:bg-[rgba(15,64,151,0.8)] text-white shadow-[0px_9px_45px_rgba(0,95,200,0.17)] border-0'
                     : 'bg-[#0F4097] hover:bg-[#2196F3] text-white'
               )}
             >
                 <Link href={data.actionButton?.href || "/contact-us"}>
                   <span>{buttonLabel}</span>
-                  <svg className='w-[20px] h-[20px] shrink-0' width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg 
+                    className={cn(isScale ? 'w-[24px] h-[24px]' : 'w-[20px] h-[20px]', 'shrink-0')} 
+                    width={isScale ? "24" : "20"} 
+                    height={isScale ? "24" : "20"} 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                       <path 
                         d="M6 18L18 6M18 6H10M18 6V14" 
                         stroke={isGrowth ? "#092856" : "#ffffff"} 
-                        strokeWidth="2" 
+                        strokeWidth={isScale ? "1.5" : "2"} 
                         strokeLinecap="round" 
                         strokeLinejoin="round"
                       />

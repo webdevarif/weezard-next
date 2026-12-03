@@ -1,21 +1,61 @@
-import React from 'react';
+"use client";
+
+import React, { useEffect, useRef } from 'react';
 import { Button } from '../../ui/button';
 import Link from 'next/link';
 import CardPricing from './CardPricing';
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 import { PricingSectionDataProps } from './types';
+import { gsap, animateTextReveal } from '@/lib/animations/gsap';
 
 /**
  * Pricing Section Component
  * Renders the responsive pricing tiers and bottom custom quote CTA banner
+ * with unified GSAP scroll reveal animations.
  */
 const Pricing = ({
     data
 }: {
     data: PricingSectionDataProps
 }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerTitleRef = useRef<HTMLHeadingElement>(null);
+  const headerDescRef = useRef<HTMLDivElement>(null);
+  const cardsGridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Layer 2: Scroll-triggered header title reveal and staggered pricing cards entrance
+    const ctx = gsap.context(() => {
+      if (headerTitleRef.current) {
+        animateTextReveal(headerTitleRef.current, { scrollTrigger: true });
+      }
+      if (headerDescRef.current) {
+        animateTextReveal(headerDescRef.current, { scrollTrigger: true, delay: 0.12, y: 20, blur: 5 });
+      }
+
+      if (!prefersReducedMotion && cardsGridRef.current && cardsGridRef.current.children.length) {
+        gsap.from(cardsGridRef.current.children, {
+          opacity: 0,
+          y: 32,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: cardsGridRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className='bg-navy text-navy-foreground py-[50px] sm:py-[60px] lg:py-[120px] space-y-[36px] sm:space-y-[50px]'>
+    <section ref={sectionRef} className='bg-navy text-navy-foreground py-[50px] sm:py-[60px] lg:py-[120px] space-y-[36px] sm:space-y-[50px]'>
         {data && data.header && (
           <div className="container">
             <div className="grid md:grid-cols-[5fr_6fr] gap-[16px] md:gap-[40px] lg:gap-[60px]">
@@ -26,13 +66,13 @@ const Pricing = ({
                       </span>
                     )}
                     {data.header.title && (
-                      <h2 className='text-subtitle-2 sm:text-title-2 font-bold'>
+                      <h2 ref={headerTitleRef} className='text-subtitle-2 sm:text-title-2 font-bold'>
                         {data.header.title}
                       </h2>
                     )}
                 </div>
                 {data.header.content && (
-                    <div className='text-heading-2'>
+                    <div ref={headerDescRef} className='text-heading-2'>
                         <ExpandableParagraph 
                             text={data.header.content}
                             variant="yellow"
@@ -45,7 +85,7 @@ const Pricing = ({
         )}
         
         <div className="container">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] sm:gap-[30px]">
+            <div ref={cardsGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] sm:gap-[30px]">
                 {data && data?.list && data.list.map((card, index) => (
                   <div key={index} className="grid__item h-full">
                     <CardPricing data={card}/>

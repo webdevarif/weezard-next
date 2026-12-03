@@ -30,10 +30,12 @@ import { Link } from '@/lib/i18n/routing';
 
 const Faq = ({
     data,
-    shapes
+    shapes,
+    className,
 }: {
     shapes?: React.ReactNode
     data: FaqDataProps
+    className?: string
 }) => {
     // Track selected category
     const [activeCategoryIndex, setActiveCategoryIndex] = useState(0) 
@@ -41,7 +43,7 @@ const Faq = ({
     const activeCategory = data.categories[activeCategoryIndex] || data.categories[0];
     
     return (
-    <section className='py-[60px] lg:py-[100px] relative space-y-[20px] lg:space-y-[50px] z-[1] overflow-hidden'>
+    <section className={cn('pt-[60px] pb-[60px] lg:pt-[100px] lg:pb-[100px] relative space-y-[20px] lg:space-y-[50px] z-[1] overflow-hidden', className)}>
         <div className={cn('container', data.variant === 'center' && 'max-w-[920px]')}>
             <div className={`${data.variant === 'center' || data.variant === 'double' ? 'space-y-[32px] lg:space-y-[40px]' : 'grid grid-cols-1 gap-[20px] lg:grid-cols-[390px_1fr] lg:gap-[60px]'}`}>
                 <div className="space-y-[16px]">
@@ -98,10 +100,10 @@ const Faq = ({
                             key={`faq-${activeCategoryIndex}-${index}`}
                             value={`item-${index + 1}`}
                             className={cn(
-                                'group overflow-hidden border border-[#E5E7EB] p-[18px] sm:p-[22px] lg:p-[24px] !rounded-[12px] sm:!rounded-[14px] bg-background transition-all duration-200',
+                                'group overflow-hidden !border border-solid !border-[#CECECE] p-[16px] sm:p-[20px] lg:p-[24px] !rounded-[10px] lg:!rounded-[14px] bg-white transition-all duration-200',
                                 data.variant === 'center' || data.variant === 'double' 
-                                    ? 'data-[state=open]:bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] data-[state=open]:text-white data-[state=open]:border-transparent shadow-[0_2px_10px_rgba(0,0,0,0.03)]' 
-                                    : 'data-[state=open]:bg-navy data-[state=open]:text-navy-foreground'
+                                    ? 'data-[state=open]:bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] data-[state=open]:text-white data-[state=open]:!border-transparent shadow-[0_2px_10px_rgba(0,0,0,0.03)]' 
+                                    : 'data-[state=open]:bg-navy data-[state=open]:text-navy-foreground data-[state=open]:!border-transparent'
                             )}
                             >
                             <AccordionTrigger 
@@ -141,7 +143,7 @@ const Faq = ({
                                 <span className="text-left font-semibold">{item.title}</span>
                                 </div>
                             </AccordionTrigger>
-                            <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[6px]", data.variant !== "center" && data.variant !== "double" && "ps-[45px] lg:ps-[50px]")}>
+                            <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[4px]", data.variant !== "center" && data.variant !== "double" && "ps-[42px] lg:ps-[52px]")}>
                                 <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-normal font-dm-sans leading-[1.65] text-secondary group-data-[state=open]:text-white/90">
                                     {item.content}
                                 </p>
@@ -151,8 +153,8 @@ const Faq = ({
                     </Accordion>
                     </div>
                     {data.question && (
-                        <div className='bg-[#EEF2F9] -mx-[15px] lg:mx-0 rounded-[16px] py-[40px] lg:py-[45px] px-[20px] sm:px-[35px] lg:px-[45px] text-center lg:text-left flex flex-col-reverse lg:flex-row justify-between items-center gap-[30px]'>
-                            <div>
+                        <div className='bg-[#EEF2F9] -mx-[15px] lg:mx-0 rounded-[16px] pt-[40px] pb-0 sm:pb-[40px] lg:py-[45px] px-[20px] sm:px-[35px] lg:px-[45px] text-center lg:text-left flex flex-col-reverse lg:flex-row justify-between items-center gap-[20px] lg:gap-[30px]'>
+                            <div className="pb-[35px] sm:pb-0">
                                 {data.question.title && (
                                     <h4 className='text-[26px] sm:text-[32px] lg:text-[36px] font-bold text-navy font-dm-sans mb-[18px] lg:mb-[32px] tracking-[-0.02em]'>
                                         {data.question.title}
@@ -167,9 +169,9 @@ const Faq = ({
                                     </Button>
                                 )}
                             </div>
-                            <div>
+                            <div className="flex justify-center items-end self-center lg:self-auto">
                                 <Image 
-                                    className='max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] h-auto' 
+                                    className='max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] h-auto block' 
                                     src={QuestionBanner.src} 
                                     width={QuestionBanner.width} 
                                     height={QuestionBanner.height} 

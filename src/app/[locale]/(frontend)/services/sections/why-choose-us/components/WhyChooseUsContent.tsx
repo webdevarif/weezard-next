@@ -87,7 +87,7 @@ export const WhyChooseUsContent: React.FC = () => {
           className="w-fit inline-flex items-center gap-[8px] bg-blue hover:bg-blue/90 text-white h-[50px] sm:h-[56px] px-[24px] sm:px-[30px] rounded-full font-semibold text-[15px] sm:text-[16px] shadow-[0px_8px_20px_rgba(48,92,216,0.25)]"
           asChild
         >
-          <Link href="/contact" className="inline-flex items-center gap-[8px]">
+          <Link href="/contact-us" className="inline-flex items-center gap-[8px]">
             <span>Let’s Talk About Your Business</span>
             <GoArrowUpRight className="!w-[18px] !h-[18px] shrink-0" />
           </Link>

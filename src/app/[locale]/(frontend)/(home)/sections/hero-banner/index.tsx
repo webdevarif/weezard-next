@@ -1,7 +1,10 @@
+"use client";
+
 import Image from 'next/image';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from "framer-motion";
-import { fadeInDown, fadeInLeft, fadeInRight, fadeInUp, revealFromLeft, staggerContainer } from "@/lib/animations/framer";
+import { fadeInLeft, fadeInRight, fadeInUp, revealFromLeft, staggerContainer } from "@/lib/animations/framer";
+import { gsap, animateTextReveal, animateParallax, animateMagnetic } from "@/lib/animations/gsap";
 import ManLaptop from './assets/man-with-laptop.png';
 import Shape1 from './assets/shape-1.png';
 import YearsExperienceIcon from './assets/years-experience.png';
@@ -18,21 +21,81 @@ import YearsExperienceMIcon from './assets/years-experience-mobile-icon.png';
 import ProfessionalTeamMIcon from './assets/professional-team-mobile-icon.png';
 import GYourBusinessMIcon from './assets/growth-your-business-mobile-icon.png';
 import CoolShape from './assets/cool-shape.svg';
+import HeroAwardsBadge from './components/HeroAwardsBadge';
 
 const HeroBanner = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const descRef = useRef<HTMLDivElement>(null);
+  const primaryCtaRef = useRef<HTMLDivElement>(null);
+  const topGlowRef = useRef<HTMLDivElement>(null);
+  const coolShapeRef = useRef<HTMLDivElement>(null);
+  const shape1Ref = useRef<HTMLDivElement>(null);
+  const rightRingRef = useRef<HTMLDivElement>(null);
+  const awardsBadgeRef = useRef<HTMLDivElement>(null);
+  const badgeGoalRef = useRef<HTMLDivElement>(null);
+  const badgeExpRef = useRef<HTMLDivElement>(null);
+  const badgeGrowthRef = useRef<HTMLDivElement>(null);
+  const growUpRef = useRef<HTMLDivElement>(null);
+
+  // Unified 5-Layer GSAP choreography: Hero headline reveal, scroll parallax on floating badges/shapes, and magnetic primary CTA
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const ctx = gsap.context(() => {
+      // Layer 1 (0ms): Blur + upward slide reveal on hero headline
+      if (headlineRef.current) {
+        animateTextReveal(headlineRef.current, { delay: 0 });
+      }
+      if (descRef.current) {
+        animateTextReveal(descRef.current, { delay: 0.15, y: 20, blur: 5 });
+      }
+
+      if (!prefersReducedMotion) {
+        const trigger = sectionRef.current ?? undefined;
+
+        // Layer 3: Scroll-linked multi-layer parallax on background shapes & floating badges
+        if (topGlowRef.current) animateParallax(topGlowRef.current, { yPercent: -15, trigger });
+        if (coolShapeRef.current) animateParallax(coolShapeRef.current, { yPercent: -24, trigger });
+        if (shape1Ref.current) animateParallax(shape1Ref.current, { yPercent: -10, trigger });
+        if (rightRingRef.current) animateParallax(rightRingRef.current, { yPercent: 14, trigger });
+        if (awardsBadgeRef.current) animateParallax(awardsBadgeRef.current, { yPercent: -8, trigger });
+        if (badgeGoalRef.current) animateParallax(badgeGoalRef.current, { yPercent: -18, trigger });
+        if (badgeExpRef.current) animateParallax(badgeExpRef.current, { yPercent: -12, trigger });
+        if (badgeGrowthRef.current) animateParallax(badgeGrowthRef.current, { yPercent: -20, trigger });
+        if (growUpRef.current) animateParallax(growUpRef.current, { yPercent: -26, trigger });
+
+        // Layer 4: Magnetic pointer-follow pull on primary CTA button
+        if (primaryCtaRef.current) {
+          cleanups.push(animateMagnetic(primaryCtaRef.current, 0.25));
+        }
+      }
+    }, sectionRef);
+
+    return () => {
+      cleanups.forEach((cleanup) => cleanup());
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <motion.section className='py-[60px] lg:py-[100px] overflow-hidden relative z-0 bg-[#f5f7fa]'
+    <motion.section ref={sectionRef} className='py-[60px] lg:py-[100px] overflow-hidden relative z-0 bg-[#f5f7fa]'
         variants={staggerContainer}
         initial="hidden"
         animate="visible">            
-        <motion.div className='hidden md:block bg-[linear-gradient(272.91deg,#C7B0FE_17.7%,#305CD8_88.86%)] absolute w-[85vw] h-[40px] inline-block -top-3 start-2/4 -translate-x-2/4 rounded-[50%] blur-[60.5px] -z-[1]'>
-        </motion.div>
+        <div ref={topGlowRef} className='hidden md:block bg-[linear-gradient(272.91deg,#C7B0FE_17.7%,#305CD8_88.86%)] absolute w-[85vw] h-[40px] inline-block -top-3 start-2/4 -translate-x-2/4 rounded-[50%] blur-[60.5px] -z-[1]'>
+        </div>
 
-        <motion.div variants={fadeInLeft} className="hidden md:block w-[145px] aspect-square absolute z-[-1] top-[10px] -start-[50px]" 
-            animate={{ rotate: 360 }} transition={{ repeat: Infinity, repeatType: "loop", duration: 20,  delay: 0, ease: "linear", }}
-        >
-            <Image src={CoolShape} alt='Cool Shape' fill style={{objectFit: 'contain', objectPosition: 'center'}}/>
-        </motion.div>
+        <div ref={coolShapeRef} className="hidden md:block w-[145px] aspect-square absolute z-[-1] top-[10px] -start-[50px]">
+          <motion.div variants={fadeInLeft} className="w-full h-full relative" 
+              animate={{ rotate: 360 }} transition={{ repeat: Infinity, repeatType: "loop", duration: 20,  delay: 0, ease: "linear", }}
+          >
+              <Image src={CoolShape} alt='Cool Shape' fill style={{objectFit: 'contain', objectPosition: 'center'}}/>
+          </motion.div>
+        </div>
         <div className="container">
             <div className="grid lg:grid-cols-[6fr_7fr] gap-x-[20px] items-center">
                 <div className="grid__item">
@@ -40,26 +103,35 @@ const HeroBanner = () => {
                         <Image src={Stars} className='max-w-full' alt='Stars' />
                         <span>(4,5/5) Trusted by 500+ Businesses</span>
                     </motion.div>
-                    <motion.h1 variants={fadeInUp} className="text-[34px] sm:text-[46px] lg:text-[72px] leading-[1.2] mb-[20px] sm:mb-[24px] text-navy font-bold font-dm-sans -tracking-[0.03em]">
+                    <h1 ref={headlineRef} className="text-[34px] sm:text-[46px] lg:text-[72px] leading-[1.2] mb-[20px] sm:mb-[24px] text-navy font-bold font-dm-sans -tracking-[0.03em]">
                         Easy <span className="text-blue">IT Services</span> for Small Businesses
-                    </motion.h1>
-                    <motion.div variants={fadeInUp} className="text-body-base sm:text-heading-2 font-normal text-secondary mb-[28px] sm:mb-[35px]">
+                    </h1>
+                    <div ref={descRef} className="text-body-base sm:text-heading-2 font-normal text-secondary mb-[28px] sm:mb-[35px]">
                         <p>Looking for white label or fully managed IT services for small businesses? Welcome to Weezard! We make it easy to scale your offerings with expert design, web development, digital marketing, and more. Grow your business and transform it to a brand</p>
-                    </motion.div>
+                    </div>
                     <motion.div variants={fadeInUp} className="flex gap-[20px] flex-wrap items-center">
-                        <Button variant={'default'} className='w-full md:w-auto bg-blue hover:bg-blue rounded-full' size={'lg'} asChild>
-                            <Link href={'#'}>
-                                <span>Audit Your Website for Free</span>
-                                <GoArrowUpRight className="!h-[20px] !w-[20px]" />
-                            </Link>
-                        </Button>
+                        <div ref={primaryCtaRef} className="w-full md:w-auto">
+                          <Button variant={'default'} className='w-full md:w-auto bg-blue hover:bg-blue rounded-full' size={'lg'} asChild>
+                              <Link href="/contact-us">
+                                  <span>Audit Your Website for Free</span>
+                                  <GoArrowUpRight className="!h-[20px] !w-[20px]" />
+                              </Link>
+                          </Button>
+                        </div>
                         <Button variant={'outline'} size={'lg'} className='w-full md:w-auto rounded-full border border-solid border-navy text-navy hover:border-navy hover:bg-navy hover:text-navy-foreground' asChild>
-                            <Link href={'#'}>
+                            <Link href="/contact-us">
                                 <span>Book a Free Consultation</span>
                                 <GoArrowUpRight className="!h-[20px] !w-[20px]" />
                             </Link>
                         </Button>
                     </motion.div>
+
+                    {/* Desktop Hero Awards Badge - positioned directly under CTA buttons */}
+                    <div ref={awardsBadgeRef} className="hidden md:block -ml-[60px] -mt-[14px]">
+                      <motion.div variants={fadeInUp}>
+                          <HeroAwardsBadge count="10+" label="Award" />
+                      </motion.div>
+                    </div>
 
 
 
@@ -244,16 +316,19 @@ const HeroBanner = () => {
                             <Image src={ManLaptop} alt='Man Laptop' fill style={{objectFit: 'contain'}}/>
                         </motion.div>
 
-                        <motion.div
-                            variants={revealFromLeft}
-                            className="absolute -top-[30%] start-0 min-w-[55vw] h-full overflow-hidden"
-                            >
-                            <Image src={Shape1} alt="Shape" fill style={{objectFit: 'contain', objectPosition: 'left'}} />
-                        </motion.div>
+                        <div ref={shape1Ref} className="absolute -top-[30%] start-0 min-w-[55vw] h-full overflow-hidden">
+                          <motion.div
+                              variants={revealFromLeft}
+                              className="relative w-full h-full"
+                              >
+                              <Image src={Shape1} alt="Shape" fill style={{objectFit: 'contain', objectPosition: 'left'}} />
+                          </motion.div>
+                        </div>
 
 
                         {/* Business Goal */}
-                        <motion.div variants={fadeInRight} className='bg-[linear-gradient(109.13deg,#305CD8_-38.26%,rgba(48,92,216,0)_37.5%)] p-[20px] rounded-[8px] flex gap-1 items-center shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base text-secondary absolute top-[30%] -start-[95px] bg-white font-semibold'>
+                        <div ref={badgeGoalRef} className="absolute top-[30%] -start-[95px]">
+                          <motion.div variants={fadeInRight} className='bg-[linear-gradient(109.13deg,#305CD8_-38.26%,rgba(48,92,216,0)_37.5%)] p-[20px] rounded-[8px] flex gap-1 items-center shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base text-secondary bg-white font-semibold'>
                             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M19.7228 24.6229C16.1817 28.1641 9.67578 27.3405 5.14637 22.8523C0.658135 18.3229 -0.124218 11.7758 3.41696 8.27583L4.52872 7.16406L20.8758 23.4699L19.7228 24.6229Z" fill="#CC104A"/>
                                 <path d="M20.7941 23.553C17.253 27.0941 10.7471 26.2706 6.21766 21.7824C1.68825 17.253 0.905895 10.7471 4.44707 7.2059C7.98825 3.66472 14.4941 4.48825 18.9824 8.97648C20.3412 10.3353 21.3706 11.9 22.0294 13.4647C22.2353 14 22.4412 14.4941 22.5647 15.0294C23.4706 18.2412 22.8941 21.453 20.7941 23.553Z" fill="#F34B58"/>
@@ -271,7 +346,8 @@ const HeroBanner = () => {
                                 <path d="M20.6699 6.91882C21.0405 6.4247 21.4935 5.93058 21.9464 5.47764C22.1935 5.27176 22.9346 4.53058 22.6464 4.81882C22.8935 4.61294 23.1405 4.40705 23.3876 4.20117C23.1817 4.44823 22.9758 4.69529 22.7699 4.94235C22.564 5.18941 22.317 5.39529 22.1111 5.64235C21.6582 6.09529 21.2052 6.50705 20.6699 6.91882Z" fill="white"/>
                             </svg>
                             <span>Business goal</span>
-                        </motion.div>
+                          </motion.div>
+                        </div>
 
                         
                         {/* Client Satisfaction */}
@@ -281,27 +357,35 @@ const HeroBanner = () => {
                         </motion.div>
 
                         {/* Client Satisfaction */}
-                        <motion.div variants={fadeInRight} className='bg-[linear-gradient(301.37deg,#305CD8_-71.49%,rgba(48,92,216,0)_42.23%)] p-[20px] rounded-[8px] grid grid-cols-[60px_1fr] items-center gap-[14px] shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base text-secondary absolute -bottom-[30px] -start-[50px] bg-white font-semibold z-[3]'>
-                            <Image src={YearsExperienceIcon} alt='Years of Experience'/>
-                            <div>
-                                <div className="text-[64px] leading-[1] text-left font-bold text-navy font-dm-sans">12+</div>
-                                <div>Year of Experience</div>
-                            </div>
-                        </motion.div>
+                        <div ref={badgeExpRef} className="absolute -bottom-[30px] -start-[50px] z-[3]">
+                          <motion.div variants={fadeInRight} className='bg-[linear-gradient(301.37deg,#305CD8_-71.49%,rgba(48,92,216,0)_42.23%)] p-[20px] rounded-[8px] grid grid-cols-[60px_1fr] items-center gap-[14px] shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base text-secondary bg-white font-semibold'>
+                              <Image src={YearsExperienceIcon} alt='Years of Experience'/>
+                              <div>
+                                  <div className="text-[64px] leading-[1] text-left font-bold text-navy font-dm-sans">12+</div>
+                                  <div>Year of Experience</div>
+                              </div>
+                          </motion.div>
+                        </div>
 
                         {/* Grow Business */}
-                        <motion.div variants={fadeInLeft} className='bg-[linear-gradient(109.13deg,#305CD8_-38.26%,rgba(48,92,216,0)_37.5%)] p-[20px] rounded-[8px] flex gap-2 items-center shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base leading-[1.4] text-secondary absolute -bottom-[30px] end-[30px] bg-white font-semibold z-[3] text-start'>
-                            <Image src={GrowthIcon} alt='Growth' />
-                            <span>Growth your <br />Business</span>
-                        </motion.div>
+                        <div ref={badgeGrowthRef} className="absolute -bottom-[30px] end-[30px] z-[3]">
+                          <motion.div variants={fadeInLeft} className='bg-[linear-gradient(109.13deg,#305CD8_-38.26%,rgba(48,92,216,0)_37.5%)] p-[20px] rounded-[8px] flex gap-2 items-center shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base leading-[1.4] text-secondary bg-white font-semibold text-start'>
+                              <Image src={GrowthIcon} alt='Growth' />
+                              <span>Growth your <br />Business</span>
+                          </motion.div>
+                        </div>
 
 
-                        <motion.div variants={fadeInUp} className='w-[85px] h-[65px] absolute -end-[20px] bottom-[40%] z-[3] drop-shadow-[-15px_20px_40px_rgba(181,217,245,0.75)]'>
-                            <Image src={GrowUpIcon} alt='Grow Up' fill style={{objectFit: 'contain'}}/>
+                        <div ref={growUpRef} className="w-[85px] h-[65px] absolute -end-[20px] bottom-[40%] z-[3]">
+                          <motion.div variants={fadeInUp} className='relative w-full h-full drop-shadow-[-15px_20px_40px_rgba(181,217,245,0.75)]'>
+                              <Image src={GrowUpIcon} alt='Grow Up' fill style={{objectFit: 'contain'}}/>
 
-                        </motion.div>
+                          </motion.div>
+                        </div>
                         
-                        <motion.div variants={fadeInRight} className='w-[840px] max-w-[50vw] aspect-square blur-[77px] border-[64px] border-solid border-blue rounded-full absolute -end-[22vw] -top-[15vw] -z-[1]'></motion.div>
+                        <div ref={rightRingRef} className="w-[840px] max-w-[50vw] aspect-square absolute -end-[22vw] -top-[15vw] -z-[1]">
+                          <motion.div variants={fadeInRight} className='w-full h-full blur-[77px] border-[64px] border-solid border-blue rounded-full'></motion.div>
+                        </div>
 
                     </motion.div>
                 </div>
