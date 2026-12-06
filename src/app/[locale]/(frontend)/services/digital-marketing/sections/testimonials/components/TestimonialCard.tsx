@@ -54,21 +54,21 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ item }) => {
   return (
     <div
       ref={cardRef}
-      className="w-full max-w-[410px] rounded-[10px] bg-white p-7 sm:p-[30px_35px] flex flex-col justify-between border border-solid border-[#E1E1E1] shadow-none transition-all duration-300 cursor-pointer hover:border-transparent hover:shadow-[0px_10px_80px_rgba(30,96,221,0.12)]"
+      className="w-full max-w-[410px] rounded-[10px] bg-white py-[30px] px-[24px] sm:p-[30px_35px] flex flex-col justify-between gap-[24px] lg:gap-0 border border-solid border-[#E1E1E1] shadow-none transition-all duration-300 cursor-pointer hover:border-transparent hover:shadow-[0px_10px_80px_rgba(30,96,221,0.12)]"
     >
-      <div className="flex flex-col gap-5 sm:gap-[25px]">
+      <div className="flex flex-col gap-[12px] lg:gap-[25px]">
         {/* Star Rating */}
         <StarRating rating={item.rating || 5} />
 
         {/* Testimonial Quote */}
-        <p className="font-manrope font-normal text-[16px] sm:text-[18px] leading-[25px] sm:leading-[27px] text-[#495162] break-words">
+        <p className="font-manrope font-normal text-[16px] sm:text-[18px] leading-[27px] text-[#495162] break-words">
           {item.content}
         </p>
       </div>
 
       {/* Author Profile */}
-      <div className="flex items-center gap-3 sm:gap-[12px] pt-6 sm:pt-8 mt-auto">
-        <div className="relative w-[50px] h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#E8EDF5]">
+      <div className="flex items-center gap-[8px] lg:gap-[12px] lg:pt-8 mt-auto">
+        <div className="relative w-[40px] h-[40px] lg:w-[50px] lg:h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#E8EDF5]">
           <Image
             src={item.author.avatar}
             alt={item.author.name}
@@ -78,7 +78,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ item }) => {
           />
         </div>
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="font-manrope font-bold text-[16px] leading-[24px] text-[#092856] truncate">
+          <span className="font-manrope font-bold text-[14px] leading-[20px] lg:text-[16px] lg:leading-[24px] text-[#092856] truncate">
             {item.author.name}
           </span>
           <span className="font-manrope font-normal text-[14px] leading-[22px] text-[#495162] truncate">

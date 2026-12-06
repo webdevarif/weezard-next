@@ -76,8 +76,8 @@ export function PageContent() {
       {/* 3. Filterable & Paginated Client Testimonials */}
       <ReviewsTestimonialsSection />
 
-      {/* 4. Shared Promo Banner CTA */}
-      <section className="pt-[16px] lg:pt-[24px]">
+      {/* 4. Shared Promo Banner CTA (27px below Testimonials on Desktop per Figma) */}
+      <section className="pt-0 -mt-[16px] lg:-mt-[90px] relative z-10">
         <div className="container max-w-[1320px]">
           <PromoBanner
             title="Let’s Build Something Great Together"

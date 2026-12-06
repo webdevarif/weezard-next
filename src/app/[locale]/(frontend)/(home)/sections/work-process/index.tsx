@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Button } from '@/app/[locale]/components/ui/button';
+import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 import { Carousel, CarouselContent, CarouselItem, CarouselDots } from "@/app/[locale]/components/ui/carousel"
 import MettingIcon from './assets/metting-icon.svg';
 import LaunchGrowIcon from './assets/launch-grow-icon.svg';
@@ -21,7 +22,6 @@ const ProcessSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const timelineContainerRef = useRef<HTMLDivElement>(null);
-  const timelineLineRef = useRef<HTMLDivElement>(null);
   const ctaButtonRef = useRef<HTMLDivElement>(null);
 
   // Unified 5-Layer GSAP choreography: Scroll-driven step timeline, header reveal, and magnetic CTA
@@ -40,11 +40,11 @@ const ProcessSection = () => {
       }
 
       if (!prefersReducedMotion) {
-        // Layer 3: Scroll-linked connector line & staggered step cards
+        // Layer 3: Staggered step cards entrance on scroll
         if (timelineContainerRef.current) {
           timelineCtx = animateScrollTimeline(
             timelineContainerRef.current,
-            timelineLineRef.current,
+            null,
             ".process-step"
           );
         }
@@ -67,26 +67,26 @@ const ProcessSection = () => {
     {
         icon: MettingIcon,
         title: 'Schedule a Meeting',
-        description: 'Let’s set up a meeting to discuss our upcoming projects.',
-        stepNumber: 'STEP 1'
+        description: 'Let’s set up a quick discovery call to discuss your business goals and project needs.',
+        stepNumber: 'step 1'
     },
     {
         icon: GetCustomStrategyIcon,
         title: 'Get Custom Strategy',
-        description: 'What do you think about setting up a brainstorming session.',
-        stepNumber: 'STEP 2'
+        description: 'We craft a tailored roadmap covering design, development, and growth milestones.',
+        stepNumber: 'step 2'
     },
     {
         icon: DesignBuildIcon,
         title: 'Design & Build',
-        description: 'Let’s schedule a meeting to go over our upcoming projects.',
-        stepNumber: 'STEP 3'
+        description: 'Our team designs, develops, and rigorously tests your high-performing digital platform.',
+        stepNumber: 'step 3'
     },
     {
         icon: LaunchGrowIcon,
         title: 'Launch & Grow',
-        description: 'How about we schedule a time to discuss our future projects?',
-        stepNumber: 'STEP 4'
+        description: 'We launch seamlessly and provide ongoing support, SEO, and optimization to scale results.',
+        stepNumber: 'step 4'
     }
   ];
 
@@ -105,26 +105,31 @@ const ProcessSection = () => {
 
       <div className="container">
         {/* Process Box */}
-        <div className="rounded-[20px] border border-solid border-blue bg-[#ECF7FA] px-[20px] py-[30px] lg:p-[50px]">
+        <div className="p-[1px] rounded-[12px] lg:rounded-[16px] bg-[linear-gradient(135deg,#C7B0FE_0%,#305CD8_100%)]">
+        <div className="rounded-[11px] lg:rounded-[15px] bg-[#ECF7FA] px-[20px] py-[30px] lg:p-[50px]">
           <div className="grid lg:grid-cols-[5fr_7fr] gap-x-[50px] items-center">
             {/* Left Side - Header */}
             <div className="">
-              <span className="mb-4 text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full">
+              <span className="mb-4 text-blue bg-blue/10 text-[12px] lg:text-[14px] inline-flex leading-[1.7] uppercase py-[3px] px-[8px] lg:py-[5px] lg:px-[14px] font-semibold rounded-full">
                 HOW IT WORKS
               </span>
               
-              <h2 ref={headingRef} className="text-3xl lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] leading-tight mb-6 max-w-[480px]">
+              <h2 ref={headingRef} className="text-[32px] leading-[45px] lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] lg:leading-tight mb-6 max-w-[480px]">
                 See Our Work Process for Fully managed IT Services
               </h2>
             </div>
             
             {/* Right Side - Description */}
             <div className="">
-              <p className="text-secondary text-heading-2 leading-relaxed">
-                Weezard’s process is designed for efficiency and success. We start by scheduling a consultation to understand your goals and needs. From there, we build a custom strategy that leverages our expertise in IT services. Our team works diligently to execute your plan by keeping you updated and informed every step of the way. After launching your solution, we continue to monitor performance and make necessary adjustments. In one way or another, we ensure your business sees continuous growth and success in the digital world.
-              </p>
+              <ExpandableParagraph
+                text="Weezard’s process is designed for efficiency and success. We start by scheduling a consultation to understand your goals and needs. From there, we build a custom strategy that leverages our expertise in IT services. Our team works diligently to execute your plan by keeping you updated and informed every step of the way. After launching your solution, we continue to monitor performance and make necessary adjustments. In one way or another, we ensure your business sees continuous growth and success in the digital world."
+                className="text-[14px] leading-[22px] lg:text-heading-2 font-normal text-secondary"
+                variant="blue"
+                align="left"
+              />
             </div>
           </div>
+        </div>
         </div>
 
         {/* Process Steps */}
@@ -132,12 +137,6 @@ const ProcessSection = () => {
           {/* Desktop: Grid Layout */}
           <div className="hidden lg:block" ref={timelineContainerRef}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-[70px] relative">
-              {/* Scroll-driven horizontal progress connector across step icons */}
-              <div
-                ref={timelineLineRef}
-                aria-hidden="true"
-                className="hidden lg:block absolute top-[48px] left-[12.5%] right-[12.5%] h-[2px] bg-gradient-to-r from-[#305CD8]/30 via-[#903DD1]/45 to-[#305CD8]/30 rounded-full -z-[1] pointer-events-none"
-              />
             {steps.map((step, index) => {
               return (
                 <div key={index} className="process-step text-center relative">
@@ -222,7 +221,7 @@ const ProcessSection = () => {
         <motion.div variants={childAnimations[animationMode].fadeInUp} className="text-center mt-12">
             <div ref={ctaButtonRef} className="inline-flex w-full md:w-auto">
               <Button variant={'outline'} size={'lg'} className='w-full md:w-auto rounded-full border border-solid border-navy text-navy hover:border-navy hover:bg-navy hover:text-navy-foreground font-semibold items-center' asChild>
-                  <Link href={'#'}>
+                  <Link href={'/contact-us'}>
                       <span>Schedule a Free Meeting</span>
                       <GoArrowUpRight className="!h-[24px] !w-[24px]" />
                   </Link>

@@ -43,7 +43,7 @@ export function TestimonialCard({ review }: TestimonialCardProps) {
     <article
       ref={cardRef}
       className={cn(
-        "review-card bg-white rounded-[10px] py-[24px] px-[20px] sm:py-[30px] sm:px-[35px] flex flex-col gap-[24px] sm:gap-[35px] border border-solid border-[#E1E1E1] transition-all duration-300 hover:border-transparent hover:shadow-[0_10px_80px_rgba(30,96,221,0.1)]"
+        "review-card bg-white rounded-[10px] py-[24px] px-[20px] sm:py-[30px] sm:px-[35px] flex flex-col gap-[24px] sm:gap-[35px] border border-solid border-[#E1E1E1] transition-all duration-300 hover:border-blue"
       )}
     >
       {/* Rating + Quote */}
@@ -56,7 +56,7 @@ export function TestimonialCard({ review }: TestimonialCardProps) {
 
       {/* Reviewer Avatar + Name + Role */}
       <div className="flex items-center gap-[8px]">
-        <div className="relative w-[50px] h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#F2F4F9]">
+        <div className="relative w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#F2F4F9]">
           <Image
             src={review.avatar}
             alt={review.name}
@@ -66,7 +66,7 @@ export function TestimonialCard({ review }: TestimonialCardProps) {
           />
         </div>
         <div className="flex flex-col gap-[4px] min-w-0">
-          <h3 className="font-manrope font-bold text-[16px] leading-[24px] text-navy truncate">
+          <h3 className="font-manrope font-bold text-[14px] leading-[20px] sm:text-[16px] sm:leading-[24px] text-navy truncate">
             {review.name}
           </h3>
           <p className="font-manrope font-normal text-[14px] leading-[22px] text-secondary truncate">

@@ -23,12 +23,14 @@ export const FaqConclusion: React.FC<FaqConclusionProps> = ({ text }) => {
         aria-hidden="true"
       />
 
-      {/* Frame 1686557869: Conclusion content */}
-      <div className="w-full bg-white rounded-[16px] px-4 sm:px-8 lg:px-[50px] pb-6 sm:pb-10 lg:pb-[50px]">
-        <div className="max-w-[1220px]">
-          <p className="font-dm-sans font-normal text-lg sm:text-xl lg:text-[24px] leading-relaxed sm:leading-[30px] lg:leading-[32px] text-[#495162]">
-            {text}
-          </p>
+      {/* Frame 1686557869: Conclusion content with bottom gradient stroke */}
+      <div className="w-full p-[1px] rounded-[16px] bg-[linear-gradient(90deg,#305CD8_0%,#903DD1_100%)]">
+        <div className="w-full bg-white rounded-[15px] px-4 sm:px-8 lg:px-[50px] pb-6 sm:pb-10 lg:pb-[50px]">
+          <div className="max-w-[1220px]">
+            <p className="font-dm-sans font-normal text-lg sm:text-xl lg:text-[24px] leading-relaxed sm:leading-[30px] lg:leading-[32px] text-[#495162]">
+              {text}
+            </p>
+          </div>
         </div>
       </div>
     </div>

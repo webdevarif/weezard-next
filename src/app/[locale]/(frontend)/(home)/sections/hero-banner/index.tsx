@@ -10,19 +10,21 @@ import Shape1 from './assets/shape-1.png';
 import YearsExperienceIcon from './assets/years-experience.png';
 import GrowthIcon from './assets/growth.svg';
 import GrowUpIcon from './assets/grow-up.svg';
-import { Button } from '@/app/[locale]/components/ui/button';
-import { Link } from '@/lib/i18n/routing';
-import { GoArrowUpRight } from 'react-icons/go';
-import AwardsBanner from './assets/awards.svg';
-import Stars from './assets/stars.svg';
-import BGoalMIcon from './assets/business-goal-mobile-icon.png';
-import SuccessProjectMIcon from './assets/succuss-project-mobile-icon.png';
-import YearsExperienceMIcon from './assets/years-experience-mobile-icon.png';
-import ProfessionalTeamMIcon from './assets/professional-team-mobile-icon.png';
-import GYourBusinessMIcon from './assets/growth-your-business-mobile-icon.png';
 import CoolShape from './assets/cool-shape.svg';
+import Stars from './assets/stars.svg';
+import HeroActionButtons from './components/HeroActionButtons';
 import HeroAwardsBadge from './components/HeroAwardsBadge';
+import MobileStatsTree from './components/MobileStatsTree';
 
+/**
+ * HeroBanner Section Component
+ *
+ * Primary above-the-fold hero section on the Home page featuring:
+ * - Trust star rating badge, headline, and description
+ * - Modular HeroActionButtons CTA pill row (60px desktop / 48px mobile)
+ * - Desktop HeroAwardsBadge & floating stat cards, plus MobileStatsTree
+ * - Multi-layer GSAP scroll parallax, text reveal, and magnetic CTA choreography
+ */
 const HeroBanner = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -99,35 +101,20 @@ const HeroBanner = () => {
         <div className="container">
             <div className="grid lg:grid-cols-[6fr_7fr] gap-x-[20px] items-center">
                 <div className="grid__item">
-                    <motion.div variants={fadeInUp} className='flex gap-[10px] mb-[15px] items-center font-medium text-body-small-medium text-secondary'>
+                    <motion.div variants={fadeInUp} className='flex justify-center md:justify-start gap-[8px] md:gap-[10px] mb-[8px] md:mb-[15px] items-center font-manrope font-medium text-[14px] leading-[20px] text-[#495162]'>
                         <Image src={Stars} className='max-w-full' alt='Stars' />
                         <span>(4,5/5) Trusted by 500+ Businesses</span>
                     </motion.div>
-                    <h1 ref={headlineRef} className="text-[34px] sm:text-[46px] lg:text-[72px] leading-[1.2] mb-[20px] sm:mb-[24px] text-navy font-bold font-dm-sans -tracking-[0.03em]">
+                    <h1 ref={headlineRef} className="text-[48px] leading-[54px] lg:text-[72px] lg:leading-[1.2] mb-[6px] sm:mb-[24px] text-[#092856] font-bold font-dm-sans tracking-[-0.01em] lg:-tracking-[0.03em] text-center md:text-left">
                         Easy <span className="text-blue">IT Services</span> for Small Businesses
                     </h1>
-                    <div ref={descRef} className="text-body-base sm:text-heading-2 font-normal text-secondary mb-[28px] sm:mb-[35px]">
+                    <div ref={descRef} className="font-manrope text-[16px] leading-[27px] sm:text-heading-2 font-normal text-[#495162] mb-[24px] sm:mb-[36px] text-center md:text-left">
                         <p>Looking for white label or fully managed IT services for small businesses? Welcome to Weezard! We make it easy to scale your offerings with expert design, web development, digital marketing, and more. Grow your business and transform it to a brand</p>
                     </div>
-                    <motion.div variants={fadeInUp} className="flex gap-[20px] flex-wrap items-center">
-                        <div ref={primaryCtaRef} className="w-full md:w-auto">
-                          <Button variant={'default'} className='w-full md:w-auto bg-blue hover:bg-blue rounded-full' size={'lg'} asChild>
-                              <Link href="/contact-us">
-                                  <span>Audit Your Website for Free</span>
-                                  <GoArrowUpRight className="!h-[20px] !w-[20px]" />
-                              </Link>
-                          </Button>
-                        </div>
-                        <Button variant={'outline'} size={'lg'} className='w-full md:w-auto rounded-full border border-solid border-navy text-navy hover:border-navy hover:bg-navy hover:text-navy-foreground' asChild>
-                            <Link href="/contact-us">
-                                <span>Book a Free Consultation</span>
-                                <GoArrowUpRight className="!h-[20px] !w-[20px]" />
-                            </Link>
-                        </Button>
-                    </motion.div>
+                    <HeroActionButtons primaryCtaRef={primaryCtaRef} />
 
-                    {/* Desktop Hero Awards Badge - positioned directly under CTA buttons */}
-                    <div ref={awardsBadgeRef} className="hidden md:block -ml-[60px] -mt-[14px]">
+                    {/* Desktop Hero Awards Badge - 48px visual gap below CTA buttons (8px + 40px SVG filter offset) matching Figma I65088:12724;65088:12148 */}
+                    <div ref={awardsBadgeRef} className="hidden md:block -ml-[60px] mt-[8px]">
                       <motion.div variants={fadeInUp}>
                           <HeroAwardsBadge count="10+" label="Award" />
                       </motion.div>
@@ -135,154 +122,8 @@ const HeroBanner = () => {
 
 
 
-                    {/* MOBILE - 100% Pixel-Perfect Match to Figma Design */}
-                    <div className="relative flex md:hidden flex-col items-center pt-[24px] pb-[10px]">
-                        {/* Interactive Metric Tree Container — 90px center trunk gap, matches Figma */}
-                        <div className="relative w-full max-w-[370px] sm:max-w-[380px] h-[335px] sm:h-[345px] mx-auto select-none">
-
-                            {/* ── Central Tree SVG ──
-                                width=90: 45px each side from trunk center (wider Figma gap)
-                                Gradients: bgl (left branch), bgr (right branch), tgv (trunk)
-                                strokeWidth=1.5: matches Figma thin line weight
-                            */}
-                            <svg
-                                className="absolute left-1/2 -translate-x-1/2 top-0 pointer-events-none"
-                                width="90"
-                                height="260"
-                                viewBox="0 0 90 260"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <defs>
-                                    {/* Left Branch: card-blue #4E72E0 → soft lavender #9FABF5 */}
-                                    <linearGradient id="bgl" x1="0" y1="0" x2="45" y2="0" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%"   stopColor="#4E72E0" stopOpacity="1"/>
-                                        <stop offset="55%"  stopColor="#7A93EE" stopOpacity="0.9"/>
-                                        <stop offset="100%" stopColor="#9FABF5" stopOpacity="0.75"/>
-                                    </linearGradient>
-
-                                    {/* Right Branch: card-blue #4E72E0 → soft lavender #9FABF5 (mirrored) */}
-                                    <linearGradient id="bgr" x1="90" y1="0" x2="45" y2="0" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%"   stopColor="#4E72E0" stopOpacity="1"/>
-                                        <stop offset="55%"  stopColor="#7A93EE" stopOpacity="0.9"/>
-                                        <stop offset="100%" stopColor="#9FABF5" stopOpacity="0.75"/>
-                                    </linearGradient>
-
-                                    {/* Trunk: top royal-blue → soft purple at badge bottom */}
-                                    <linearGradient id="tgv" x1="45" y1="42" x2="45" y2="258" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%"   stopColor="#4E72E0" stopOpacity="1"/>
-                                        <stop offset="40%"  stopColor="#6A87EB" stopOpacity="0.9"/>
-                                        <stop offset="72%"  stopColor="#8FA4F4" stopOpacity="0.8"/>
-                                        <stop offset="100%" stopColor="#BAABF7" stopOpacity="0.55"/>
-                                    </linearGradient>
-                                </defs>
-
-                                {/* Central vertical trunk — connects all 3 rows down to badge */}
-                                <line x1="45" y1="42" x2="45" y2="258" stroke="url(#tgv)" strokeWidth="1.5" strokeLinecap="round"/>
-
-                                {/* Row 1 curved branches (y=20) — 14px smooth corner radius */}
-                                <path d="M0 20H23C35 20 45 32 45 42"  stroke="url(#bgl)" strokeWidth="1.5" fill="none"/>
-                                <path d="M90 20H67C55 20 45 32 45 42" stroke="url(#bgr)" strokeWidth="1.5" fill="none"/>
-
-                                {/* Row 2 curved branches (y=114) */}
-                                <path d="M0 114H23C35 114 45 126 45 136"  stroke="url(#bgl)" strokeWidth="1.5" fill="none"/>
-                                <path d="M90 114H67C55 114 45 126 45 136" stroke="url(#bgr)" strokeWidth="1.5" fill="none"/>
-
-                                {/* Row 3 curved branches (y=197) */}
-                                <path d="M0 197H23C35 197 45 209 45 219"  stroke="url(#bgl)" strokeWidth="1.5" fill="none"/>
-                                <path d="M90 197H67C55 197 45 209 45 219" stroke="url(#bgr)" strokeWidth="1.5" fill="none"/>
-                            </svg>
-
-                            {/* ── ROW 1 LEFT — 95% Client Satisfaction ──
-                                top-[0px], card offset 45px left of trunk center
-                                icon=32px | number=21px bold | label=7px uppercase
-                            */}
-                            <motion.div
-                                variants={fadeInUp}
-                                className="z-[1] rounded-[8px] shadow-[0px_8px_20px_rgba(48,92,216,0.08)] border border-solid border-blue/15 bg-white bg-[linear-gradient(301.37deg,#305CD8_-71.49%,rgba(48,92,216,0)_42.23%)] grid grid-cols-[32px_1fr] gap-[6px] py-[8px] px-[10px] w-[148px] items-center absolute top-[0px] end-[calc(50%+45px)]"
-                            >
-                                <Image src={YearsExperienceIcon} alt="Client Satisfaction" className="w-[32px] h-auto"/>
-                                <div>
-                                    <div className="text-[21px] leading-[1.15] text-left font-bold text-navy font-dm-sans">95%</div>
-                                    <div className="text-[7px] font-semibold tracking-wide text-[#4A5568] uppercase leading-[1.3]">Client Satisfaction</div>
-                                </div>
-                            </motion.div>
-
-                            {/* ── ROW 1 RIGHT — 12+ Year of Experience ── */}
-                            <motion.div
-                                variants={fadeInUp}
-                                className="z-[1] rounded-[8px] shadow-[0px_8px_20px_rgba(48,92,216,0.08)] border border-solid border-blue/15 bg-white bg-[linear-gradient(63.24deg,#305CD8_-101.6%,rgba(48,92,216,0)_46.43%)] grid grid-cols-[32px_1fr] gap-[6px] py-[8px] px-[10px] w-[148px] items-center absolute top-[0px] start-[calc(50%+45px)]"
-                            >
-                                <Image src={YearsExperienceMIcon} alt="Years of Experience" className="w-[32px] h-auto"/>
-                                <div>
-                                    <div className="text-[21px] leading-[1.15] text-left font-bold text-navy font-dm-sans">12+</div>
-                                    <div className="text-[7px] font-semibold tracking-wide text-[#4A5568] uppercase leading-[1.3]">Year of Experience</div>
-                                </div>
-                            </motion.div>
-
-                            {/* ── ROW 2 LEFT — 700+ Successful Project ──
-                                top-[95px], biggest cards (w-[158px], icon=36px, number=22px)
-                            */}
-                            <motion.div
-                                variants={fadeInUp}
-                                className="z-[1] rounded-[8px] shadow-[0px_8px_20px_rgba(48,92,216,0.08)] border border-solid border-blue/15 bg-white bg-[linear-gradient(301.37deg,#305CD8_-71.49%,rgba(48,92,216,0)_42.23%)] grid grid-cols-[36px_1fr] gap-[6px] py-[8px] px-[10px] w-[158px] items-center absolute top-[95px] end-[calc(50%+45px)]"
-                            >
-                                <Image src={SuccessProjectMIcon} alt="Successful Project" className="w-[36px] h-auto"/>
-                                <div>
-                                    <div className="text-[22px] leading-[1.15] text-left font-bold text-navy font-dm-sans">700+</div>
-                                    <div className="text-[7px] font-semibold tracking-wide text-[#4A5568] uppercase leading-[1.3]">Successful Project</div>
-                                </div>
-                            </motion.div>
-
-                            {/* ── ROW 2 RIGHT — 70+ Professional Team ── */}
-                            <motion.div
-                                variants={fadeInUp}
-                                className="z-[1] rounded-[8px] shadow-[0px_8px_20px_rgba(48,92,216,0.08)] border border-solid border-blue/15 bg-white bg-[linear-gradient(75.84deg,#305CD8_-106.79%,rgba(48,92,216,0)_37.48%)] grid grid-cols-[36px_1fr] gap-[6px] py-[8px] px-[10px] w-[158px] items-center absolute top-[95px] start-[calc(50%+45px)]"
-                            >
-                                <Image src={ProfessionalTeamMIcon} alt="Professional Team" className="w-[36px] h-auto"/>
-                                <div>
-                                    <div className="text-[22px] leading-[1.15] text-left font-bold text-navy font-dm-sans">70+</div>
-                                    <div className="text-[7px] font-semibold tracking-wide text-[#4A5568] uppercase leading-[1.3]">Professional Team</div>
-                                </div>
-                            </motion.div>
-
-                            {/* ── ROW 3 LEFT — Business Goal ──
-                                top-[178px], narrower card (icon + label only, no large number)
-                                w-[132px], icon=28px
-                            */}
-                            <motion.div
-                                variants={fadeInUp}
-                                className="z-[1] rounded-[8px] shadow-[0px_8px_20px_rgba(48,92,216,0.08)] border border-solid border-blue/15 bg-white bg-[linear-gradient(301.37deg,#305CD8_-71.49%,rgba(48,92,216,0)_42.23%)] grid grid-cols-[28px_1fr] gap-[6px] py-[9px] px-[10px] w-[132px] items-center absolute top-[178px] end-[calc(50%+45px)]"
-                            >
-                                <Image src={BGoalMIcon} alt="Business Goal" className="w-[28px] h-auto"/>
-                                <div className="text-[8px] font-semibold tracking-wide text-[#4A5568] uppercase leading-[1.3]">Business Goal</div>
-                            </motion.div>
-
-                            {/* ── ROW 3 RIGHT — Growth Your Business ── */}
-                            <motion.div
-                                variants={fadeInUp}
-                                className="z-[1] rounded-[8px] shadow-[0px_8px_20px_rgba(48,92,216,0.08)] border border-solid border-blue/15 bg-white bg-[linear-gradient(74.29deg,#305CD8_-42.96%,rgba(48,92,216,0)_31.74%)] grid grid-cols-[28px_1fr] gap-[6px] py-[9px] px-[10px] w-[132px] items-center absolute top-[178px] start-[calc(50%+45px)]"
-                            >
-                                <Image src={GYourBusinessMIcon} alt="Growth your Business" className="w-[28px] h-auto"/>
-                                <div className="text-[8px] font-semibold tracking-wide text-[#4A5568] uppercase leading-[1.3]">Growth Your Business</div>
-                            </motion.div>
-
-                            {/* ── Awards Badge ──
-                                top-[258px] — trunk docks into badge border at y=258
-                                w-[252px] perfectly centered via left-1/2 -translate-x-1/2
-                            */}
-                            <div className="absolute top-[258px] left-1/2 -translate-x-1/2 z-[2]">
-                                <motion.div
-                                    variants={fadeInUp}
-                                    className="w-[252px] items-center inline-flex justify-between gap-[8px] bg-white shadow-[0px_8px_25px_rgba(48,92,216,0.10)] border border-solid border-blue/15 rounded-[16px] py-[7px] px-[12px] whitespace-nowrap"
-                                >
-                                    <Image src={AwardsBanner} className="w-[158px] h-auto shrink-0" alt="10+ Awards"/>
-                                    <div className="font-bold leading-[1.2] text-[13px] text-navy font-dm-sans shrink-0">10+<br/>Award</div>
-                                </motion.div>
-                            </div>
-
-                        </div>
-                    </div>
+                    {/* MOBILE - 100% Pixel-Perfect Match to Figma 64673:9486 */}
+                    <MobileStatsTree />
                 </div>
                 <div className="grid__item hidden lg:block text-end">                        
                     <motion.div className="relative inline-flex">
@@ -351,7 +192,7 @@ const HeroBanner = () => {
 
                         
                         {/* Client Satisfaction */}
-                        <motion.div variants={fadeInUp} className='font-semibold text-white uppercase text-body-base absolute z-[3] bottom-[33%] end-[33%]'>
+                        <motion.div variants={fadeInUp} className='font-bold text-white uppercase text-body-base absolute z-[3] bottom-[33%] end-[33%]'>
                             <div className="text-[64px] tracking-[-0.03em] leading-[1] font-dm-sans">95%</div>
                             <div>Client Satisfaction</div>
                         </motion.div>
@@ -383,7 +224,7 @@ const HeroBanner = () => {
                           </motion.div>
                         </div>
                         
-                        <div ref={rightRingRef} className="w-[840px] max-w-[50vw] aspect-square absolute -end-[22vw] -top-[15vw] -z-[1]">
+                        <div ref={rightRingRef} className="w-[840px] max-w-[50vw] aspect-square absolute -end-[22vw] -top-[15vw] -z-[1] opacity-[0.55]">
                           <motion.div variants={fadeInRight} className='w-full h-full blur-[77px] border-[64px] border-solid border-blue rounded-full'></motion.div>
                         </div>
 

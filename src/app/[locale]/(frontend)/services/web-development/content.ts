@@ -108,7 +108,7 @@ export const webDevelopmentData = {
       }
     ],
     cta: {
-      label: "Start Your Development Project",
+      label: "Kickstart Your Project",
       href: "/contact-us"
     }
   },
@@ -190,12 +190,10 @@ export const webDevelopmentData = {
         }
       }
     ],
-    customQuote: {
-      title: "Create a custom price quote with Weezard",
-      actionButton: {
-        label: "Get Your Custom Quote",
-        href: "/contact-us"
-      }
+    footer: {
+      title: "Create a custom price quote with <strong>Weezard</strong>",
+      button_label: "Get Your Custom Quote",
+      button_url: "/contact-us"
     }
   },
 
@@ -304,7 +302,7 @@ export const webDevelopmentData = {
         clientName: "Katie Sims",
         clientRole: "Owner, bakersdelight.com",
         quote: "They built our site from scratch and it’s been performing great ever since. Their team is responsive and professional.",
-        rating: 5,
+        rating: 4,
         image: "/images/testimonials/client_katie.png"
       },
       {

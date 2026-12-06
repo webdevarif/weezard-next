@@ -43,20 +43,21 @@ export const ProcessCardIcon: React.FC<ProcessCardIconProps> = ({ iconType }) =>
         );
 
       case "blog":
-        // Content Creation & Pen Icon
+        // Content Creation & Pen Icon (filled yellow notepad matching Figma)
         return (
           <>
             <path
-              d="M37.1125 39.075L31.8094 40.9563C31.4484 41.0844 31.0469 40.9937 30.7766 40.7234C30.5063 40.4531 30.4156 40.0516 30.5438 39.6906L32.425 34.3875C32.4359 34.3578 32.4516 34.3313 32.475 34.3094L46.5047 20.2781C47.1969 19.5859 48.3203 19.5859 49.0125 20.2781L51.2219 22.4875C51.9141 23.1797 51.9141 24.3031 51.2219 24.9953L37.1906 39.025C37.1688 39.0484 37.1422 39.0641 37.1125 39.075Z"
+              d="M10 12C10 9.79086 11.7909 8 14 8H32C34.2091 8 36 9.79086 36 12V38C36 40.2091 34.2091 42 32 42H14C11.7909 42 10 40.2091 10 38V12Z"
               fill="#EAD53F"
             />
+            <rect x="15" y="15" width="16" height="3.2" rx="1.6" fill="#305CD8" />
+            <rect x="15" y="22" width="12" height="3.2" rx="1.6" fill="#305CD8" />
+            <rect x="15" y="29" width="9" height="3.2" rx="1.6" fill="#305CD8" />
             <path
-              d="M10 12C10 9.79086 11.7909 8 14 8H34C36.2091 8 38 9.79086 38 12V18H34V12H14V38H28V42H14C11.7909 42 10 40.2091 10 38V12Z"
+              d="M33.1125 39.075L27.8094 40.9563C27.4484 41.0844 27.0469 40.9937 26.7766 40.7234C26.5063 40.4531 26.4156 40.0516 26.5438 39.6906L28.425 34.3875C28.4359 34.3578 28.4516 34.3313 28.475 34.3094L42.5047 20.2781C43.1969 19.5859 44.3203 19.5859 45.0125 20.2781L47.2219 22.4875C47.9141 23.1797 47.9141 24.3031 47.2219 24.9953L33.1906 39.025C33.1688 39.0484 33.1422 39.0641 33.1125 39.075Z"
               fill="#EAD53F"
-            />
-            <path
-              d="M18 18H28V22H18V18ZM18 26H26V30H18V26Z"
-              fill="#EAD53F"
+              stroke="#305CD8"
+              strokeWidth="1.5"
             />
           </>
         );
@@ -174,14 +175,29 @@ export const ProcessCardIcon: React.FC<ProcessCardIconProps> = ({ iconType }) =>
   };
 
   return (
-    <div className="relative flex items-center justify-center w-[72px] sm:w-[80px] h-[72px] sm:h-[80px] rounded-[8px] bg-white/15 flex-shrink-0 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+    <div className="relative flex items-center justify-center w-[70px] h-[70px] lg:w-[80px] lg:h-[80px] flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+      {/* Tapered frosted trapezoid background shape (Figma 64944:5666) */}
+      <svg
+        viewBox="0 0 70 70"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 8.7427C0 4.0448 4.0289 0.3581 8.7083 0.7741L62.7083 5.5741C66.8358 5.941 70 9.3989 70 13.5427V56.4573C70 60.6011 66.8358 64.059 62.7083 64.4259L8.7083 69.2259C4.0289 69.6419 0 65.9552 0 61.2573V8.7427Z"
+          fill="#FFFFFF"
+          fillOpacity="0.15"
+        />
+      </svg>
+
       <svg
         width="46"
         height="46"
         viewBox="0 0 50 50"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-[42px] sm:w-[48px] h-[42px] sm:h-[48px] select-none"
+        className="relative z-[1] w-[35px] h-[35px] lg:w-[48px] lg:h-[48px] select-none"
       >
         {renderSvgContent()}
       </svg>

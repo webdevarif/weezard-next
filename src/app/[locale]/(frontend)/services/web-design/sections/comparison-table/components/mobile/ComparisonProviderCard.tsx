@@ -33,11 +33,11 @@ export const ComparisonProviderCard: React.FC<ComparisonProviderCardProps> = ({
   const renderIcon = (cell: CellValue) => {
     switch (cell.type) {
       case "cross":
-        return <CrossIcon className="w-4 h-4 flex-shrink-0" />;
+        return <CrossIcon className="w-[18px] h-[18px] flex-shrink-0" />;
       case "check":
-        return <CheckIcon className="w-4 h-4 flex-shrink-0" />;
+        return <CheckIcon className="w-[18px] h-[18px] flex-shrink-0" />;
       case "warning":
-        return <WarningIcon className="w-4 h-4 flex-shrink-0" />;
+        return <WarningIcon className="w-[18px] h-[18px] flex-shrink-0" />;
       default:
         return null;
     }
@@ -47,12 +47,12 @@ export const ComparisonProviderCard: React.FC<ComparisonProviderCardProps> = ({
     <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-solid border-[#D0DCF2]">
       {/* Header Badge */}
       <div
-        className="w-full py-3.5 px-4 flex items-center justify-center gap-2 rounded-t-2xl"
+        className="w-full h-[60px] px-[24px] sm:px-[40px] flex items-center justify-center gap-2 rounded-t-[8px]"
         style={{
           background: "linear-gradient(90deg, #4F70F4 0%, #6E88F8 100%)",
         }}
       >
-        <span className="text-white font-dm-sans font-bold text-sm tracking-wide">
+        <span className="text-white font-manrope font-bold text-[18px] leading-[27px]">
           {title}
         </span>
       </div>
@@ -64,13 +64,13 @@ export const ComparisonProviderCard: React.FC<ComparisonProviderCardProps> = ({
           return (
             <div
               key={row.feature}
-              className={`py-3.5 px-5 flex items-center gap-2.5 min-h-[52px] ${
+              className={`py-[20px] px-[24px] sm:px-[40px] flex items-center gap-[12px] min-h-[67px] ${
                 idx === rows.length - 1 ? "rounded-b-2xl" : ""
               }`}
             >
               <div className="flex-shrink-0">{renderIcon(cell)}</div>
               {cell.text ? (
-                <span className="text-[#092856] font-dm-sans text-xs sm:text-sm leading-snug">
+                <span className="text-[#092856] font-manrope font-normal text-[18px] leading-[27px]">
                   {cell.text}
                 </span>
               ) : (

@@ -30,7 +30,7 @@ export const CaseStudiesShowcase: React.FC<CaseStudiesShowcaseProps> = ({
   const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
 
   return (
-    <div className="relative w-full lg:w-[1320px] lg:h-[510px] flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-0">
+    <div className="relative w-full lg:w-[1320px] lg:h-[510px] flex flex-col lg:flex-row items-start justify-between gap-[91px] lg:gap-0">
       {/* Background Connecting Wires (Desktop Only) */}
       <CaseStudiesWires />
 

@@ -15,6 +15,7 @@ import FloatBottomLeft from "../assets/hero-float-bottom-left.png";
 import FloatTopRight from "../assets/hero-float-top-right.png";
 import HeroTarget from "../assets/hero-target.svg";
 import FloatBottomRight from "../assets/hero-float-bottom-right.png";
+import MobileHeroBg from "../assets/mobile-hero-bg.svg";
 
 export function HeroFloatingAssets() {
   return (
@@ -102,22 +103,30 @@ export function HeroFloatingAssetsMobile() {
   return (
     <div
       aria-hidden="true"
-      className="md:hidden mt-[28px] flex flex-col items-center gap-[24px] w-full pointer-events-none select-none"
+      className="md:hidden relative mt-[16px] -mx-[20px] w-[calc(100%+40px)] min-h-[340px] px-[20px] pt-[96px] pb-[48px] flex flex-col items-center justify-center gap-[26px] overflow-hidden pointer-events-none select-none"
     >
+      {/* Pre-masked Mobile Background Curves + Weezard W Watermark (Figma 65229:7605, 430x385) */}
+      <Image
+        src={MobileHeroBg}
+        alt=""
+        fill
+        className="object-cover object-bottom z-0"
+      />
+
       {/* Row 1 (340px): Top-left & Top-right */}
-      <div className="flex items-center justify-between w-full max-w-[340px]">
+      <div className="relative z-10 flex items-center justify-between w-full max-w-[340px]">
         <Image src={FloatTopLeft} alt="" className="w-[57px] h-auto drop-shadow-sm" />
         <Image src={FloatTopRight} alt="" className="w-[50px] h-auto drop-shadow-sm" />
       </div>
 
       {/* Row 2 (271px): Mid-left tilted & Target */}
-      <div className="flex items-center justify-between w-full max-w-[271px]">
+      <div className="relative z-10 flex items-center justify-between w-full max-w-[271px]">
         <Image src={FloatLeftMid} alt="" className="w-[59px] h-auto -rotate-[15deg] drop-shadow-sm" />
         <Image src={HeroTarget} alt="" className="w-[50px] h-auto" />
       </div>
 
       {/* Row 3 (200px): Bottom-left & Bottom-right */}
-      <div className="flex items-center justify-between w-full max-w-[200px]">
+      <div className="relative z-10 flex items-center justify-between w-full max-w-[200px]">
         <Image src={FloatBottomLeft} alt="" className="w-[48px] h-auto drop-shadow-sm" />
         <Image src={FloatBottomRight} alt="" className="w-[50px] h-auto drop-shadow-sm" />
       </div>

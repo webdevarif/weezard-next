@@ -67,12 +67,12 @@ export const CaseStudyHeader: React.FC = () => {
     "Our work speaks through results. We've helped businesses improve traffic, generate more leads, and build trust online, all through a well-designed, performance-focused website";
 
   return (
-    <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12 lg:mb-16">
+    <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-[24px] lg:mb-16">
       {/* Title & Subtitle */}
       <div className="max-w-[680px]">
         <h2
           ref={titleRef}
-          className="text-[#092856] font-dm-sans font-bold text-3xl md:text-4xl lg:text-[42px] leading-tight lg:leading-[52px] tracking-tight"
+          className="text-[#092856] font-dm-sans font-bold text-[32px] leading-[45px] md:text-4xl lg:text-[42px] lg:leading-[52px] tracking-tight"
         >
           Real Results That Created Impact
         </h2>
@@ -96,8 +96,8 @@ export const CaseStudyHeader: React.FC = () => {
         </div>
       </div>
 
-      {/* CTA Button with explicit 1.5px border, font-dm-sans, text-[16px] */}
-      <div className="flex-shrink-0">
+      {/* Desktop CTA Button with explicit 1.5px border, font-dm-sans, text-[16px] */}
+      <div className="hidden lg:block flex-shrink-0">
         <Link
           ref={ctaRef}
           href="/portfolio"

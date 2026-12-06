@@ -1,0 +1,9 @@
+{
+  "name": "Weezard",
+  "short_name": "Weezard",
+  "description": "End-to-end digital agency for small businesses: Web Design, Web Development, SEO & Digital Marketing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#092856"
+}

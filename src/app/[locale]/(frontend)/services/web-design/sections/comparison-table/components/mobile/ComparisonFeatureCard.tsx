@@ -18,16 +18,16 @@ export const ComparisonFeatureCard: React.FC<ComparisonFeatureCardProps> = ({
   rows = COMPARISON_ROWS,
 }) => {
   return (
-    <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-solid border-[#D0DCF2]">
+    <div className="w-full rounded-[8px] overflow-hidden shadow-sm border border-solid border-[#D0DCF2]">
       {/* Header Badge */}
       <div
-        className="w-full py-3.5 px-4 flex items-center justify-center gap-2 rounded-t-2xl"
+        className="w-full h-[60px] px-[24px] sm:px-[40px] flex items-center justify-center gap-[13px] rounded-t-[8px]"
         style={{
           background: "linear-gradient(90deg, #4F70F4 0%, #6E88F8 100%)",
         }}
       >
-        <LightningIcon className="w-5 h-5 flex-shrink-0" />
-        <span className="text-white font-dm-sans font-bold text-sm tracking-wide">
+        <LightningIcon className="w-[32px] h-[32px] flex-shrink-0" />
+        <span className="text-white font-manrope font-bold text-[18px] leading-[27px]">
           Feature / Provider
         </span>
       </div>
@@ -37,11 +37,11 @@ export const ComparisonFeatureCard: React.FC<ComparisonFeatureCardProps> = ({
         {rows.map((row, idx) => (
           <div
             key={row.feature}
-            className={`py-3.5 px-5 flex items-center min-h-[52px] ${
-              idx === rows.length - 1 ? "rounded-b-2xl" : ""
+            className={`py-[20px] px-[24px] sm:px-[40px] flex items-center min-h-[67px] ${
+              idx === rows.length - 1 ? "rounded-b-[8px]" : ""
             }`}
           >
-            <span className="text-[#092856] font-dm-sans font-medium text-sm leading-snug">
+            <span className="text-[#092856] font-manrope font-medium text-[18px] leading-[27px]">
               {row.feature}
             </span>
           </div>

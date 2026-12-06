@@ -58,9 +58,9 @@ export const PortfolioVerticalSlider: React.FC<PortfolioVerticalSliderProps> = (
               {[...leftItems, ...leftItems].map((item, index) => (
                 <Card
                   key={`up-${item.id}-${index}`}
-                  className="portfolio-tilt-card relative overflow-hidden rounded-[16px] h-[370px] border border-solid border-blue"
+                  className="portfolio-tilt-card relative overflow-hidden rounded-[16px] h-[400px] border border-solid border-[#CCD4EB]"
                 >
-                  <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/75 rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
+                  <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/68 backdrop-blur-[40px] rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
                     {item.category}
                   </Badge>
                   <Image
@@ -81,9 +81,9 @@ export const PortfolioVerticalSlider: React.FC<PortfolioVerticalSliderProps> = (
               {[...rightItems, ...rightItems].map((item, index) => (
                 <Card
                   key={`down-${item.id}-${index}`}
-                  className="portfolio-tilt-card relative overflow-hidden rounded-[16px] h-[370px] border border-solid border-blue"
+                  className="portfolio-tilt-card relative overflow-hidden rounded-[16px] h-[400px] border border-solid border-[#CCD4EB]"
                 >
-                  <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/75 rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
+                  <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/68 backdrop-blur-[40px] rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
                     {item.category}
                   </Badge>
                   <Image

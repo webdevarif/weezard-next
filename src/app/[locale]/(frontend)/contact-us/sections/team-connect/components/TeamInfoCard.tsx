@@ -8,6 +8,7 @@
 "use client";
 
 import React from "react";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
 export interface TeamInfoCardProps {
   titleRef: React.RefObject<HTMLHeadingElement | null>;
@@ -26,19 +27,31 @@ export const TeamInfoCard: React.FC<TeamInfoCardProps> = ({
   return (
     <div
       ref={cardRef}
-      className="bg-[#F2F6F9] rounded-[16px] p-[24px] sm:p-[32px] lg:p-[40px] flex flex-col justify-center"
+      className="w-full bg-[#F2F6F9] rounded-[16px] p-[16px] sm:p-[32px] lg:p-[40px] flex flex-col justify-center"
     >
-      <div className="space-y-[16px]">
+      <div className="space-y-[10px] lg:space-y-[16px]">
         <h2
           ref={titleRef}
-          className="text-[28px] sm:text-[36px] lg:text-[45px] font-bold font-dm-sans leading-[1.2] tracking-[-0.02em] text-navy"
+          className="text-[32px] sm:text-[36px] lg:text-[45px] font-bold font-dm-sans leading-[45px] lg:leading-[1.2] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy"
         >
           Who Will You Talk With to Get Managed IT Services for Your Small
           Business?
         </h2>
+        {/* Mobile 3-line expandable copy matching Figma 65070:4599 */}
+        <div className="lg:hidden">
+          <ExpandableParagraph
+            text="When you reach out to Weezard, you’re connecting with expert people who care about your business. Our team includes experts in design, development, digital strategy, and marketing. We speak your language, no tech jargon, just helpful advice to get things done right."
+            lines={3}
+            variant="blue"
+            align="left"
+            className="text-[14px] font-normal font-manrope leading-[22px] text-secondary"
+            buttonClassName="text-[14px] font-medium leading-[20px] mt-[6px]"
+          />
+        </div>
+        {/* Desktop full paragraph */}
         <p
           ref={descRef}
-          className="text-[16px] sm:text-[17px] lg:text-[18px] font-normal font-manrope leading-[1.5] text-secondary"
+          className="hidden lg:block text-[18px] font-normal font-manrope leading-[1.5] text-secondary"
         >
           When you reach out to Weezard, you’re connecting with expert people
           who care about your business. Our team includes experts in design,

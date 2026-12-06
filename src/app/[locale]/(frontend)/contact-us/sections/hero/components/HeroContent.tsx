@@ -27,17 +27,17 @@ export const HeroContent: React.FC<HeroContentProps> = ({
   ctaRef,
 }) => {
   return (
-    <div className="mx-auto max-w-[691px] space-y-[24px] text-center lg:mx-0 lg:space-y-[45px] lg:text-left">
-      <div className="space-y-[16px]">
+    <div className="mx-auto max-w-[691px] space-y-[28px] text-center lg:mx-0 lg:space-y-[45px] lg:text-left">
+      <div className="space-y-[8px] lg:space-y-[16px]">
         <h1
           ref={titleRef}
-          className="text-[36px] sm:text-[50px] lg:text-[72px] font-bold font-dm-sans leading-[1.18] tracking-[-0.03em] text-navy"
+          className="text-[48px] sm:text-[50px] lg:text-[72px] font-bold font-dm-sans leading-[54px] sm:leading-[1.18] tracking-[-0.01em] lg:tracking-[-0.03em] text-navy"
         >
           Contact Us to Get Managed IT Services for Small Businesses
         </h1>
         <p
           ref={descRef}
-          className="text-[16px] sm:text-[19px] lg:text-[24px] font-normal font-manrope leading-[1.5] text-secondary"
+          className="text-[16px] sm:text-[19px] lg:text-[24px] font-normal font-manrope leading-[27px] lg:leading-[1.5] text-secondary"
         >
           We’re more than just an IT service provider, we’re your digital
           partner. To get managed IT services for your small business, fill out
@@ -53,12 +53,12 @@ export const HeroContent: React.FC<HeroContentProps> = ({
         <Button
           variant="default"
           size="lg"
-          className="h-[50px] w-full sm:w-auto lg:h-[60px] px-[27px] rounded-full bg-blue hover:bg-blue/90 text-white font-dm-sans font-semibold text-[16px] leading-[20px] shadow-[0_9px_45px_rgba(0,100,210,0.37)] transition-colors"
+          className="h-[48px] w-full sm:w-auto lg:h-[60px] gap-[5px] px-[24px] py-[12px] lg:px-[27px] rounded-full bg-blue hover:bg-blue/90 text-white font-dm-sans font-medium lg:font-semibold text-[14px] lg:text-[16px] leading-[24px] lg:leading-[20px] tracking-[-0.01em] lg:tracking-normal shadow-[0_9px_45px_rgba(0,100,210,0.37)] transition-colors"
           asChild
         >
           <Link href="/services">
             <span>See Our Services</span>
-            <GoArrowUpRight className="!w-[22px] !h-[22px]" />
+            <GoArrowUpRight className="!w-[20px] !h-[20px] lg:!w-[22px] lg:!h-[22px]" />
           </Link>
         </Button>
       </div>

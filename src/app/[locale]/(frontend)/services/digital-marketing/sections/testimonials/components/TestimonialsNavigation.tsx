@@ -29,7 +29,7 @@ export const TestimonialsNavigation: React.FC<TestimonialsNavigationProps> = ({
   totalPages,
 }) => {
   return (
-    <div className="flex items-center justify-center gap-3 select-none">
+    <div className="hidden lg:flex items-center justify-center gap-3 select-none">
       <SliderArrowButton
         direction="left"
         size="md"

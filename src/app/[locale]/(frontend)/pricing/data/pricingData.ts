@@ -132,6 +132,12 @@ export const PRICING_TIERS_DATA: PricingSectionDataProps = {
       },
     },
   ],
+  footer: {
+    title: "Create a custom price quote with <strong>Weezard</strong>",
+    button_label: "Get Your Custom Quote",
+    button_url: "/contact-us",
+    mobileOnly: true,
+  },
 };
 
 export const COMPARISON_TABLE_DATA = {

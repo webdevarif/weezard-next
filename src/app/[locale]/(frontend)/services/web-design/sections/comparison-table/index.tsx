@@ -59,17 +59,17 @@ export const ComparisonTableSection: React.FC<ComparisonTableSectionProps> = ({
       ref={sectionRef}
       className="relative py-16 md:py-24 lg:py-28 overflow-hidden bg-[#FBFDFF]"
     >
-      {/* Background Ambient Glows matching Figma canvas */}
+      {/* Background Ambient Glows matching Figma 65285:7790 */}
       <div
-        className="absolute top-1/4 -left-48 w-96 h-96 rounded-full bg-blue-100/60 blur-[120px] pointer-events-none"
+        className="absolute top-1/4 -left-48 w-96 h-96 rounded-full bg-[#305CD8]/20 blur-[200px] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute top-1/3 -right-48 w-96 h-96 rounded-full bg-purple-100/50 blur-[120px] pointer-events-none"
+        className="absolute top-1/3 -right-48 w-96 h-96 rounded-full bg-[#86DDF1]/30 blur-[200px] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-10 left-1/3 w-[500px] h-64 rounded-full bg-amber-50/40 blur-[100px] pointer-events-none"
+        className="absolute bottom-10 left-1/3 w-[500px] h-64 rounded-full bg-[#EAD53F]/25 blur-[200px] pointer-events-none"
         aria-hidden="true"
       />
 

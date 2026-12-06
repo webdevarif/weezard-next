@@ -70,17 +70,17 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden py-[56px] sm:py-[80px] lg:py-[105px] bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F7FA_100%)]"
+      className="relative overflow-hidden py-[60px] sm:py-[80px] lg:py-[105px] bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F7FA_100%)]"
     >
-      {/* Ambient top-left purple-to-cyan gradient wash matching Figma 65033:7848 */}
+      {/* Ambient top-left purple-to-cyan gradient wash matching Figma 65033:7848 / 65068:12478 */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[180px] -start-[120px] w-[520px] sm:w-[760px] h-[480px] rounded-full bg-[linear-gradient(135deg,rgba(149,119,253,0.22)_0%,rgba(120,189,246,0.16)_100%)] blur-[110px]"
+        className="pointer-events-none absolute -top-[100px] -start-[110px] w-[340px] h-[340px] sm:-top-[180px] sm:-start-[120px] sm:w-[760px] sm:h-[480px] rounded-full bg-[linear-gradient(135deg,rgba(120,189,246,0.45)_0%,rgba(149,119,253,0.25)_55%,rgba(149,119,253,0)_100%)] lg:bg-[linear-gradient(135deg,rgba(149,119,253,0.22)_0%,rgba(120,189,246,0.16)_100%)] blur-[80px] sm:blur-[110px]"
       />
-      {/* Ambient top-right blue wash matching Figma 65033:7848 */}
+      {/* Ambient top-right blue wash matching Figma 65033:7848 / 65068:12478 */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[140px] -end-[140px] w-[460px] sm:w-[680px] h-[440px] rounded-full bg-[#0068FF]/15 blur-[120px]"
+        className="pointer-events-none absolute -top-[90px] -end-[100px] w-[320px] h-[340px] sm:-top-[140px] sm:-end-[140px] sm:w-[680px] sm:h-[440px] rounded-full bg-[#0068FF]/30 lg:bg-[#0068FF]/15 blur-[90px] sm:blur-[120px]"
       />
       {/* Decorative rotated geometric accent matching Figma 65054:4565 */}
       <div

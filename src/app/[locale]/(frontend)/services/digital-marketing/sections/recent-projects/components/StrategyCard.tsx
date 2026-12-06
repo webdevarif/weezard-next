@@ -39,7 +39,7 @@ export const StrategyCard: React.FC<StrategyCardProps> = ({
     <div
       ref={cardRef}
       style={{ backgroundColor: bgColor }}
-      className="relative w-full max-w-[252px] h-[120px] rounded-[12px] p-[25px_30px] flex items-center overflow-hidden shadow-sm flex-shrink-0 cursor-pointer"
+      className="relative w-[200px] lg:w-full lg:max-w-[252px] h-[120px] rounded-[12px] px-[20px] pt-[28px] pb-[20px] lg:p-[25px_30px] flex items-start lg:items-center overflow-hidden shadow-sm flex-shrink-0 cursor-pointer"
     >
       {/* Decorative Wave Mask matching Figma Vector 116 */}
       <svg
@@ -71,7 +71,7 @@ export const StrategyCard: React.FC<StrategyCardProps> = ({
       </svg>
 
       {/* Card Title */}
-      <h3 className="relative z-10 font-dm-sans font-bold text-[18px] sm:text-[20px] leading-[25px] sm:leading-[27px] text-[#092856] break-words">
+      <h3 className="relative z-10 font-dm-sans font-bold text-[18px] lg:text-[20px] leading-[27px] text-[#092856] break-words">
         {title}
       </h3>
     </div>

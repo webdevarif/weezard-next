@@ -89,12 +89,12 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
   };
 
   const inputBaseClass =
-    "h-[55px] rounded-[8px] bg-white border border-[#5073A7] px-[15px] py-[14px] text-[16px] font-manrope text-[#111111] placeholder:text-[#111111]/70 focus-visible:ring-2 focus-visible:ring-yellow focus-visible:border-yellow";
+    "h-[55px] rounded-[8px] bg-white/[0.06] lg:bg-white border border-[#5073A7] px-[15px] py-[14px] text-[14px] lg:text-[16px] leading-[22px] font-manrope text-white lg:text-[#111111] placeholder:text-white/50 lg:placeholder:text-[#111111]/70 focus-visible:ring-2 focus-visible:ring-yellow focus-visible:border-yellow";
 
   return (
     <div
       ref={cardRef}
-      className="w-full max-w-[600px] mx-auto lg:ms-auto rounded-[16px] border border-blue p-[22px] sm:p-[30px] bg-[#092856] bg-[linear-gradient(180deg,rgba(48,92,216,0.28)_0%,rgba(48,92,216,0)_55%)] shadow-[0_20px_60px_rgba(37,75,148,0.13)]"
+      className="w-full max-w-[600px] mx-auto lg:ms-auto rounded-[8px] lg:rounded-[16px] border border-blue p-[16px] sm:p-[24px] lg:p-[30px] bg-[#092856] bg-[linear-gradient(180deg,rgba(48,92,216,0.28)_0%,rgba(48,92,216,0)_55%)] shadow-[0_20px_60px_rgba(37,75,148,0.13)]"
     >
       {submitted ? (
         <div className="min-h-[420px] flex flex-col items-center justify-center text-center space-y-5 py-10">
@@ -120,13 +120,13 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
           </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-[30px] lg:space-y-[36px]">
+        <form onSubmit={handleSubmit} noValidate className="space-y-[36px]">
           <div className="space-y-[12px]">
             {/* Full Name */}
             <div className="space-y-[4px]">
               <label
                 htmlFor="contact-full-name"
-                className="block font-manrope font-medium text-[16px] leading-[27px] text-white"
+                className="block font-manrope font-medium text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
                 Full Name *
               </label>
@@ -152,7 +152,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
             <div className="space-y-[4px]">
               <label
                 htmlFor="contact-email"
-                className="block font-manrope font-medium text-[16px] leading-[27px] text-white"
+                className="block font-manrope font-medium text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
                 Email Address *
               </label>
@@ -178,7 +178,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
             <div className="space-y-[4px]">
               <label
                 htmlFor="contact-phone"
-                className="block font-manrope font-semibold text-[16px] leading-[27px] text-white"
+                className="block font-manrope font-medium lg:font-semibold text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
                 Phone Number
               </label>
@@ -197,7 +197,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
             <div className="space-y-[4px]">
               <label
                 htmlFor="contact-business"
-                className="block font-manrope font-semibold text-[16px] leading-[27px] text-white"
+                className="block font-manrope font-medium lg:font-semibold text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
                 Business / Website Name
               </label>
@@ -216,7 +216,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
             <div className="space-y-[4px]">
               <label
                 htmlFor="contact-preferred-time"
-                className="block font-manrope font-semibold text-[16px] leading-[27px] text-white"
+                className="block font-manrope font-medium lg:font-semibold text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
                 Preferred Contact Time
               </label>
@@ -229,21 +229,21 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                   className={cn(
                     inputBaseClass,
                     "w-full appearance-none pr-[42px] cursor-pointer",
-                    !values.preferredTime && "text-[#111111]/70"
+                    !values.preferredTime && "text-white/50 lg:text-[#111111]/70"
                   )}
                 >
-                  <option value="" disabled>
+                  <option value="" disabled className="bg-[#092856] text-white/70 lg:bg-white lg:text-[#111111]/70">
                     e.g., Weekdays after 4 PM
                   </option>
                   {PREFERRED_TIME_OPTIONS.map((option) => (
-                    <option key={option} value={option} className="text-[#111111]">
+                    <option key={option} value={option} className="bg-[#092856] text-white lg:bg-white lg:text-[#111111]">
                       {option}
                     </option>
                   ))}
                 </select>
                 <ChevronDown
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-[15px] top-1/2 -translate-y-1/2 w-[20px] h-[20px] text-[#495162]"
+                  className="pointer-events-none absolute right-[15px] top-1/2 -translate-y-1/2 w-[20px] h-[20px] text-white/80 lg:text-[#495162]"
                 />
               </div>
             </div>
@@ -252,7 +252,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
             <div className="space-y-[4px]">
               <label
                 htmlFor="contact-message"
-                className="block font-manrope font-semibold text-[16px] leading-[27px] text-white"
+                className="block font-manrope font-medium lg:font-semibold text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
                 Message
               </label>
@@ -262,7 +262,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                 value={values.message}
                 onChange={(e) => handleChange("message", e.target.value)}
                 placeholder="Briefly describe what you’re looking for…"
-                className="min-h-[160px] rounded-[8px] bg-white border border-[#5073A7] px-[15px] py-[14px] text-[16px] font-manrope text-[#111111] placeholder:text-[#111111]/70 focus-visible:ring-2 focus-visible:ring-yellow focus-visible:border-yellow resize-y"
+                className="min-h-[160px] rounded-[8px] bg-white/[0.06] lg:bg-white border border-[#5073A7] px-[15px] py-[14px] text-[14px] lg:text-[16px] leading-[22px] font-manrope text-white lg:text-[#111111] placeholder:text-white/50 lg:placeholder:text-[#111111]/70 focus-visible:ring-2 focus-visible:ring-yellow focus-visible:border-yellow resize-y"
               />
             </div>
           </div>
@@ -272,10 +272,10 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
             <Button
               type="submit"
               variant="yellow"
-              className="w-full h-[60px] rounded-full bg-yellow hover:bg-yellow/90 text-navy font-dm-sans font-semibold text-[16px] leading-[20px] shadow-[0_9px_45px_rgba(0,100,210,0.37)] transition-colors"
+              className="w-full h-[48px] lg:h-[60px] gap-[5px] px-[24px] py-[12px] lg:px-[27px] rounded-full bg-yellow hover:bg-yellow/90 text-navy font-dm-sans font-semibold text-[14px] lg:text-[16px] leading-[24px] lg:leading-[20px] shadow-[0_9px_45px_rgba(0,100,210,0.37)] transition-colors"
             >
               <span>Send Message</span>
-              <GoArrowUpRight className="!w-[22px] !h-[22px]" />
+              <GoArrowUpRight className="!w-[20px] !h-[20px] lg:!w-[22px] lg:!h-[22px]" />
             </Button>
           </div>
         </form>

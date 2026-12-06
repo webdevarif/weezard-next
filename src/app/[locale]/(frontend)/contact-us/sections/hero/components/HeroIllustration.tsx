@@ -26,12 +26,12 @@ export const HeroIllustration: React.FC<HeroIllustrationProps> = ({
       ref={illustrationRef}
       className="relative flex justify-center lg:justify-end items-center"
     >
-      {/* Soft ambient blue glow behind illustration */}
+      {/* Soft ambient blue glow behind illustration on desktop */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-10 end-4 w-[280px] sm:w-[360px] lg:w-[440px] aspect-square rounded-full bg-[#0068FF]/15 blur-[90px] -z-[1]"
+        className="hidden lg:block pointer-events-none absolute -top-10 end-4 w-[440px] aspect-square rounded-full bg-[#0068FF]/15 blur-[90px] -z-[1]"
       />
-      <div className="relative w-full max-w-[460px] lg:max-w-[557px]">
+      <div className="relative w-full max-w-[390px] sm:max-w-[460px] lg:max-w-[557px]">
         <Image
           src={HeroArt}
           alt="Weezard team collaboration illustration"

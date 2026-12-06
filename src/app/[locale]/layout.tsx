@@ -84,7 +84,7 @@ export default async function LocaleLayout({
           })}
         />
       </head>
-      <body className={manrope.className}>
+      <body suppressHydrationWarning className={manrope.className}>
         <ThemeProvider>
           <I18nProvider messages={messages} locale={locale}>
             {children}

@@ -15,15 +15,31 @@ import { gsap, animateParallax } from "@/lib/animations/gsap";
 
 export function ChooseUsVisual() {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const starRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     if (!wrapperRef.current) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
       animateParallax(wrapperRef.current!, {
         yPercent: -6,
         scrub: 1,
       });
+
+      // Continuous 360° rotation on the decorative 8-pointed star (center 627, 92)
+      if (!prefersReducedMotion && starRef.current) {
+        gsap.to(starRef.current, {
+          rotation: 360,
+          svgOrigin: "627 92",
+          duration: 20,
+          repeat: -1,
+          ease: "none",
+        });
+      }
     }, wrapperRef);
 
     return () => ctx.revert();
@@ -52,7 +68,7 @@ export function ChooseUsVisual() {
           transform="rotate(6.95488 166.398 72.0391)"
           fill="url(#paint0_linear_why_choose_us)"
         />
-        <g opacity="0.5">
+        <g ref={starRef} opacity="0.5">
           <mask
             id="mask0_why_choose_us"
             style={{ maskType: "alpha" }}

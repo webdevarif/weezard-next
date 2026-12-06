@@ -67,13 +67,13 @@ export function CustomPlanSection() {
           {/* Decorative Geometric Rounded Squares matching Figma 65164:6851 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-0 opacity-25"
+            className="pointer-events-none select-none absolute inset-0 opacity-20"
           >
-            <span className="absolute -left-[21px] bottom-[-13px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-white/60" />
-            <span className="hidden sm:block absolute left-[42px] -top-[67px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-white/60" />
-            <span className="hidden md:block absolute left-[55%] -bottom-[21px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-white/60" />
-            <span className="hidden sm:block absolute right-[120px] -top-[69px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-white/40" />
-            <span className="absolute -right-[46px] -bottom-[34px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-white/40" />
+            <span className="absolute -left-[21px] bottom-[-13px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-solid border-white/70" />
+            <span className="hidden sm:block absolute left-[42px] -top-[67px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-solid border-white/70" />
+            <span className="hidden md:block absolute left-[55%] -bottom-[21px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-solid border-white/70" />
+            <span className="hidden sm:block absolute right-[120px] -top-[69px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-solid border-white/55" />
+            <span className="absolute -right-[46px] -bottom-[34px] w-[111px] h-[125px] rounded-[18px] border-[5px] border-solid border-white/55" />
           </div>
 
           {/* Content & CTA */}

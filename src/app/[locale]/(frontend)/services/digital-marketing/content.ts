@@ -311,8 +311,8 @@ export const digitalMarketingData = {
       },
     ],
     footer: {
-      title: "Need a custom omnichannel marketing scope?",
-      button_label: "Request a Custom Growth Plan",
+      title: "Create a custom price quote with <strong>Weezard</strong>",
+      button_label: "Get Your Custom Quote",
       button_url: "/contact-us",
     },
   },

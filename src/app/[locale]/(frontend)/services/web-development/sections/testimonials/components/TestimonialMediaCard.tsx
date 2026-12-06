@@ -17,7 +17,7 @@ export const TestimonialMediaCard: React.FC<TestimonialMediaCardProps> = ({
   clientName,
 }) => {
   return (
-    <div className="relative w-full lg:w-[590px] h-[320px] sm:h-[380px] lg:h-[414px] rounded-[16px] overflow-hidden flex-shrink-0 shadow-md bg-[#092856]">
+    <div className="relative w-full lg:w-[590px] h-[270px] sm:h-[380px] lg:h-[414px] rounded-[8px] lg:rounded-[16px] overflow-hidden flex-shrink-0 shadow-md bg-[#092856]">
       {/* Client Portrait Photo */}
       <Image
         src={image}
@@ -28,9 +28,9 @@ export const TestimonialMediaCard: React.FC<TestimonialMediaCardProps> = ({
         priority
       />
 
-      {/* Figma Gradient Overlay */}
+      {/* Figma Gradient Overlay (desktop only; mobile Figma 64834:15675 has clean photo) */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="hidden lg:block absolute inset-0 pointer-events-none"
         style={{
           background:
             "linear-gradient(153.47deg, rgba(48, 92, 216, 0) 16.65%, #305CD8 125.09%)",
@@ -38,9 +38,9 @@ export const TestimonialMediaCard: React.FC<TestimonialMediaCardProps> = ({
       />
 
       {/* Quotation Badge (Frame 1171276690) */}
-      <div className="absolute right-5 bottom-5 sm:right-6 sm:bottom-6 w-14 h-14 rounded-full bg-[#E1E9F8] flex items-center justify-center shadow-lg pointer-events-none">
+      <div className="absolute right-[16px] bottom-[12px] sm:right-6 sm:bottom-6 w-[37px] h-[37px] lg:w-14 lg:h-14 rounded-full bg-[#E1E9F8] flex items-center justify-center shadow-lg pointer-events-none">
         <svg
-          className="w-[28px] h-[22px] text-[#305CD8]"
+          className="w-[20.5px] h-[15.2px] lg:w-[28px] lg:h-[22px] text-[#305CD8] rotate-180 lg:rotate-0"
           viewBox="0 0 31 23"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

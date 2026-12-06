@@ -72,7 +72,7 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
       />
 
       {/* Yellow Category Pill Badge (top-left offset 20px matching Figma 65032:4914) */}
-      <span className="absolute top-[20px] left-[20px] z-10 inline-flex items-center justify-center rounded-[4px] bg-yellow px-[8px] py-[4px] font-manrope font-semibold text-[12px] sm:text-[13px] leading-[1.4] uppercase tracking-[0.02em] text-navy shadow-[0_10px_30px_rgba(226,198,0,0.41)]">
+      <span className="absolute top-[20px] left-[20px] z-10 inline-flex items-center justify-center rounded-[6px] bg-yellow px-[6px] py-[4px] font-manrope font-semibold text-[14px] leading-[20px] text-navy shadow-[0_10px_30px_rgba(226,198,0,0.41)]">
         {project.category}
       </span>
 

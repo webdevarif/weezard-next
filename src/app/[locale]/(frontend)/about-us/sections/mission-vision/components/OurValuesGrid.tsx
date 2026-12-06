@@ -56,10 +56,10 @@ export function OurValuesGrid({ values }: OurValuesGridProps) {
   return (
     <div
       ref={containerRef}
-      className="rounded-[12px] bg-gradient-to-br from-[#305CD8] via-[#6B4FD5] to-[#903DD1] p-[1px] lg:rounded-[16px]"
+      className="rounded-[12px] bg-gradient-to-br from-[#305CD8] via-[#6B4FD5] to-[#903DD1] p-[1px] lg:p-0 lg:bg-none lg:rounded-[16px]"
     >
       <div
-        className="overflow-hidden rounded-[11px] pt-[40px] pb-[32px] lg:rounded-[15px] lg:px-[50px] lg:py-[70px]"
+        className="overflow-hidden rounded-[11px] pt-[40px] pb-[32px] lg:rounded-[16px] lg:px-[50px] lg:py-[70px]"
         style={{
           background:
             "linear-gradient(135deg, #FFFFFF 0%, #F7F9FC 55%, #F2EEFF 100%)",
@@ -67,7 +67,7 @@ export function OurValuesGrid({ values }: OurValuesGridProps) {
       >
         <h3
           ref={titleRef}
-          className="mb-[24px] px-[20px] text-center font-dm-sans text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-navy lg:mb-[30px] lg:px-0 lg:text-title-2"
+          className="mb-[24px] px-[20px] text-left lg:text-center font-dm-sans text-[32px] font-bold leading-[45px] tracking-[-0.02em] text-navy lg:mb-[30px] lg:px-0 lg:text-title-2"
         >
           Our Values
         </h3>

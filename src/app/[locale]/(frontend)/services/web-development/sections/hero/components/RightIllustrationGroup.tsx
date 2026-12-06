@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import rightIllustrationWebp from "../../../assets/hero/right-illustration.webp";
+import rightIllustrationPng from "../../../assets/hero/right-illustration-figma.png";
 
 /**
  * RightIllustrationGroup Component
@@ -36,10 +36,11 @@ export const RightIllustrationGroup: React.FC = () => {
     >
       <div className="relative h-[224.75px] w-auto sm:h-auto sm:w-full drop-shadow-[0_15px_30px_rgba(48,92,216,0.12)]">
         <Image
-          src={rightIllustrationWebp}
+          src={rightIllustrationPng}
           alt="High-Performance Web Development Illustration"
-          width={178}
-          height={225}
+          width={481}
+          height={607}
+          quality={100}
           className="h-[224.75px] w-auto sm:h-auto sm:w-full object-contain"
           priority
         />

@@ -22,7 +22,7 @@ export const DigitalMarketingRecentProjects: React.FC<DigitalMarketingRecentProj
 
   return (
     <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1320px] flex flex-col gap-10 lg:gap-[50px]">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1320px] flex flex-col gap-[30px] lg:gap-[50px]">
         {/* Top Header Card (1320x305px, Frame 1686558376) */}
         <StrategyHeaderCard
           title={data.header.title}

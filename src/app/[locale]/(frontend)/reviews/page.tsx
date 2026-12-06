@@ -45,7 +45,7 @@ export async function generateMetadata({
  */
 export default function ReviewPage() {
   return (
-    <BaseLayout footerVariant="default">
+    <BaseLayout footerVariant="mobile-secondary">
       <PageContent />
     </BaseLayout>
   );

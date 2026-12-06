@@ -19,7 +19,7 @@ export const FeaturesBannerImage: React.FC<FeaturesBannerImageProps> = ({
   alt,
 }) => {
   return (
-    <div className="relative w-full h-[320px] sm:h-[420px] md:h-[500px] lg:h-[600px] rounded-[16px] overflow-hidden shadow-sm group">
+    <div className="relative w-full h-[300px] sm:h-[420px] md:h-[500px] lg:h-[600px] rounded-[8px] lg:rounded-[16px] overflow-hidden shadow-sm group">
       <Image
         src={src}
         alt={alt}

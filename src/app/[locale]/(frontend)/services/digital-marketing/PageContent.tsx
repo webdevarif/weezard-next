@@ -9,9 +9,6 @@ import Pricing from "@/app/[locale]/components/sections/Pricing";
 import DigitalMarketingComparisonTable from "./sections/comparison-table";
 import DigitalMarketingCaseStudies from "./sections/case-studies";
 import DigitalMarketingTestimonials from "./sections/testimonials";
-import DigitalMarketingBlogs from "./sections/blogs";
-import DigitalMarketingCtaBanner from "./sections/cta-banner";
-import DigitalMarketingCtaForm from "./sections/cta-form";
 import DigitalMarketingFaq from "./sections/faq";
 import DigitalMarketingConclusion from "./sections/conclusion";
 import { digitalMarketingData } from "./content";
@@ -65,19 +62,10 @@ export function PageContent() {
       {/* 8. Client Testimonials & Feedback */}
       <DigitalMarketingTestimonials data={data.testimonials} />
 
-      {/* 9. Latest Marketing Insights & Growth Guides */}
-      <DigitalMarketingBlogs data={data.blogs} />
-
-      {/* 10. High-Impact Growth CTA Banner */}
-      <DigitalMarketingCtaBanner data={data.ctaBanner} />
-
-      {/* 11. Interactive Free Marketing Audit Form */}
-      <DigitalMarketingCtaForm data={data.ctaForm} />
-
-      {/* 12. FAQ Section with "Still have a questions?" Banner (Figma 64939:5072) */}
+      {/* 9. FAQ Section with "Still have a questions?" Banner (Figma 64939:5072) */}
       <DigitalMarketingFaq data={data.faq} />
 
-      {/* 13. Conclusion Summary Card with Gradient Accent Border (Figma 64939:5143) */}
+      {/* 10. Conclusion Summary Card with Gradient Accent Border (Figma 64939:5143) */}
       <DigitalMarketingConclusion data={data.conclusion} />
     </main>
   );

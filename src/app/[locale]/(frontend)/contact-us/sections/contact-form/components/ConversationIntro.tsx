@@ -26,17 +26,17 @@ export const ConversationIntro: React.FC<ConversationIntroProps> = ({
   imageRef,
 }) => {
   return (
-    <div className="flex flex-col justify-between space-y-[32px] lg:space-y-[50px]">
-      <div className="space-y-[16px] max-w-[650px]">
+    <div className="flex flex-col justify-between space-y-[16px] lg:space-y-[50px]">
+      <div className="space-y-[10px] lg:space-y-[16px] max-w-[650px]">
         <h2
           ref={headingRef}
-          className="text-[32px] sm:text-[40px] lg:text-[48px] font-bold font-dm-sans leading-[1.125] tracking-[-0.01em] text-white"
+          className="text-[32px] sm:text-[40px] lg:text-[48px] font-bold font-dm-sans leading-[45px] lg:leading-[1.125] tracking-[-0.01em] text-white"
         >
           Let’s Start the Conversation
         </h2>
         <p
           ref={descRef}
-          className="text-[17px] sm:text-[20px] lg:text-[24px] font-normal font-dm-sans leading-[1.33] text-white/70"
+          className="text-[14px] sm:text-[20px] lg:text-[24px] font-normal font-manrope lg:font-dm-sans leading-[22px] lg:leading-[1.33] text-white lg:text-white/70"
         >
           Have a project in mind or a question for us? We’re here to help. Fill
           out the form below and our team will get back to you shortly.
@@ -53,7 +53,7 @@ export const ConversationIntro: React.FC<ConversationIntroProps> = ({
           alt="Weezard specialist working on a client consultation"
           width={650}
           height={470}
-          className="w-full h-auto object-cover block"
+          className="w-full h-[320px] lg:h-auto object-cover block"
         />
         <div
           aria-hidden="true"

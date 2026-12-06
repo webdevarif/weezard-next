@@ -74,7 +74,7 @@ export default function ContactFormSection() {
     <section
       id="contact-form"
       ref={sectionRef}
-      className="relative overflow-hidden bg-navy text-navy-foreground py-[64px] sm:py-[90px] lg:py-[120px]"
+      className="relative overflow-hidden bg-navy text-navy-foreground py-[60px] sm:py-[90px] lg:py-[120px]"
     >
       {/* Subtle atmospheric radial glow behind form card */}
       <span
@@ -83,7 +83,7 @@ export default function ContactFormSection() {
       />
 
       <div className="container relative z-[1]">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_540px] xl:grid-cols-[650fr_600fr] gap-[40px] lg:gap-[60px] xl:gap-[70px] items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_540px] xl:grid-cols-[650fr_600fr] gap-[16px] lg:gap-[60px] xl:gap-[70px] items-start">
           <ConversationIntro headingRef={headingRef} descRef={descRef} imageRef={imageRef} />
           <ContactFormCard cardRef={cardRef} submitBtnRef={submitBtnRef} />
         </div>

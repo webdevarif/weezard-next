@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { StrategyCard } from "./StrategyCard";
 import { StepNode } from "./StepNode";
+import { StepIcon } from "./StepIcon";
 import { StrategyStepItem } from "../data/strategySteps";
 import { animateScrollTimeline } from "@/lib/animations/gsap";
 
@@ -242,35 +243,66 @@ export const StrategyRoadmap: React.FC<StrategyRoadmapProps> = ({ steps }) => {
       </div>
 
       {/* ============================================================== */}
-      {/* 2. MOBILE & TABLET RESPONSIVE VIEW (< 1024px)                  */}
+      {/* 2. MOBILE & TABLET HORIZONTAL ROADMAP (< 1024px, Figma 64946:6056) */}
       {/* ============================================================== */}
-      <div className="lg:hidden flex flex-col gap-6 sm:gap-8 w-full max-w-[500px] mx-auto pt-4">
+      <div className="lg:hidden flex gap-[16px] overflow-x-auto px-4 -mx-4 pt-[12px] -mt-[12px] pb-[12px] -mb-[12px] snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {steps.map((step, idx) => (
-          <div key={step.id} className="flex flex-col items-center gap-3">
-            {/* Step Node */}
-            <div className="flex items-center gap-3">
-              <span className="font-dm-sans font-semibold text-[13px] text-[#305CD8] px-3 py-1 rounded-full bg-[#D9E3FD] uppercase">
-                {step.stepLabel}
-              </span>
-              <StepNode
-                stepNumber={step.stepNumber}
-                stepLabel={step.stepLabel}
-                position="bottom"
-              />
+          <div
+            key={step.id}
+            className="w-[200px] shrink-0 snap-start flex flex-col gap-[13px]"
+          >
+            {/* Top Row: 50x50 Icon + STEP Pill + Dashed Arrow Connector */}
+            <div className="flex items-center w-full h-[50px]">
+              <div className="w-[50px] h-[50px] flex items-center justify-center flex-shrink-0">
+                <StepIcon
+                  stepNumber={step.stepNumber}
+                  className="scale-[0.86] origin-center"
+                />
+              </div>
+              <div className="ml-[1px] inline-flex items-center justify-center px-[10px] py-[5px] rounded-full bg-[#D9E3FD] h-[27px] min-w-[62px] flex-shrink-0">
+                <span className="font-dm-sans font-semibold text-[14px] leading-[17px] text-[#305CD8] uppercase tracking-wide whitespace-nowrap">
+                  {step.stepLabel}
+                </span>
+              </div>
+              {idx < steps.length - 1 && (
+                <div className="flex-1 min-w-[60px] flex items-center pl-1.5 pointer-events-none">
+                  <svg
+                    viewBox="0 0 86 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-full h-[12px]"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1="0"
+                      y1="6"
+                      x2="82"
+                      y2="6"
+                      stroke="#305CD8"
+                      strokeOpacity="0.85"
+                      strokeWidth="1.5"
+                      strokeDasharray="6 6"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M78 1.5L83.5 6L78 10.5"
+                      stroke="#305CD8"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+              )}
             </div>
 
-            {/* Step Card */}
+            {/* Step Card (200x120px) */}
             <StrategyCard
               stepNumber={step.stepNumber}
               title={step.title}
               bgColor={step.bgColor}
               waveColor={step.waveColor}
             />
-
-            {/* Connecting line between steps on mobile */}
-            {idx < steps.length - 1 && (
-              <div className="w-[2px] h-[32px] border-l-2 border-dashed border-[#305CD8]/40 my-1" />
-            )}
           </div>
         ))}
       </div>

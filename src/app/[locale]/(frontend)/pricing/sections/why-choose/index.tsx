@@ -15,11 +15,13 @@ import {
 } from "@/lib/animations/gsap";
 import { WHY_CHOOSE_DATA } from "../../data/pricingData";
 import { WhyChooseMatrix } from "./components/WhyChooseMatrix";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
 export function WhyChooseSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
+  const descMobileRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,6 +38,14 @@ export function WhyChooseSection() {
       }
       if (descRef.current) {
         animateTextReveal(descRef.current, {
+          scrollTrigger: true,
+          delay: 0.12,
+          y: 20,
+          blur: 5,
+        });
+      }
+      if (descMobileRef.current) {
+        animateTextReveal(descMobileRef.current, {
           scrollTrigger: true,
           delay: 0.12,
           y: 20,
@@ -72,19 +82,31 @@ export function WhyChooseSection() {
     >
       <div className="container">
         {/* Section Header */}
-        <div className="max-w-[886px] mx-auto text-center mb-[36px] lg:mb-[50px]">
+        <div className="max-w-[886px] mx-auto text-center mb-[30px] lg:mb-[50px]">
           <h2
             ref={titleRef}
-            className="font-dm-sans font-bold text-[30px] sm:text-[38px] lg:text-title-2 leading-[1.2] tracking-[-0.02em] text-white"
+            className="font-dm-sans font-bold text-[32px] leading-[45px] tracking-normal sm:text-[38px] lg:text-title-2 lg:leading-[1.2] lg:tracking-[-0.02em] text-white"
           >
             {WHY_CHOOSE_DATA.title}
           </h2>
+          {/* Desktop Description */}
           <p
             ref={descRef}
-            className="font-manrope font-normal text-[16px] sm:text-[17px] lg:text-heading-2 leading-[1.5] text-white/90 mt-[16px]"
+            className="hidden md:block font-manrope font-normal text-[17px] lg:text-heading-2 leading-[1.5] text-white/90 mt-[16px]"
           >
             {WHY_CHOOSE_DATA.description}
           </p>
+          {/* Mobile Expandable Description (Figma 65229:8343: Manrope 14px/22px) */}
+          <div ref={descMobileRef} className="block md:hidden mt-[10px]">
+            <ExpandableParagraph
+              text={WHY_CHOOSE_DATA.description}
+              lines={3}
+              variant="yellow"
+              align="center"
+              className="font-manrope text-[14px] leading-[22px] text-white/85"
+              buttonClassName="font-manrope font-medium text-[14px] leading-[20px] tracking-[-0.01em] text-[#EAD53F] underline"
+            />
+          </div>
         </div>
 
         {/* Comparison Matrix */}

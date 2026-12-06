@@ -9,9 +9,10 @@
 
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, animateTextReveal, animateParallax } from "@/lib/animations/gsap";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 import WorldMapImage from "./assets/world-map.webp";
 import PortugalFlag from "./assets/portugal-flag.png";
 import { LocationPinCard } from "./components/LocationPinCard";
@@ -52,6 +53,7 @@ export default function GlobalReachSection() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const [activeLocationId, setActiveLocationId] = useState<string | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,20 +90,33 @@ export default function GlobalReachSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#F1F5F8] py-[64px] sm:py-[90px] lg:py-[120px] overflow-hidden"
+      onClick={() => setActiveLocationId(null)}
+      className="bg-[#F1F5F8] py-[60px] sm:py-[90px] lg:py-[120px] overflow-hidden"
     >
       <div className="container">
         {/* Centered Header */}
-        <div className="max-w-[811px] mx-auto text-center space-y-[16px] mb-[36px] lg:mb-[50px]">
+        <div className="max-w-[811px] mx-auto text-center space-y-[10px] lg:space-y-[16px] mb-[19px] sm:mb-[36px] lg:mb-[50px]">
           <h2
             ref={titleRef}
-            className="text-[32px] sm:text-[38px] lg:text-[45px] font-bold font-dm-sans leading-[1.2] tracking-[-0.02em] text-navy"
+            className="text-[32px] sm:text-[38px] lg:text-[45px] font-bold font-dm-sans leading-[45px] lg:leading-[1.2] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy"
           >
             Serving Businesses Worldwide
           </h2>
+          {/* Mobile 3-line expandable copy matching Figma 65070:4569 */}
+          <div className="md:hidden">
+            <ExpandableParagraph
+              text="We proudly serve small businesses and startups in the UK and around the globe. Whether you’re a local entrepreneur or a remote agency, Weezard offers professional digital services that meet your needs. Let us help you scale, no matter your location."
+              lines={3}
+              variant="blue"
+              align="center"
+              className="text-[14px] font-normal font-manrope leading-[22px] text-secondary"
+              buttonClassName="text-[14px] font-medium leading-[20px] mt-[6px]"
+            />
+          </div>
+          {/* Desktop full paragraph */}
           <p
             ref={descRef}
-            className="text-[16px] sm:text-[17px] lg:text-[18px] font-normal font-manrope leading-[1.5] text-secondary"
+            className="hidden md:block text-[17px] lg:text-[18px] font-normal font-manrope leading-[1.5] text-secondary"
           >
             We proudly serve small businesses and startups in the UK and around
             the globe. Whether you’re a local entrepreneur or a remote agency,
@@ -110,7 +125,7 @@ export default function GlobalReachSection() {
           </p>
         </div>
 
-        {/* Dotted World Map + Floating Location Pins */}
+        {/* Dotted World Map + Floating Location Pins (all viewports) */}
         <div ref={mapRef} className="relative mx-auto max-w-[1320px]">
           <Image
             src={WorldMapImage}
@@ -120,21 +135,20 @@ export default function GlobalReachSection() {
             className="w-full h-auto opacity-65 select-none pointer-events-none"
           />
 
-          {/* Desktop floating pin cards positioned directly on map */}
-          <div className="hidden md:block">
+          {/* Floating pin cards positioned directly on map across mobile & desktop */}
+          <div>
             {OFFICE_LOCATIONS.map((location) => (
               <LocationPinCard
                 key={location.id}
                 location={location}
                 floating
+                isExpanded={activeLocationId === location.id}
+                onToggle={() =>
+                  setActiveLocationId((prev) =>
+                    prev === location.id ? null : location.id
+                  )
+                }
               />
-            ))}
-          </div>
-
-          {/* Mobile clean 2-column grid beneath map */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 md:hidden">
-            {OFFICE_LOCATIONS.map((location) => (
-              <LocationPinCard key={location.id} location={location} />
             ))}
           </div>
         </div>

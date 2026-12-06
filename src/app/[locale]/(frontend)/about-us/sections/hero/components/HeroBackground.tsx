@@ -35,28 +35,37 @@ export function HeroBackground() {
           "linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%)",
       }}
     >
-      {/* Top-left soft lavender/periwinkle ambient glow (matches Figma Rectangle 8910 fill 2) */}
+      {/* Mobile exact Figma 65004:3425 top-left & top-right linear ambient gradients */}
       <div
-        className="absolute -left-[14%] -top-[22%] h-[580px] w-[580px] rounded-full opacity-80 blur-[120px]"
+        className="block lg:hidden absolute inset-0 opacity-80"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(120, 189, 247, 0.45) 0%, rgba(149, 120, 254, 0) 48%), linear-gradient(218deg, rgba(0, 104, 255, 0.38) 0%, rgba(0, 104, 255, 0) 46%)",
+        }}
+      />
+
+      {/* Desktop top-left soft lavender/periwinkle ambient glow (matches Figma Rectangle 8910 fill 2) */}
+      <div
+        className="hidden lg:block absolute -left-[14%] -top-[22%] h-[580px] w-[580px] rounded-full opacity-80 blur-[120px]"
         style={{
           background:
             "radial-gradient(circle, rgba(120, 189, 247, 0.38) 0%, rgba(149, 120, 254, 0.24) 45%, rgba(149, 120, 254, 0) 75%)",
         }}
       />
 
-      {/* Top-right soft electric blue ambient glow (matches Figma Rectangle 8910 fill 3) */}
+      {/* Desktop top-right soft electric blue ambient glow (matches Figma Rectangle 8910 fill 3) */}
       <div
-        className="absolute -right-[10%] -top-[20%] h-[620px] w-[620px] rounded-full opacity-75 blur-[130px]"
+        className="hidden lg:block absolute -right-[10%] -top-[20%] h-[620px] w-[620px] rounded-full opacity-75 blur-[130px]"
         style={{
           background:
             "radial-gradient(circle, rgba(0, 104, 255, 0.34) 0%, rgba(0, 104, 255, 0) 72%)",
         }}
       />
 
-      {/* Subtle architectural concentric line arcs matching Figma Group 1413375681 */}
+      {/* Desktop architectural concentric line arcs matching Figma Group 1413375681 */}
       <div
         ref={patternRef}
-        className="absolute inset-0 opacity-[0.14]"
+        className="hidden lg:block absolute inset-0 opacity-[0.14]"
       >
         <svg
           className="h-full w-full"

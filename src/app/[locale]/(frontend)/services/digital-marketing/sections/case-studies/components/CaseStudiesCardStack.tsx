@@ -32,7 +32,7 @@ export const CaseStudiesCardStack: React.FC<CaseStudiesCardStackProps> = ({
   return (
     <div
       ref={stackRef}
-      className="relative w-full lg:w-[719px] h-[320px] sm:h-[440px] lg:h-[510px] flex-shrink-0 cursor-pointer"
+      className="relative w-full lg:w-[719px] h-[382px] sm:h-[440px] lg:h-[510px] flex-shrink-0 cursor-pointer"
     >
       {/* Layer 3: Bottom Purple Gradient Card (Rectangle 9012) */}
       <div
@@ -40,7 +40,7 @@ export const CaseStudiesCardStack: React.FC<CaseStudiesCardStackProps> = ({
           background:
             "linear-gradient(117.05deg, #DBB0FE 10.45%, #903DD1 77.87%, #4A1F6B 132.39%)",
         }}
-        className="absolute left-0 top-[36px] sm:top-[60px] lg:top-[80px] w-[95%] lg:w-[719px] h-[270px] sm:h-[370px] lg:h-[430px] rounded-[16px]"
+        className="absolute left-0 top-[60px] lg:top-[80px] w-full lg:w-[719px] h-[322px] sm:h-[370px] lg:h-[430px] rounded-[16px]"
         aria-hidden="true"
       />
 
@@ -50,14 +50,14 @@ export const CaseStudiesCardStack: React.FC<CaseStudiesCardStackProps> = ({
           background:
             "linear-gradient(116.55deg, #AAC1FF 0%, #305CD8 13.77%, #193172 149.21%)",
         }}
-        className="absolute left-[10px] sm:left-[16px] top-[18px] sm:top-[30px] lg:top-[40px] w-[95%] lg:w-[703px] h-[280px] sm:h-[385px] lg:h-[450px] rounded-[16px] shadow-[0px_20px_60px_rgba(37,75,148,0.13)]"
+        className="absolute left-[16px] top-[30px] lg:top-[40px] w-[calc(100%-16px)] lg:w-[703px] h-[336px] sm:h-[385px] lg:h-[450px] rounded-[16px] shadow-[0px_20px_60px_rgba(37,75,148,0.13)]"
         aria-hidden="true"
       />
 
       {/* Layer 1: Top Hero Image Card (Rectangle 9010) */}
       <div
         style={{ borderColor: activeBorderColor }}
-        className="absolute left-[20px] sm:left-[33px] top-0 w-[94%] lg:w-[686px] h-[290px] sm:h-[400px] lg:h-[470px] rounded-[16px] border overflow-hidden shadow-[0px_20px_60px_rgba(37,75,148,0.13)] bg-[#F7A8B8] transition-colors duration-300"
+        className="absolute left-[32px] lg:left-[33px] top-0 w-[calc(100%-32px)] lg:w-[686px] h-[350px] sm:h-[400px] lg:h-[470px] rounded-[16px] border overflow-hidden shadow-[0px_20px_60px_rgba(37,75,148,0.13)] bg-[#F7A8B8] transition-colors duration-300"
       >
         <Image
           src={imageSrc}

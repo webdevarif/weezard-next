@@ -18,6 +18,8 @@ type PromoBannerProps = {
   description?: string
   variant?: "default" | "center" | "double"
   showBorder?: boolean
+  glowVariant?: "purple" | "yellow"
+  showIcon?: boolean
   primaryButton?: {
     label: string
     href?: string
@@ -33,6 +35,8 @@ export default function PromoBanner({
   description = "Whether you need a website, marketing help, or a full digital upgrade—we’re ready when you are.",
   variant = "default",
   showBorder = true,
+  glowVariant = "purple",
+  showIcon = true,
   primaryButton,
   secondaryButton,
 }: PromoBannerProps) {
@@ -110,19 +114,17 @@ export default function PromoBanner({
       }
 
       if (!prefersReducedMotion) {
-        // Layer 3: Scroll parallax + gentle ambient rotation on decorative star shape
+        // Layer 3: Scroll parallax + continuous 360° rotation on decorative star shape (matching Hero CoolShape)
         if (iconRef.current && cardRef.current) {
           animateParallax(iconRef.current, {
             yPercent: -14,
             trigger: cardRef.current,
           })
           gsap.to(iconRef.current, {
-            rotation: "+=12",
-            y: -6,
-            duration: 4.2,
+            rotation: "+=360",
+            duration: 20,
             repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
+            ease: "none",
           })
         }
 
@@ -147,17 +149,34 @@ export default function PromoBanner({
       ref={cardRef}
       className="bg-blue text-blue-foreground rounded-[12px] sm:rounded-[16px] pt-[60px] pb-[58px] px-[20px] sm:py-[80px] sm:px-[32px] lg:py-[142px] lg:px-[110px] relative z-[1] overflow-hidden"
     >
-      {/* Decorative Elements matching Figma 64998:9596 & 65006:4745 */}
+      {/* Decorative Elements matching Figma 64998:9596, 65161:6665 & mobile 65229:8184 */}
       <Image
         ref={iconRef}
         src={IconShape}
         alt="ICON"
-        className="w-[82px] h-[82px] lg:w-[146px] lg:h-[146px] absolute top-[17px] lg:top-[85px] start-[18px] lg:start-[54px] z-0 rotate-180 lg:rotate-0 select-none pointer-events-none"
+        className={cn(
+          "w-[82px] h-[82px] lg:w-[146px] lg:h-[146px] absolute top-[17px] lg:top-[85px] start-[18px] lg:start-[54px] z-0 rotate-180 lg:rotate-0 opacity-30 select-none pointer-events-none",
+          !showIcon && "lg:hidden"
+        )}
       />
-      {/* Top-right white glow (Ellipse 6638: 506x506, opacity 0.5) */}
-      <span className="pointer-events-none absolute -top-[224px] -end-[160px] lg:-end-[150px] -z-10 inline-block h-[506px] w-[506px] rounded-full bg-white opacity-50 blur-[140px] select-none" />
-      {/* Bottom-left purple glow (Ellipse 6639: 620x620, #903DD1) */}
-      <span className="pointer-events-none absolute -bottom-[260px] -start-[260px] lg:-bottom-[300px] lg:-start-[260px] -z-10 inline-block h-[620px] w-[620px] rounded-full bg-[#903DD1] opacity-90 blur-[140px] select-none" />
+      {/* Top-right white glow (Ellipse 6638: 620x620, opacity 0.5) */}
+      <span
+        className={cn(
+          "pointer-events-none absolute -top-[224px] -end-[160px] lg:-end-[150px] -z-10 inline-block rounded-full bg-white opacity-50 blur-[140px] select-none",
+          glowVariant === "yellow"
+            ? "h-[620px] w-[620px] lg:-top-[280px] lg:-end-[120px]"
+            : "h-[506px] w-[506px]"
+        )}
+      />
+      {/* Bottom-left ambient glow (Purple #903DD1 on mobile & default; Yellow #EAD53F on desktop Pricing CTA 65161:6670) */}
+      <span
+        className={cn(
+          "pointer-events-none absolute -bottom-[260px] -start-[260px] lg:-bottom-[300px] lg:-start-[260px] -z-10 inline-block h-[620px] w-[620px] rounded-full blur-[140px] select-none",
+          glowVariant === "yellow"
+            ? "bg-[#903DD1] opacity-90 lg:bg-[#EAD53F] lg:opacity-85 lg:-bottom-[280px] lg:-start-[200px]"
+            : "bg-[#903DD1] opacity-90"
+        )}
+      />
 
       {/* Content */}
       <div
@@ -180,13 +199,13 @@ export default function PromoBanner({
         >
           <h2
             ref={titleRef}
-            className="text-[26px] xs:text-[28px] sm:text-[34px] lg:text-title-2 font-bold leading-tight font-dm-sans text-white"
+            className="text-[32px] sm:text-[36px] lg:text-title-2 font-bold leading-[45px] lg:leading-tight font-dm-sans text-white"
           >
             {title}
           </h2>
           <p
             ref={descRef}
-            className="text-[14px] xs:text-[15px] sm:text-[17px] lg:text-heading-2 font-normal text-white/90 leading-snug sm:leading-relaxed"
+            className="font-manrope text-[14px] leading-[22px] sm:text-[17px] sm:leading-relaxed lg:text-heading-2 font-normal text-white/90"
           >
             {description}
           </p>
@@ -199,15 +218,15 @@ export default function PromoBanner({
             className={cn(
               "w-full",
               isCentered
-                ? "flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 max-w-[350px] sm:max-w-none mx-auto mt-1 sm:mt-0"
-                : "flex flex-col gap-3 sm:gap-4 md:w-auto"
+                ? "flex flex-col sm:flex-row justify-center items-center gap-[20px] sm:gap-[21px] mx-auto mt-1 sm:mt-0"
+                : "flex flex-col gap-[20px] sm:gap-[21px] md:w-auto"
             )}
           >
             {primaryButton && (
               <div ref={primaryBtnRef} className="w-full sm:w-auto">
                 <Button
                   variant="yellow"
-                  className="h-[48px] sm:h-[54px] lg:h-[60px] text-[15px] sm:text-[16px] font-dm-sans text-navy font-semibold w-full sm:w-auto sm:min-w-[240px] lg:min-w-[270px] rounded-full shadow-none hover:bg-yellow/90 transition-colors"
+                  className="h-[48px] sm:h-[54px] lg:h-[60px] text-[14px] leading-[24px] tracking-[-0.01em] sm:tracking-normal sm:text-[16px] font-dm-sans text-navy font-medium sm:font-semibold w-full sm:w-auto sm:min-w-[240px] lg:min-w-[270px] rounded-full shadow-none hover:bg-yellow/90 transition-colors"
                   asChild
                 >
                   <a href={primaryButton.href || "#"}>
@@ -221,7 +240,7 @@ export default function PromoBanner({
               <div ref={secondaryBtnRef} className="w-full sm:w-auto">
                 <Button
                   variant="outline"
-                  className="border border-solid border-white h-[48px] sm:h-[54px] lg:h-[60px] text-[15px] sm:text-[16px] font-dm-sans bg-transparent text-white font-semibold w-full sm:w-auto sm:min-w-[240px] lg:min-w-[270px] rounded-full hover:bg-white/10 hover:text-white transition-colors"
+                  className="border border-solid border-white h-[48px] sm:h-[54px] lg:h-[60px] text-[14px] leading-[24px] tracking-[-0.01em] sm:tracking-normal sm:text-[16px] font-dm-sans bg-transparent text-white font-medium sm:font-semibold w-full sm:w-auto sm:min-w-[240px] lg:min-w-[270px] rounded-full hover:bg-white/10 hover:text-white transition-colors"
                   asChild
                 >
                   <a href={secondaryButton.href || "#"}>

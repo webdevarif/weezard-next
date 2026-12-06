@@ -20,7 +20,7 @@ export const ProcessHeader: React.FC<ProcessHeaderProps> = ({ title, subtitle })
     <div className="text-center max-w-[800px] mx-auto mb-[32px] lg:mb-16 px-4">
       {/* Mobile Header ("Our Development Process" in 2 lines matching Figma 430x753 SVG) */}
       <h2 className="block lg:hidden text-[32px] font-bold text-[#092856] font-dm-sans leading-[45px] tracking-tight">
-        Our Development
+        Our Development{" "}
         <br />
         Process
       </h2>

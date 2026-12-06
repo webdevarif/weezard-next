@@ -13,6 +13,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SliderArrowButton } from "@/app/[locale]/components/ui/slider-arrow-button";
+import { PillButton } from "@/app/[locale]/components/ui/pill-button";
 import { TestimonialsHeader } from "./components/TestimonialsHeader";
 import { TestimonialMediaCard } from "./components/TestimonialMediaCard";
 import { TestimonialQuoteCard } from "./components/TestimonialQuoteCard";
@@ -82,7 +83,7 @@ export const TestimonialsSection: React.FC<TestimonialsProps> = ({ data }) => {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-[30px]"
+                className="flex flex-col lg:flex-row items-center justify-between gap-[20px] lg:gap-[30px]"
               >
                 {/* Left Card: 590px x 414px */}
                 <TestimonialMediaCard
@@ -111,8 +112,40 @@ export const TestimonialsSection: React.FC<TestimonialsProps> = ({ data }) => {
           </div>
         </div>
 
-        {/* Mobile & Tablet Slider Controls below card box */}
-        <div className="flex xl:hidden justify-center items-center gap-4 mt-8">
+        {/* Mobile Pagination Dots + Bottom CTA (Figma 64834:15679 & 64834:15632) */}
+        <div className="flex flex-col items-center lg:hidden mt-[20px]">
+          <div className="flex items-center justify-center gap-[10px]">
+            {data.items.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`Go to testimonial ${idx + 1}`}
+                className={`w-[12px] h-[12px] rounded-full transition-colors duration-300 ${
+                  currentIndex === idx
+                    ? "bg-[#305CD8]"
+                    : "bg-[#D9D9D9] hover:bg-[#B0B8C8]"
+                }`}
+              />
+            ))}
+          </div>
+
+          {data.header.cta && (
+            <div className="w-full mt-[30px]">
+              <PillButton
+                href={data.header.cta.href}
+                label={data.header.cta.label}
+                variant="outline"
+                hoverVariant="dark"
+                size="default"
+                className="w-full h-[48px] text-[14px] leading-[24px] font-medium"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Tablet Slider Controls (lg to xl) */}
+        <div className="hidden lg:flex xl:hidden justify-center items-center gap-4 mt-8">
           <SliderArrowButton
             size="sm"
             direction="left"

@@ -48,7 +48,7 @@ export const HeroCarouselSection: React.FC = () => {
           background: [
             "radial-gradient(60% 70% at 15% 10%, rgba(119, 190, 254, 0.38) 0%, rgba(149, 119, 254, 0) 70%)",
             "radial-gradient(55% 65% at 85% 5%, rgba(0, 104, 255, 0.28) 0%, rgba(0, 104, 255, 0) 70%)",
-            "linear-gradient(180deg, #F5F7FA 0%, #FFFFFF 100%)",
+            "linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%)",
           ].join(", "),
         }}
       />
@@ -94,7 +94,7 @@ export const HeroCarouselSection: React.FC = () => {
           </div>
 
           {/* Mobile Controls (Centered arrows, no dots per Figma 65032:4956 & 65033:7505) */}
-          <div className="mt-5 flex md:hidden items-center justify-center gap-4">
+          <div className="mt-5 flex md:hidden items-center justify-center gap-3">
             <CarouselNavButton
               direction="prev"
               variant="outline"

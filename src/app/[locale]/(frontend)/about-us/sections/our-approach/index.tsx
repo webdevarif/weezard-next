@@ -104,10 +104,10 @@ export default function OurApproachSection() {
       className="relative overflow-hidden bg-navy py-[64px] text-white lg:py-[120px]"
     >
       <div className="container">
-        <div className="mx-auto mb-[36px] text-center lg:mb-[50px]">
+        <div className="mx-auto mb-[36px] text-left lg:text-center lg:mb-[50px]">
           <h2
             ref={titleRef}
-            className="font-dm-sans text-[32px] font-bold leading-[1.2] tracking-[-0.02em] text-white lg:text-title-2"
+            className="font-dm-sans text-[32px] font-bold leading-[45px] tracking-[-0.02em] text-white lg:text-title-2"
           >
             Our Approach
           </h2>

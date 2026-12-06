@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FeaturesHeader } from "./components/FeaturesHeader";
 import { FeatureCard, FeatureCardData } from "./components/FeatureCard";
 import { FeaturesBannerImage } from "./components/FeaturesBannerImage";
@@ -38,9 +38,26 @@ interface FeaturesProps {
  */
 export const DigitalMarketingFeatures: React.FC<FeaturesProps> = ({ data }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const scrollTrackRef = useRef<HTMLDivElement>(null);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const orangeGlowRef = useRef<HTMLDivElement>(null);
   const blueGlowRef = useRef<HTMLDivElement>(null);
   const purpleGlowRef = useRef<HTMLDivElement>(null);
+
+  const handleTrackScroll = () => {
+    const track = scrollTrackRef.current;
+    if (!track) return;
+    // Card width (320px) + gap (20px) = 340px step
+    const index = Math.round(track.scrollLeft / 340);
+    setActiveCardIndex(Math.min(Math.max(index, 0), data.items.length - 1));
+  };
+
+  const scrollToCard = (index: number) => {
+    const track = scrollTrackRef.current;
+    if (!track) return;
+    track.scrollTo({ left: index * 340, behavior: "smooth" });
+    setActiveCardIndex(index);
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -96,10 +113,31 @@ export const DigitalMarketingFeatures: React.FC<FeaturesProps> = ({ data }) => {
           cta={data.header.cta}
         />
 
-        {/* 4 Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-5 mb-12 sm:mb-16">
+        {/* Feature Cards: horizontal snap-scroll row on mobile (Figma 65061:4459), 4-col grid on desktop */}
+        <div
+          ref={scrollTrackRef}
+          onScroll={handleTrackScroll}
+          className="flex lg:grid lg:grid-cols-4 gap-[20px] overflow-x-auto lg:overflow-visible px-4 -mx-4 pb-[50px] -mb-[30px] lg:px-0 lg:mx-0 lg:pb-0 lg:mb-16 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {data.items.map((card) => (
             <FeatureCard key={card.id} card={card} />
+          ))}
+        </div>
+
+        {/* Mobile Pagination Dots */}
+        <div className="flex lg:hidden items-center justify-center gap-[10px] mt-[20px] mb-[20px]">
+          {data.items.map((card, idx) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => scrollToCard(idx)}
+              aria-label={`Go to feature ${idx + 1}`}
+              className={`w-[12px] h-[12px] rounded-full transition-colors duration-300 ${
+                activeCardIndex === idx
+                  ? "bg-[#305CD8]"
+                  : "bg-[#D9D9D9] hover:bg-[#B0B8C8]"
+              }`}
+            />
           ))}
         </div>
 

@@ -10,6 +10,8 @@ import Shape3 from "./assets/shape-3.svg"
 import Shape4 from "./assets/shape-4.svg"
 import { cn } from "@/lib/utils"
 import { gsap, animateTextReveal, animateMagnetic, animateParallax } from "@/lib/animations/gsap"
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph"
+import { useConsultationModal } from "@/app/[locale]/components/ui/ConsultationModal"
 
 type CtaVisionProps = {
   title?: string
@@ -23,17 +25,18 @@ type CtaVisionProps = {
 }
 
 export default function CtaVision({
-  title = "Let’s Build Something Great Together",
+  title = "Let’s Bring Your Vision to Life",
   description = "Your business deserves the best, and Weezard is here to help you achieve it. Whether you need a brand-new website or need expert digital marketing strategies, we’ve got you covered through our all-in-one IT Services. Reach out today, and let’s start working together to make your goals a reality.",
   variant = "default",
   showBorder = true,
   primaryButton,
 }: CtaVisionProps) {
   const isCentered = variant === "center"
+  const { openConsultationModal } = useConsultationModal()
   const sectionRef = useRef<HTMLElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const descRef = useRef<HTMLParagraphElement>(null)
+  const descRef = useRef<HTMLDivElement>(null)
   const ctaButtonRef = useRef<HTMLDivElement>(null)
   const shape1Ref = useRef<HTMLImageElement>(null)
   const shape2Ref = useRef<HTMLImageElement>(null)
@@ -179,15 +182,28 @@ export default function CtaVision({
                 {/* Text Section */}
                 <div
                 className={cn(
-                    "pb-[24px] space-y-4",
-                    isCentered ? "text-center max-w-[800px]" : "text-left max-w-[740px]",
-                    showBorder && "border-b-[2px] border-solid border-yellow"
+                    "pb-[24px] space-y-4 relative",
+                    isCentered ? "text-center max-w-[800px]" : "text-left max-w-[740px]"
                 )}
                 >
+                {showBorder && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 right-0 h-[3px] bg-[linear-gradient(90deg,#EAD53F_0%,rgba(234,213,63,0.05)_100%)]"
+                  />
+                )}
                 <h2 ref={headingRef} className="text-[32px] lg:text-title-2 font-bold leading-tight font-dm-sans">
                     {title}
                 </h2>
-                <p ref={descRef} className="text-[18px] lg:text-heading-2 font-normal">{description}</p>
+                <div ref={descRef}>
+                  <ExpandableParagraph
+                    text={description}
+                    lines={3}
+                    variant="yellow"
+                    align={isCentered ? "center" : "left"}
+                    className="text-[14px] leading-[22px] lg:text-[24px] lg:leading-[32px] font-normal font-manrope lg:font-dm-sans"
+                  />
+                </div>
                 </div>
 
                 {/* Button Section */}
@@ -200,13 +216,11 @@ export default function CtaVision({
                     <div ref={ctaButtonRef} className="inline-flex">
                       <Button
                           variant="yellow"
-                          className="h-[auto] aspect-square text-[18px] lg:text-heading-1 font-dm-sans text-navy font-semibold w-[170px] lg:w-[230px] whitespace-normal flex flex-col gap-[5px] justify-center items-center text-center pt-[40px] bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgdmlld0JveD0iMCAwIDE3MCAxNzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9Ijg1IiBmaWxsPSIjRUFENTNGIi8+CjxjaXJjbGUgY3g9Ijg0Ljk5OTUiIGN5PSI4NS4wMDE1IiByPSI3NS40NzQxIiBzdHJva2U9InVybCgjcGFpbnQwX2xpbmVhcl82NDY4MV8xNDQ5KSIgc3Ryb2tlLXdpZHRoPSIxLjA5OTE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjYuNTkgNi41OSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzY0NjgxXzE0NDkiIHgxPSIxNTMuODciIHkxPSIxNTMuODcyIiB4Mj0iLTE5LjExMDEiIHkyPSIzMy4xMzY4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNDN0IwRkUiIHN0b3Atb3BhY2l0eT0iMC4xMyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMDVDRDgiIHN0b3Atb3BhY2l0eT0iMC40NiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=')] bg-cover bg-center bg-no-repeat"
-                          asChild
+                          onClick={openConsultationModal}
+                          className="h-[auto] aspect-square text-[17.5px] leading-[23.45px] lg:text-heading-1 font-dm-sans text-navy font-bold w-[170px] lg:w-[232px] whitespace-normal flex flex-col gap-[5px] justify-center items-center text-center p-4 cursor-pointer bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgdmlld0JveD0iMCAwIDE3MCAxNzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9Ijg1IiBmaWxsPSIjRUFENTNGIi8+CjxjaXJjbGUgY3g9Ijg0Ljk5OTUiIGN5PSI4NS4wMDE1IiByPSI3NS40NzQxIiBzdHJva2U9InVybCgjcGFpbnQwX2xpbmVhcl82NDY4MV8xNDQ5KSIgc3Ryb2tlLXdpZHRoPSIxLjA5OTE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjYuNTkgNi41OSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzY0NjgxXzE0NDkiIHgxPSIxNTMuODciIHkxPSIxNTMuODcyIiB4Mj0iLTE5LjExMDEiIHkyPSIzMy4xMzY4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNDN0IwRkUiIHN0b3Atb3BhY2l0eT0iMC4xMyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMDVDRDgiIHN0b3Atb3BhY2l0eT0iMC40NiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=')] bg-cover bg-center bg-no-repeat"
                       >
-                          <a href={primaryButton.href || "#"}>
                           <span>{primaryButton.label}</span>
                           <GoArrowUpRight className="h-[30px] w-[30px] lg:!h-[40px] lg:!w-[40px]" />
-                          </a>
                       </Button>
                     </div>
                     )}

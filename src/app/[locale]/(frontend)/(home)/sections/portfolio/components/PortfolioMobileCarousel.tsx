@@ -55,8 +55,8 @@ export const PortfolioMobileCarousel: React.FC<PortfolioMobileCarouselProps> = (
         <CarouselContent className="-ml-4">
           {items.map((item, index) => (
             <CarouselItem key={`${item.id}-${index}`} className="basis-[90%] sm:basis-[60%] pl-4">
-              <Card className="portfolio-mobile-tilt-card relative overflow-hidden rounded-[16px] h-[320px] sm:h-[370px] border border-solid border-blue">
-                <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/75 rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
+              <Card className="portfolio-mobile-tilt-card relative overflow-hidden rounded-[8px] sm:rounded-[16px] h-[340px] sm:h-[400px] border-0 sm:border sm:border-solid sm:border-[#CCD4EB]">
+                <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/68 backdrop-blur-[40px] rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
                   {item.category}
                 </Badge>
                 <Image

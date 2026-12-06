@@ -49,9 +49,9 @@ export function HeroHeadline({
 
   return (
     <div className="relative z-10 flex flex-col items-center text-center max-w-[958px] mx-auto">
-      {/* Price Highlight Badge */}
-      <div className="mb-[20px] sm:mb-[32px] lg:mb-[34px]">
-        <span className="inline-flex items-center justify-center rounded-[16px] px-[14px] sm:px-[18px] py-[8px] sm:py-[10px] bg-[linear-gradient(90deg,_rgba(48,92,216,0.05)_5.65%,_rgba(48,92,216,0.31)_100%)] text-blue font-dm-sans font-medium text-[16px] sm:text-[22px] lg:text-[24px] leading-[1.33]">
+      {/* Price Highlight Badge (Desktop/Tablet only, hidden on mobile per Figma 65229:6718) */}
+      <div className="hidden md:block mb-[32px] lg:mb-[34px]">
+        <span className="inline-flex items-center justify-center rounded-[16px] px-[18px] py-[10px] bg-[linear-gradient(90deg,_rgba(48,92,216,0.05)_5.65%,_rgba(48,92,216,0.31)_100%)] text-blue font-dm-sans font-medium text-[22px] lg:text-[24px] leading-[1.33]">
           {PRICING_HERO_DATA.badge}
         </span>
       </div>
@@ -59,14 +59,14 @@ export function HeroHeadline({
       {/* Main Hero Headline with inline 3D SEO Graphic */}
       <h1
         ref={titleRef}
-        className="font-dm-sans font-bold text-[40px] sm:text-[52px] md:text-[62px] lg:text-title-hero-sm leading-[1.125] sm:leading-[1.18] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy mb-[10px] sm:mb-[16px]"
+        className="font-dm-sans font-bold text-[48px] leading-[54px] sm:text-[52px] md:text-[62px] lg:text-title-hero-sm sm:leading-[1.18] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy mb-[10px] sm:mb-[16px]"
       >
         {PRICING_HERO_DATA.titleStart}{" "}
         <span className="relative inline-flex items-center justify-center align-middle mx-[4px] sm:mx-[6px] -mt-[4px]">
           <Image
             src={HeroSeoAccent}
             alt="SEO"
-            className="w-[82px] sm:w-[106px] md:w-[126px] lg:w-[140px] h-auto inline-block"
+            className="w-[88px] sm:w-[106px] md:w-[126px] lg:w-[140px] h-auto inline-block"
             priority
           />
         </span>{" "}

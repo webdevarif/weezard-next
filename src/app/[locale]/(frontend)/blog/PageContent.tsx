@@ -89,7 +89,7 @@ export function BlogPageContent() {
       />
 
       {/* 3. FAQs — About Weezard Section */}
-      <Faq data={blogFaqData} />
+      <Faq data={blogFaqData} className="pb-0 lg:pb-[100px]" />
     </main>
   );
 }

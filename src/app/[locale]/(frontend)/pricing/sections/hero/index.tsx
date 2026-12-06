@@ -78,7 +78,7 @@ export function PricingHeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[linear-gradient(180deg,_#FFFFFF_0%,_#F5F7FA_100%)] pt-[60px] pb-[48px] sm:pt-[135px] sm:pb-[100px] lg:pt-[156px] lg:pb-[130px]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,_#FFFFFF_0%,_#F5F7FA_100%)] pt-[60px] pb-0 md:pt-[135px] md:pb-[100px] lg:pt-[156px] lg:pb-[130px]"
     >
       {/* Ambient Radial Sky/Blue Backdrops & Organic Curved Shapes matching Figma 65385:7176 */}
       <div
@@ -86,19 +86,19 @@ export function PricingHeroSection() {
         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
       >
         {/* Top-left & top-right ambient radial washes (Rectangle 8910) */}
-        <span className="absolute -top-[160px] -left-[160px] w-[520px] h-[520px] lg:w-[760px] lg:h-[760px] rounded-full bg-[#9577FE]/12 blur-[130px]" />
-        <span className="absolute -top-[180px] -right-[120px] w-[520px] h-[520px] lg:w-[780px] lg:h-[780px] rounded-full bg-[#77BEFE]/28 blur-[130px]" />
+        <span className="absolute -top-[120px] -left-[120px] w-[360px] h-[360px] md:-top-[160px] md:-left-[160px] md:w-[520px] md:h-[520px] lg:w-[760px] lg:h-[760px] rounded-full bg-[#9577FE]/20 md:bg-[#9577FE]/12 blur-[110px] md:blur-[130px]" />
+        <span className="absolute -top-[120px] -right-[100px] w-[360px] h-[360px] md:-top-[180px] md:-right-[120px] md:w-[520px] md:h-[520px] lg:w-[780px] lg:h-[780px] rounded-full bg-[#77BEFE]/35 md:bg-[#77BEFE]/28 blur-[110px] md:blur-[130px]" />
         {/* Top-center purple-blue glow (Ellipse 106: 1128x71px) */}
         <span className="absolute top-0 left-1/2 -translate-x-1/2 w-[90%] max-w-[1128px] h-[71px] rounded-full bg-[linear-gradient(90deg,rgba(48,92,216,0.18)_0%,rgba(144,61,209,0.18)_50%,rgba(48,92,216,0.18)_100%)] blur-[70px]" />
 
-        {/* Left organic curved vector shape (Figma 65219:6689) */}
+        {/* Left organic curved vector shape (Desktop/Tablet) */}
         <Image
           src={BgShapeLeft}
           alt=""
           className="hidden md:block absolute -left-[340px] xl:-left-[280px] 2xl:-left-[200px] -top-[280px] w-[720px] xl:w-[880px] h-auto opacity-85"
         />
 
-        {/* Right organic curved vector shape (Figma 65219:6688) */}
+        {/* Right organic curved vector shape (Desktop/Tablet) */}
         <Image
           src={BgShapeRight}
           alt=""

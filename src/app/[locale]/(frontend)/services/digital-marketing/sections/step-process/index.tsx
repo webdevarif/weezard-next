@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { ProcessLeftContent } from "./components/ProcessLeftContent";
 import { ProcessScrollList } from "./components/ProcessScrollList";
+import { ProcessMobileCarousel } from "./components/ProcessMobileCarousel";
 import { ProcessItemData } from "./components/ProcessCard";
 import { gsap, animateParallax } from "@/lib/animations/gsap";
 
@@ -71,7 +72,7 @@ export const DigitalMarketingProcess: React.FC<ProcessProps> = ({ data }) => {
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1320px]">
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-[76px]">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-[24px] lg:gap-[76px]">
           {/* Left Sticky/Static Content (Frame 1686558340: 536px width) */}
           <div className="w-full lg:w-[536px] flex-shrink-0 lg:sticky lg:top-24">
             <ProcessLeftContent
@@ -81,8 +82,11 @@ export const DigitalMarketingProcess: React.FC<ProcessProps> = ({ data }) => {
             />
           </div>
 
-          {/* Right Scrollable Cards Container (Group 1413375660: 708px width) */}
-          <div className="w-full lg:w-[708px] flex-shrink-0 flex justify-center lg:justify-end">
+          {/* Mobile Horizontal Carousel (Figma 64946:5898) */}
+          <ProcessMobileCarousel items={data.steps} />
+
+          {/* Desktop Scrollable Cards Container (Group 1413375660: 708px width) */}
+          <div className="hidden lg:flex w-full lg:w-[708px] flex-shrink-0 justify-end">
             <ProcessScrollList items={data.steps} />
           </div>
         </div>

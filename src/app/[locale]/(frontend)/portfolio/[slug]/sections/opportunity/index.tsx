@@ -33,7 +33,7 @@ export default function OpportunitySection({ data }: OpportunitySectionProps) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       if (headingRef.current) {
         animateTextReveal(headingRef.current, {
           scrollTrigger: true,
@@ -54,7 +54,7 @@ export default function OpportunitySection({ data }: OpportunitySectionProps) {
             start: "top 82%",
             once: true,
             onEnter: () => {
-              ctx.add(() => {
+              self.add(() => {
                 animateStagger(
                   copyRef.current!,
                   "[data-opportunity-paragraph]",

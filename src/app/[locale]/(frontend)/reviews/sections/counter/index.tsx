@@ -75,7 +75,7 @@ export default function ReviewsCounterSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="pt-[60px] lg:pt-[100px]">
+    <section ref={sectionRef} className="relative z-10 -mt-[103px] lg:mt-0 lg:pt-[100px]">
       <div className="container max-w-[1320px]">
         <div className="bg-blue rounded-[10px] lg:rounded-[8px] py-[50px] px-[20px] sm:py-[44px] sm:px-[40px] lg:py-[50px] lg:px-[60px]">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-[30px] gap-x-[16px] sm:gap-x-[32px] xl:gap-x-[60px] items-center">

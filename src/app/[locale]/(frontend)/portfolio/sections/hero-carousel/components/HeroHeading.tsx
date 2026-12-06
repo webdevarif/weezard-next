@@ -41,7 +41,7 @@ export const HeroHeading: React.FC<HeroHeadingProps> = ({
   return (
     <h1
       ref={headingRef}
-      className="font-dm-sans font-bold text-[36px] sm:text-[52px] lg:text-[64px] xl:text-[72px] leading-[1.18] tracking-[-0.02em] text-navy text-center md:text-left mb-6 sm:mb-8 lg:mb-10"
+      className="font-dm-sans font-bold text-[48px] leading-[54px] sm:text-[52px] lg:text-[64px] xl:text-[72px] sm:leading-[1.18] tracking-[-0.02em] text-navy text-left mb-6 sm:mb-8 lg:mb-10"
     >
       {title}
     </h1>

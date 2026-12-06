@@ -111,14 +111,8 @@ export function LimitedOfferSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden py-[50px] sm:py-[70px] lg:py-[100px] bg-white"
+      className="relative overflow-hidden py-[50px] sm:py-[70px] lg:py-[100px] bg-transparent"
     >
-      {/* Subtle right ambient blue glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute -bottom-[140px] -right-[160px] w-[420px] h-[420px] lg:w-[620px] lg:h-[620px] rounded-full bg-[#86DDF1]/20 blur-[140px]"
-      />
-
       <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[538fr_667fr] gap-[30px] lg:gap-[80px] xl:gap-[115px] items-center">
           {/* Left Copy & CTA */}
@@ -180,7 +174,7 @@ export function LimitedOfferSection() {
           {/* Right Offer Details Card */}
           <div className="relative overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,_rgba(48,92,216,0.12)_0%,_rgba(238,242,249,0.7)_45%,_#F7F9FC_100%)] border border-[#E5ECF6] p-[24px] sm:p-[36px] lg:py-[50px] lg:px-[40px]">
             <h3 className="relative z-10 font-dm-sans font-bold text-[24px] sm:text-[28px] lg:text-[32px] leading-[1.25] tracking-[-0.02em] text-navy mb-[20px] sm:mb-[24px]">
-              Offer Details (visually separated)
+              Offer Details
             </h3>
 
             <ul ref={listRef} className="relative z-10 flex flex-col gap-[14px] sm:gap-[16px]">

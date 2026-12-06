@@ -39,10 +39,10 @@ export function HeroContent() {
   }, []);
 
   return (
-    <div ref={containerRef} className="mx-auto max-w-[600px] text-center lg:mx-0 lg:text-left">
+    <div ref={containerRef} className="mx-auto max-w-[600px] text-left lg:mx-0">
       <h1
         ref={titleRef}
-        className="font-dm-sans text-[36px] font-bold leading-[1.18] tracking-[-0.03em] text-navy sm:text-[52px] lg:text-[72px] lg:leading-[85px]"
+        className="font-dm-sans text-[48px] font-bold leading-[54px] tracking-[-0.03em] text-navy sm:text-[52px] lg:text-[72px] lg:leading-[85px]"
       >
         Who We Are
       </h1>

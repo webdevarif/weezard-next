@@ -43,7 +43,7 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
       </div>
 
       {/* 2. Dynamic Headline matching Figma structure (Figma Y=262px) */}
-      <h1 className="font-dm-sans text-[38px] sm:text-5xl lg:text-[56px] font-bold tracking-[-0.02em] leading-[1.12] sm:leading-[1.16] mb-3 sm:mb-5">
+      <h1 className="font-dm-sans text-[42px] sm:text-5xl lg:text-[72px] font-bold text-[#092856] tracking-[-0.02em] leading-[1.14] lg:leading-[85px] mb-3 sm:mb-5">
         <span className="text-[#305CD8] block sm:inline">{title.primary}</span>
         <span className="inline-flex items-center align-middle mx-1 translate-y-[-2px] sm:translate-y-[-4px] lg:translate-y-[-6px]">
           <span className="relative w-[56.35px] h-[36.97px] sm:w-[84px] sm:h-[55px] lg:w-[105.42px] lg:h-[69.17px] inline-block -rotate-[15deg]">
@@ -57,9 +57,9 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
             />
           </span>
         </span>
-        <span className="text-[#092856]">{title.accent}</span>
+        <span className="text-[#092856]">{title.accent}</span>{" "}
         <br className="hidden sm:inline" />
-        <span className="text-[#092856] sm:ml-0 ml-1.5">{title.highlight}</span>
+        <span className="text-[#092856]">{title.highlight}</span>
       </h1>
 
       {/* 3. Dynamic Subtitle / Description (Figma Y=384px) */}

@@ -61,7 +61,7 @@ export const WhyChooseUsContent: React.FC = () => {
       >
         {points.map((point, index) => (
           <React.Fragment key={index}>
-            <div className="flex items-center gap-[12px] py-[12px] sm:py-[16px] text-[15px] sm:text-heading-1 font-bold text-navy">
+            <div className="flex items-center gap-[12px] py-[12px] sm:py-[16px] font-dm-sans text-[18px] leading-[27px] font-semibold sm:text-heading-1 sm:font-normal text-navy">
               <div className="shrink-0 flex items-center justify-center">
                 <ListStarShapeIcon size={16} className="sm:w-[18px] sm:h-[18px]" />
               </div>

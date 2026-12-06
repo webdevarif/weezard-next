@@ -75,24 +75,33 @@ export function PageContent() {
       <WhyChooseUsSection />
       <OurApproachSection />
 
-      {/* CTA Banner matching Figma 64998:9596 */}
-      <section className="pt-[60px] lg:pt-[120px]">
-        <div className="container">
-          <PromoBanner
-            title="Let’s Build Something Great Together"
-            description="Whether you need a website, marketing help, or a full digital upgrade—we’re ready when you are."
-            primaryButton={{ label: "Start a Project", href: "/contact-us" }}
-            secondaryButton={{
-              label: "Book a Free Consultation",
-              href: "/contact-us",
-            }}
-            showBorder={true}
-          />
+      {/* Lower Ambient Glows + CTA & FAQ (Figma 65002:10100) */}
+      <div className="relative overflow-x-clip">
+        <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-0 opacity-30 -z-[1] overflow-hidden">
+          <span className="absolute top-[10%] left-[10%] w-[409px] h-[323px] rounded-full bg-[#EAD53F] opacity-80 blur-[250px]" />
+          <span className="absolute top-[35%] left-[42%] w-[367px] h-[290px] rounded-full bg-[#903DD1] blur-[150px]" />
+          <span className="absolute bottom-[5%] right-[8%] w-[568px] h-[448px] rounded-full bg-[#86DDF1] blur-[300px]" />
         </div>
-      </section>
 
-      {/* FAQ Section matching Figma 64984:8307 */}
-      <Faq data={ABOUT_FAQS} />
+        {/* CTA Banner matching Figma 64998:9596 */}
+        <section className="pt-[60px] lg:pt-[120px]">
+          <div className="container">
+            <PromoBanner
+              title="Let’s Build Something Great Together"
+              description="Whether you need a website, marketing help, or a full digital upgrade—we’re ready when you are."
+              primaryButton={{ label: "Start a Project", href: "/contact-us" }}
+              secondaryButton={{
+                label: "Book a Free Consultation",
+                href: "/contact-us",
+              }}
+              showBorder={true}
+            />
+          </div>
+        </section>
+
+        {/* FAQ Section matching Figma 64984:8307 */}
+        <Faq data={ABOUT_FAQS} className="pb-0 lg:pb-[100px]" />
+      </div>
     </>
   );
 }

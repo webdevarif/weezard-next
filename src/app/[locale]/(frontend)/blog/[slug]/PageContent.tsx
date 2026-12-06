@@ -57,9 +57,7 @@ export function SingleBlogPageContent({ slug }: SingleBlogPageContentProps) {
       </section>
 
       {/* 3. FAQ Section (0 padding and margin on mobile so the SVG/banner seamlessly touches footer) */}
-      <section className="border-t border-[#EEF2F6] bg-white pb-0 mb-0">
-        <Faq data={blogFaqData} className="!pb-0 !mb-0 lg:!pb-[100px]" />
-      </section>
+      <Faq data={blogFaqData} className="!pb-0 !mb-0 lg:!pb-[100px]" />
     </div>
   );
 }

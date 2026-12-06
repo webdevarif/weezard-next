@@ -11,12 +11,13 @@ import Image from "next/image";
 import { Link } from "@/lib/i18n/routing";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 import ctaConsultationImg from "../assets/cta_consultation.webp";
 
 export const CtaContent: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const descRef = useRef<HTMLParagraphElement>(null);
+  const descRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const ctaBtnRef = useRef<HTMLAnchorElement>(null);
 
@@ -71,27 +72,43 @@ export const CtaContent: React.FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full lg:max-w-[630px] flex flex-col gap-8 lg:gap-10 text-white">
-      {/* Header text container */}
-      <div className="space-y-4 sm:space-y-5">
-        <h2
-          ref={titleRef}
-          className="text-[32px] sm:text-[40px] lg:text-[44px] font-bold font-dm-sans leading-[1.18] -tracking-[0.02em] text-white"
-        >
-          Ready to Build a Website That Performs?
-        </h2>
-        <p
-          ref={descRef}
-          className="text-[#CBD5E1] text-[15px] sm:text-[16px] font-dm-sans leading-[1.65] max-w-[540px]"
-        >
-          Let’s create something that not only looks great but drives real business results. Whether you’re just starting out or looking to improve your current website, we’re here to help.
-        </p>
+    <div ref={containerRef} className="w-full lg:max-w-[630px] flex flex-col gap-[30px] lg:gap-10 text-white">
+      {/* Header text container (+ mobile CTA button) */}
+      <div className="space-y-[24px] lg:space-y-5">
+        <div className="space-y-[10px] sm:space-y-5">
+          <h2
+            ref={titleRef}
+            className="text-[32px] leading-[45px] sm:text-[40px] lg:text-[44px] font-bold font-dm-sans lg:leading-[1.18] -tracking-[0.02em] text-white"
+          >
+            Ready to Build a Website That Performs?
+          </h2>
+          <div ref={descRef}>
+            <ExpandableParagraph
+              text="Let’s create something that not only looks great but drives real business results. Whether you’re just starting out or looking to improve your current website, we’re here to help."
+              lines={3}
+              variant="yellow"
+              align="left"
+              className="text-[#CBD5E1] text-[14px] leading-[21px] sm:text-[16px] font-manrope lg:font-dm-sans sm:leading-[1.65] max-w-[540px]"
+            />
+          </div>
+        </div>
+
+        {/* Mobile full-width CTA button placed below description (Figma 64749:2650) */}
+        <div className="block lg:hidden">
+          <Link
+            href="/contact-us"
+            className="w-full h-[48px] px-[24px] rounded-full bg-[#305CD8] hover:bg-[#254cb8] text-white font-dm-sans font-semibold text-[16px] leading-[20px] inline-flex items-center justify-center gap-[5px] transition-colors duration-300"
+          >
+            <span>Book Your Free Consultation</span>
+            <ArrowUpRight className="w-[18px] h-[18px] stroke-[2]" />
+          </Link>
+        </div>
       </div>
 
-      {/* Collaboration showcase image card with floating CTA pill */}
+      {/* Collaboration showcase image card with desktop floating CTA pill */}
       <div
         ref={cardRef}
-        className="relative w-full aspect-[630/337] rounded-[16px] overflow-hidden border border-white/10 group"
+        className="relative w-full h-[300px] lg:h-auto lg:aspect-[630/337] rounded-[8px] lg:rounded-[16px] overflow-hidden border border-white/10 group"
       >
         <Image
           src={ctaConsultationImg}
@@ -102,8 +119,8 @@ export const CtaContent: React.FC = () => {
           sizes="(max-width: 768px) 100vw, 630px"
         />
 
-        {/* Floating pill CTA button placed inside image (matching Figma coordinates) */}
-        <div className="absolute top-5 left-5 sm:top-6 sm:left-6 z-10">
+        {/* Desktop floating pill CTA button placed inside image */}
+        <div className="hidden lg:block absolute top-6 left-6 z-10">
           <Link
             ref={ctaBtnRef}
             href="/contact-us"

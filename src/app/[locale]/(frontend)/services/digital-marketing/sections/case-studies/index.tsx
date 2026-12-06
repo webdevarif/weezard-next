@@ -75,8 +75,8 @@ export const DigitalMarketingCaseStudies: React.FC<DigitalMarketingCaseStudiesPr
         />
       </div>
 
-      {/* Main Content Container (1320px width, gap 28px) */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1320px] flex flex-col gap-7 lg:gap-[28px]">
+      {/* Main Content Container (1320px width, gap 18px mobile / 28px desktop) */}
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1320px] flex flex-col gap-[18px] lg:gap-[28px]">
         {/* Top Header Row (Frame 1686558261) */}
         <CaseStudiesHeader
           title={data.header.title}

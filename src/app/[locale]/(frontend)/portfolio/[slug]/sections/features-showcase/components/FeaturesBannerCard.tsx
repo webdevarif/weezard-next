@@ -31,7 +31,7 @@ export function FeaturesBannerCard({ image, alt }: FeaturesBannerCardProps) {
 
     let cleanupTilt: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       gsap.set(cardEl, { opacity: 0, y: 32, scale: 0.98 });
 
       ScrollTrigger.create({
@@ -39,7 +39,7 @@ export function FeaturesBannerCard({ image, alt }: FeaturesBannerCardProps) {
         start: "top 85%",
         once: true,
         onEnter: () => {
-          ctx.add(() => {
+          self.add(() => {
             gsap.to(cardEl, {
               opacity: 1,
               y: 0,

@@ -36,7 +36,7 @@ export default function ProjectOverviewSection({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       if (headingRef.current) {
         animateTextReveal(headingRef.current, {
           scrollTrigger: true,
@@ -57,7 +57,7 @@ export default function ProjectOverviewSection({
             start: "top 82%",
             once: true,
             onEnter: () => {
-              ctx.add(() => {
+              self.add(() => {
                 animateStagger(copyRef.current!, "[data-overview-paragraph]", {
                   duration: 0.75,
                   stagger: 0.1,
@@ -78,7 +78,7 @@ export default function ProjectOverviewSection({
             start: "top 85%",
             once: true,
             onEnter: () => {
-              ctx.add(() => {
+              self.add(() => {
                 animateStagger(tableRef.current!, "[data-overview-row]", {
                   duration: 0.65,
                   stagger: 0.08,

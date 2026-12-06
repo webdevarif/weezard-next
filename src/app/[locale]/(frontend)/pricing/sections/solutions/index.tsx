@@ -17,6 +17,9 @@ import {
 } from "@/lib/animations/gsap";
 import { SOLUTIONS_DATA } from "../../data/pricingData";
 import SolutionsGraphic from "./assets/solutions-growth-graphic.svg";
+import SolutionsBgShape from "./assets/solutions-bg-shape.svg";
+import SolutionsBgShapeMobile from "./assets/solutions-bg-shape-mobile.svg";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
 export function SolutionsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -62,28 +65,50 @@ export function SolutionsSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[#EEF2F9] py-[60px] sm:py-[80px] lg:py-[74px]"
     >
-      {/* Ambient Soft Pink/Magenta Glow matching Figma Mask group 65166:6983 */}
-      <div
+      {/* Ambient Soft Pink/Magenta Organic Curved Vector — Desktop (Figma 65166:6983) */}
+      <Image
+        src={SolutionsBgShape}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -top-[280px] -right-[120px] w-[620px] h-[620px] lg:w-[980px] lg:h-[980px] rounded-full bg-[#FF0066]/10 blur-[140px]"
+        className="pointer-events-none select-none hidden lg:block absolute -top-[455px] left-[47.4%] w-[1122px] max-w-none h-auto"
+      />
+
+      {/* Ambient Soft Pink/Magenta Organic Curved Vector — Mobile (Figma 65342:13716) */}
+      <Image
+        src={SolutionsBgShapeMobile}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none lg:hidden absolute top-[229px] -left-[11px] w-[782px] max-w-none h-auto"
       />
 
       <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[60px] items-center">
           {/* Left Copy */}
-          <div className="max-w-[536px]">
+          <div className="max-w-[536px] mx-auto lg:mx-0 text-left">
             <h2
               ref={titleRef}
-              className="font-dm-sans font-bold text-[30px] sm:text-[38px] lg:text-title-2 leading-[1.2] tracking-[-0.02em] text-navy"
+              className="font-dm-sans font-bold text-[32px] leading-[45px] sm:text-[38px] lg:text-title-2 lg:leading-[1.2] tracking-normal lg:tracking-[-0.02em] text-navy"
             >
               {SOLUTIONS_DATA.title}
             </h2>
+            {/* Desktop Description */}
             <p
               ref={descRef}
-              className="font-dm-sans font-normal text-[18px] sm:text-[20px] lg:text-heading-1 leading-[1.33] text-secondary mt-[16px]"
+              className="hidden md:block font-dm-sans font-normal text-[18px] sm:text-[20px] lg:text-heading-1 leading-[1.33] text-secondary mt-[16px]"
             >
               {SOLUTIONS_DATA.description}
             </p>
+            {/* Mobile Expandable Description (Figma 65342:13705: Manrope 14px/22px) */}
+            <div className="block md:hidden mt-[10px]">
+              <ExpandableParagraph
+                text={SOLUTIONS_DATA.description}
+                lines={3}
+                variant="blue"
+                align="left"
+                className="font-manrope text-[14px] leading-[22px] text-[#495162]"
+                buttonClassName="font-manrope font-medium text-[14px] leading-[20px] text-[#305CD8]"
+              />
+            </div>
           </div>
 
           {/* Right Vector Illustration */}

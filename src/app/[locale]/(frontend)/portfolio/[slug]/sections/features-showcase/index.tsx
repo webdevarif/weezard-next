@@ -35,7 +35,7 @@ export default function FeaturesShowcaseSection({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       if (headingRef.current) {
         animateTextReveal(headingRef.current, {
           scrollTrigger: true,
@@ -56,7 +56,7 @@ export default function FeaturesShowcaseSection({
             start: "top 82%",
             once: true,
             onEnter: () => {
-              ctx.add(() => {
+              self.add(() => {
                 animateStagger(copyRef.current!, "[data-features-paragraph]", {
                   duration: 0.75,
                   stagger: 0.1,

@@ -41,7 +41,7 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ card }) => {
   return (
     <div
       ref={cardRef}
-      className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-[12px] min-h-[310px] transition-colors duration-300 cursor-pointer border bg-white text-[#092856] border-[#E7ECF6] shadow-[0px_20px_40px_rgba(37,75,148,0.1)] hover:bg-[#305CD8] hover:text-white hover:border-[#305CD8] hover:shadow-[0px_20px_40px_rgba(37,75,148,0.22)]"
+      className="group relative w-[320px] shrink-0 snap-start lg:w-auto flex flex-col justify-between py-[24px] px-[20px] sm:p-7 rounded-[12px] min-h-[273px] lg:min-h-[310px] transition-colors duration-300 cursor-pointer border bg-white text-[#092856] border-[#E7ECF6] shadow-[0px_12px_28px_rgba(37,75,148,0.08)] lg:shadow-[0px_20px_40px_rgba(37,75,148,0.1)] hover:bg-[#305CD8] hover:text-white hover:border-[#305CD8] hover:shadow-[0px_20px_40px_rgba(37,75,148,0.22)]"
     >
       {/* Top: Composable 3D Icon Container */}
       <div className="mb-6">
@@ -52,12 +52,12 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ card }) => {
       </div>
 
       {/* Body: Title & Description */}
-      <div className="flex flex-col gap-2 flex-grow">
-        <h3 className="font-dm-sans font-bold text-xl sm:text-2xl leading-[32px] transition-colors duration-300 text-[#092856] group-hover:text-white">
+      <div className="flex flex-col gap-[6px] lg:gap-2 flex-grow">
+        <h3 className="font-manrope lg:font-dm-sans font-bold text-[18px] leading-[27px] sm:text-2xl lg:leading-[32px] transition-colors duration-300 text-[#092856] group-hover:text-white">
           {card.title}
         </h3>
 
-        <p className="font-manrope text-base sm:text-lg leading-[27px] transition-colors duration-300 font-normal text-[#495162] group-hover:text-white/95">
+        <p className="font-manrope text-[16px] sm:text-lg leading-[27px] transition-colors duration-300 font-normal text-[#495162] group-hover:text-white/95">
           {card.highlightText ? (
             <>
               <span className="font-bold transition-colors duration-300 text-[#903DD1] group-hover:text-white">

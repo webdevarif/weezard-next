@@ -98,7 +98,7 @@ export function PageContent() {
         </div>
       </section>
 
-      <Faq data={CONTACT_FAQS} />
+      <Faq data={CONTACT_FAQS} className="!pb-0 lg:!pb-[100px]" />
     </>
   );
 }

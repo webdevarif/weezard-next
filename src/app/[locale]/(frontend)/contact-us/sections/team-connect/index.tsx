@@ -76,15 +76,17 @@ export default function TeamConnectSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-[64px] sm:py-[90px] lg:py-[120px] bg-white overflow-hidden"
+      className="py-[60px] sm:py-[90px] lg:py-[120px] bg-white overflow-hidden"
     >
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-[616fr_674fr] gap-[24px] lg:gap-[30px] items-stretch">
-          <TeamInfoCard titleRef={titleRef} descRef={descRef} cardRef={cardRef} />
+        <div className="grid grid-cols-1 lg:grid-cols-[616fr_674fr] gap-[20px] lg:gap-[30px] items-stretch">
+          <div className="order-2 lg:order-1 flex">
+            <TeamInfoCard titleRef={titleRef} descRef={descRef} cardRef={cardRef} />
+          </div>
 
           <div
             ref={imageRef}
-            className="relative overflow-hidden rounded-[16px] min-h-[260px] sm:min-h-[360px] lg:min-h-[430px]"
+            className="order-1 lg:order-2 relative overflow-hidden rounded-[8px] lg:rounded-[16px] h-[280px] sm:h-[360px] lg:h-full lg:min-h-[430px]"
           >
             <Image
               src={TeamBanner}

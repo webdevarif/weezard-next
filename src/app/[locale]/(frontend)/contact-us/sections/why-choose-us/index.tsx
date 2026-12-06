@@ -75,20 +75,19 @@ export default function WhyChooseUsSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-[64px] sm:py-[90px] lg:py-[120px] bg-white overflow-hidden"
+      className="py-[60px] sm:py-[90px] lg:py-[120px] bg-white overflow-hidden"
     >
       <div className="container">
         {/*
-          12-column overlapping grid on desktop (lg+):
-          - Heading occupies cols 1-5 on row 1
-          - Photo occupies cols 6-13 spanning rows 1-2
-          - BenefitsCard occupies cols 1-7 on row 2 (z-10) overlapping the photo left edge
+          Mobile (< lg): Title -> BenefitsCard -> Photo
+          Desktop (lg+): 12-column overlapping grid where photo spans rows 1-2
+          and BenefitsCard overlaps the left edge of the photo on row 2.
         */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-[24px] lg:gap-y-[40px] items-start">
-          <div className="lg:col-start-1 lg:col-end-6 lg:row-start-1 lg:pr-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-[16px] lg:gap-y-[40px] items-start">
+          <div className="order-1 lg:order-none lg:col-start-1 lg:col-end-6 lg:row-start-1 lg:pr-6">
             <h2
               ref={titleRef}
-              className="text-[32px] sm:text-[38px] lg:text-[45px] font-bold font-dm-sans leading-[1.2] tracking-[-0.02em] text-navy max-w-[536px]"
+              className="text-[32px] sm:text-[38px] lg:text-[45px] font-bold font-dm-sans leading-[45px] lg:leading-[1.2] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy max-w-[536px]"
             >
               Why Small Businesses Choose Us
             </h2>
@@ -96,14 +95,14 @@ export default function WhyChooseUsSection() {
 
           <div
             ref={imageRef}
-            className="lg:col-start-6 lg:col-end-13 lg:row-start-1 lg:row-span-2 relative overflow-hidden rounded-[16px]"
+            className="order-3 lg:order-none lg:col-start-6 lg:col-end-13 lg:row-start-1 lg:row-span-2 relative overflow-hidden rounded-[8px] lg:rounded-[16px]"
           >
             <Image
               src={WhyChooseBanner}
               alt="Weezard digital strategists collaborating at a laptop"
               width={739}
               height={630}
-              className="w-full h-[280px] sm:h-[400px] lg:h-[630px] object-cover block"
+              className="w-full h-[320px] sm:h-[400px] lg:h-[630px] object-cover block"
             />
             <div
               aria-hidden="true"
@@ -111,7 +110,7 @@ export default function WhyChooseUsSection() {
             />
           </div>
 
-          <div className="lg:col-start-1 lg:col-end-8 lg:row-start-2 relative z-[10] lg:self-end lg:mb-[29px]">
+          <div className="order-2 lg:order-none lg:col-start-1 lg:col-end-8 lg:row-start-2 relative z-[10] lg:self-end lg:mb-[29px]">
             <BenefitsCard items={BENEFIT_ITEMS} cardRef={cardRef} />
           </div>
         </div>

@@ -93,7 +93,7 @@ const CoreServices = () => {
                 icon: WebDevelopmentIcon,
                 title: "Web Development",
                 info: "Custom-coded, fast, and scalable websites",
-                headerBg: "bg-purple",
+                headerBg: "bg-[linear-gradient(273deg,#C7B0FE_-83%,#903DD1_97%)]",
                 headerText: "text-white",
                 textColor: "#903DD1",
                 contentBg: "bg-[#F7F4FE]",
@@ -130,7 +130,7 @@ const CoreServices = () => {
         ]
     }
   return (
-    <motion.section ref={sectionRef} className='py-[60px] lg:py-[120px] space-y-[50px]'
+    <motion.section ref={sectionRef} className='relative overflow-x-clip py-[60px] lg:py-[120px] space-y-[50px]'
         variants={staggerContainer}
         initial="hidden"
         animate="visible">
@@ -144,7 +144,7 @@ const CoreServices = () => {
                     <div className="lg:ps-[20px] relative before:content-[unset] lg:before:content-[''] before:w-[3px] before:h-full before:absolute before:start-0 before:top-0 before:bg-[linear-gradient(347.21deg,rgba(199,176,254,0.3)_-9.25%,_#903DD1_72.89%)]">
                         <ExpandableParagraph 
                             text="Weezard offers fully managed IT services that provide all aspects of your digital needs. Our services include (but are not limited to) designing custom websites, providing scalable web development services, implementing digital marketing strategies, and more. We manage every detail with precision and expertise. Our goal is to empower your small businesses by taking the tech load off your shoulders. The sole purpose is to produce seamless, scalable solutions under your own brand. No matter where you're based, Basildon, London, anywhere in the UK or across the globe, Weezard is here to help turn your business into a brand."
-                            className="text-heading-2 font-normal"
+                            className="text-[14px] leading-[21px] lg:text-heading-2 font-normal"
                             variant="blue"
                             align="center"
                         />

@@ -22,15 +22,19 @@ export const HeroMetadataBar = forwardRef<HTMLDivElement, HeroMetadataBarProps>(
     return (
       <div
         ref={ref}
-        className="w-full rounded-[16px] bg-white/20 p-[20px] backdrop-blur-[107px] sm:p-[24px]"
+        className="w-full rounded-[16px] bg-white/20 p-[24px] backdrop-blur-[107px]"
       >
-        <div className="grid grid-cols-2 gap-x-[20px] gap-y-[20px] md:flex md:flex-nowrap md:items-center md:justify-between md:gap-0">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-y-[12px] md:flex md:flex-nowrap md:items-center md:justify-between md:gap-0">
           {items.map((item, index) => (
             <Fragment key={item.label}>
               {index > 0 && (
                 <Separator
                   orientation="vertical"
-                  className="mx-[20px] hidden h-[60px] shrink-0 bg-white/80 md:block lg:mx-[28px]"
+                  className={
+                    index % 2 === 1
+                      ? "mx-[16px] block h-[60px] shrink-0 bg-white md:mx-[20px] md:bg-white/80 lg:mx-[28px]"
+                      : "mx-[20px] hidden h-[60px] shrink-0 bg-white/80 md:block lg:mx-[28px]"
+                  }
                 />
               )}
 
@@ -38,7 +42,7 @@ export const HeroMetadataBar = forwardRef<HTMLDivElement, HeroMetadataBarProps>(
                 data-hero-meta-item=""
                 className="min-w-0 flex-1"
               >
-                <p className="mb-[6px] font-manrope text-[14px] font-medium leading-[1.4] text-white/90 lg:mb-[8px] lg:text-heading-2">
+                <p className="mb-[8px] font-manrope text-[14px] font-medium leading-[20px] text-white/90 lg:text-heading-2">
                   {item.label}
                 </p>
 
@@ -47,12 +51,12 @@ export const HeroMetadataBar = forwardRef<HTMLDivElement, HeroMetadataBarProps>(
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block truncate font-dm-sans text-[16px] font-bold leading-[1.35] text-white transition-opacity hover:underline hover:opacity-90 sm:text-[18px] lg:text-heading-1"
+                    className="block truncate font-manrope text-[16px] font-bold leading-[24px] text-white transition-opacity hover:underline hover:opacity-90 sm:text-[18px] lg:font-dm-sans lg:text-heading-1"
                   >
                     {item.value}
                   </a>
                 ) : (
-                  <div className="truncate font-dm-sans text-[16px] font-bold leading-[1.35] text-white sm:text-[18px] lg:text-heading-1">
+                  <div className="truncate font-manrope text-[16px] font-bold leading-[24px] text-white sm:text-[18px] lg:font-dm-sans lg:text-heading-1">
                     {item.value}
                   </div>
                 )}

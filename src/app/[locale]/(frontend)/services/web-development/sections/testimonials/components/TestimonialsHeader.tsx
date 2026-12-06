@@ -22,20 +22,20 @@ export const TestimonialsHeader: React.FC<TestimonialsHeaderProps> = ({
   cta,
 }) => {
   return (
-    <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 lg:mb-14 gap-6">
+    <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-[12px] lg:mb-14 gap-6">
       <div className="max-w-[727px]">
-        <h2 className="text-3xl sm:text-4xl lg:text-[45px] lg:leading-[54px] font-bold text-[#092856] font-dm-sans tracking-[-0.02em]">
+        <h2 className="text-[32px] leading-[45px] sm:text-4xl lg:text-[45px] lg:leading-[54px] font-bold text-[#092856] font-dm-sans tracking-[-0.02em]">
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-3.5 text-base sm:text-[18px] sm:leading-[27px] text-[#495162] font-manrope">
+          <p className="mt-[10px] lg:mt-3.5 text-[14px] leading-[22px] sm:text-[18px] sm:leading-[27px] text-[#495162] font-manrope">
             {subtitle}
           </p>
         )}
       </div>
 
       {cta && (
-        <div className="flex-shrink-0">
+        <div className="hidden lg:block flex-shrink-0">
           <PillButton
             href={cta.href}
             label={cta.label}

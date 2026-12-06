@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { PillButton } from "@/app/[locale]/components/ui/pill-button";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 import { gsap, animateTextReveal } from "@/lib/animations/gsap";
 
 interface CaseStudiesHeaderProps {
@@ -29,7 +30,7 @@ export const CaseStudiesHeader: React.FC<CaseStudiesHeaderProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const subtitleRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,32 +52,36 @@ export const CaseStudiesHeader: React.FC<CaseStudiesHeaderProps> = ({
   return (
     <div
       ref={containerRef}
-      className="w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-10"
+      className="w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[24px] lg:gap-10"
     >
       {/* Left: Title & Description (width 613px) */}
-      <div className="flex flex-col gap-3 sm:gap-4 max-w-[613px]">
+      <div className="flex flex-col gap-[10px] sm:gap-4 max-w-[613px] w-full">
         <h2
           ref={titleRef}
-          className="font-dm-sans font-bold text-[30px] sm:text-[38px] lg:text-[45px] leading-tight lg:leading-[54px] tracking-[-0.02em] text-[#092856]"
+          className="font-dm-sans font-bold text-[32px] leading-[45px] sm:text-[38px] lg:text-[45px] lg:leading-[54px] tracking-[-0.02em] text-[#092856]"
         >
           {title}
         </h2>
-        <p
-          ref={subtitleRef}
-          className="font-manrope font-normal text-base sm:text-[18px] leading-relaxed lg:leading-[27px] text-[#495162]"
-        >
-          {subtitle}
-        </p>
+        <div ref={subtitleRef} className="w-full">
+          <ExpandableParagraph
+            text={subtitle}
+            lines={3}
+            variant="blue"
+            align="left"
+            className="font-manrope font-normal text-[14px] leading-[22px] sm:text-[18px] lg:leading-[27px] text-[#495162]"
+          />
+        </div>
       </div>
 
       {/* Right: Global PillButton */}
       {cta && (
-        <div ref={ctaRef} className="flex-shrink-0">
+        <div ref={ctaRef} className="w-full lg:w-auto flex-shrink-0">
           <PillButton
             href={cta.href}
             label={cta.label}
             variant="outline"
             size="lg"
+            className="w-full lg:w-auto h-[48px] lg:h-[60px] text-[14px] lg:text-[16px]"
           />
         </div>
       )}

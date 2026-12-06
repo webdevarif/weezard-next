@@ -29,11 +29,11 @@ export const BlogCard: React.FC<BlogCardProps> = ({ article, index }) => {
       whileInView="visible"
       viewport={{ once: true, margin: "-30px" }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
-      className="group bg-white rounded-[16px] border border-[#E2E8F4] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_45px_rgba(20,40,90,0.08)] hover:border-[#305CD8]/35 transition-all duration-300 flex flex-col justify-between"
+      className="group bg-white rounded-[8px] lg:rounded-[16px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_45px_rgba(20,40,90,0.08)] transition-all duration-300 flex flex-col justify-between"
     >
       <div>
         {/* Thumbnail Image with Floating Category Pill */}
-        <div className="relative w-full aspect-[420/250] overflow-hidden">
+        <div className="relative w-full aspect-[420/250] rounded-[8px] lg:rounded-[16px] overflow-hidden">
           <Link href={`/blog/${article.slug}`} className="block w-full h-full">
             <Image
               src={article.image}
@@ -53,9 +53,9 @@ export const BlogCard: React.FC<BlogCardProps> = ({ article, index }) => {
         </div>
 
         {/* Card Body */}
-        <div className="p-5 sm:p-6">
+        <div className="p-[24px] lg:p-[30px]">
           {/* Meta Info Row */}
-          <div className="flex items-center justify-between text-[12px] sm:text-[12.5px] text-secondary font-dm-sans">
+          <div className="flex items-center justify-between text-[13px] sm:text-[14px] text-secondary font-manrope">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />
               <span>{article.date}</span>
@@ -76,7 +76,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({ article, index }) => {
           <div className="h-[1px] bg-[#305CD8] my-3.5 sm:my-4" />
 
           {/* Title */}
-          <h3 className="font-bold font-dm-sans text-navy text-[17px] sm:text-[18px] lg:text-[19px] leading-[1.38] group-hover:text-[#305CD8] transition-colors line-clamp-3">
+          <h3 className="font-semibold lg:font-normal font-dm-sans text-navy text-[18px] leading-[27px] lg:text-[24px] lg:leading-[32px] group-hover:text-[#305CD8] transition-colors line-clamp-3">
             <Link href={`/blog/${article.slug}`}>
               {article.title}
             </Link>

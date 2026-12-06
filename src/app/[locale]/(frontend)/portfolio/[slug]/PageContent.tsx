@@ -28,7 +28,7 @@ export function PageContent() {
       <CaseVideoSection />
       <FeaturesShowcaseSection data={CASE_STUDY_DATA.features} />
       <OpportunitySection data={CASE_STUDY_DATA.opportunity} />
-      <Faq data={CASE_STUDY_DATA.faqs} />
+      <Faq data={CASE_STUDY_DATA.faqs} className="!pb-0 lg:!pb-[100px]" />
     </>
   );
 }

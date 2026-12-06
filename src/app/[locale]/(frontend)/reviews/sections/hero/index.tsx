@@ -115,21 +115,21 @@ export default function ReviewsHeroSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F7FA_100%)] pt-[60px] pb-[60px] lg:pt-[79px] lg:pb-[73px]"
     >
-      {/* Ambient Lavender-Blue Corner Glows matching Figma Rectangle 8910 */}
+      {/* Ambient Lavender-Blue Corner Glows matching Figma 68297:37024 / Rectangle 8910 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -top-[180px] -left-[120px] w-[620px] h-[620px] rounded-full bg-[#77BDEC]/25 blur-[130px]"
+        className="pointer-events-none select-none absolute -top-[100px] -left-[110px] w-[340px] h-[340px] lg:-top-[180px] lg:-left-[120px] lg:w-[620px] lg:h-[620px] rounded-full bg-[linear-gradient(135deg,rgba(120,189,246,0.45)_0%,rgba(149,119,253,0.25)_55%,rgba(149,119,253,0)_100%)] lg:bg-[#77BDEC]/25 blur-[80px] lg:blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -top-[160px] -right-[120px] w-[640px] h-[640px] rounded-full bg-[#0068FF]/20 blur-[140px]"
+        className="pointer-events-none select-none absolute -top-[90px] -right-[100px] w-[320px] h-[340px] lg:-top-[160px] lg:-right-[120px] lg:w-[640px] lg:h-[640px] rounded-full bg-[#0068FF]/30 lg:bg-[#0068FF]/20 blur-[90px] lg:blur-[140px]"
       />
 
-      {/* Concentric Wavy Contour Lines Backdrop */}
+      {/* Concentric Wavy Contour Lines Backdrop (desktop only, per Figma 68297:36533 vs mobile 68297:37024) */}
       <div
         ref={bgRef}
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full opacity-90"
+        className="hidden lg:block pointer-events-none select-none absolute inset-0 w-full h-full opacity-90"
       >
         <Image
           src={HeroBg}

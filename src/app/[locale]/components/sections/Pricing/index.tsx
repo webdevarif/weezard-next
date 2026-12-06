@@ -55,18 +55,18 @@ const Pricing = ({
   }, []);
 
   return (
-    <section ref={sectionRef} className='bg-navy text-navy-foreground py-[50px] sm:py-[60px] lg:py-[120px] space-y-[36px] sm:space-y-[50px]'>
+    <section ref={sectionRef} className='bg-navy text-navy-foreground py-[50px] sm:py-[60px] lg:py-[120px] space-y-[36px] sm:space-y-[50px] overflow-x-clip'>
         {data && data.header && (
           <div className="container">
             <div className="grid md:grid-cols-[5fr_6fr] gap-[16px] md:gap-[40px] lg:gap-[60px]">
                 <div>
                     {data?.header.caption && (
-                      <span className='lg:text-semibold text-body-small !leading-[1.7] inline-block mb-[10px] px-[14px] py-[5px] bg-white/10 rounded-full uppercase'>
+                      <span className='hidden lg:inline-block lg:font-semibold text-body-small !leading-[1.7] mb-[10px] px-[14px] py-[5px] bg-white/10 rounded-full uppercase'>
                         {data?.header.caption}
                       </span>
                     )}
                     {data.header.title && (
-                      <h2 ref={headerTitleRef} className='text-subtitle-2 sm:text-title-2 font-bold'>
+                      <h2 ref={headerTitleRef} className='font-dm-sans text-subtitle-2 sm:text-title-2 font-bold'>
                         {data.header.title}
                       </h2>
                     )}
@@ -95,12 +95,12 @@ const Pricing = ({
         </div>
 
         {data.footer && (
-          <div className="container">
-            <div className="bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] rounded-[16px] pt-[32px] pb-[25px] px-[20px] sm:px-[30px] lg:py-[55px] lg:px-[65px] grid gap-[24px] sm:gap-[35px] text-center sm:text-start grid-cols-1 sm:grid-cols-[1fr_auto] items-center relative z-[1] overflow-hidden">
+          <div className={`container ${'mobileOnly' in data.footer && data.footer.mobileOnly ? 'lg:hidden' : ''}`}>
+            <div className="bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#903DD1_97.64%)] rounded-[16px] pt-[32px] pb-[25px] px-[20px] sm:px-[30px] lg:py-[55px] lg:px-[65px] grid gap-[24px] sm:gap-[35px] text-center sm:text-start grid-cols-1 sm:grid-cols-[1fr_auto] items-center relative z-[1] overflow-hidden">
                 <div>
                     {data.footer.title && (
                       <h2 
-                        className='text-subtitle-2 sm:text-title-2 font-bold max-w-[500px] text-center sm:text-start mx-auto sm:mx-0 [&>strong]:text-yellow' 
+                        className='font-dm-sans text-subtitle-2 sm:text-title-2 font-bold max-w-[500px] text-center sm:text-start mx-auto sm:mx-0 [&>strong]:text-yellow' 
                         dangerouslySetInnerHTML={{ __html : data.footer.title }} 
                       />
                     )}

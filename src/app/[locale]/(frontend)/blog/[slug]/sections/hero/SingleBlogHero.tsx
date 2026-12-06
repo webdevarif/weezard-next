@@ -44,12 +44,12 @@ export default function SingleBlogHero({
 
       <div className="relative z-10 container mx-auto px-4 max-w-[1240px] flex flex-col items-center text-center">
         {/* Category Badge */}
-        <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-[6px] bg-[#305CD8] text-white text-[13px] font-semibold tracking-wide shadow-[0_4px_14px_rgba(48,92,216,0.4)]">
+        <div className="inline-flex items-center justify-center px-[6px] py-[4px] rounded-[6px] bg-[#305CD8] text-white text-[14px] sm:text-[18px] font-manrope font-medium tracking-wide shadow-[0_4px_14px_rgba(48,92,216,0.4)]">
           {category}
         </div>
 
         {/* Title */}
-        <h1 className="text-[52px] font-bold text-white font-dm-sans leading-[1.18] max-w-[950px] mt-6 mb-8 sm:mb-9">
+        <h1 className="text-[48px] leading-[54px] lg:text-[72px] lg:leading-[85px] font-bold text-white font-dm-sans max-w-[1225px] mt-6 mb-8 sm:mb-9">
           {title}
         </h1>
 
@@ -58,10 +58,10 @@ export default function SingleBlogHero({
           <div className="w-full flex items-center justify-between">
             {/* Publish Date */}
             <div className="flex-1 text-left">
-              <span className="block text-[12px] sm:text-[14px] text-white/90 font-manrope mb-1">
+              <span className="block text-[14px] sm:text-[18px] text-white/90 font-manrope mb-1">
                 Publish Date
               </span>
-              <span className="block text-[13px] sm:text-[18px] font-bold text-white font-dm-sans whitespace-nowrap">
+              <span className="block text-[16px] sm:text-[24px] font-bold text-white font-manrope sm:font-dm-sans whitespace-nowrap">
                 {date}
               </span>
             </div>
@@ -71,10 +71,10 @@ export default function SingleBlogHero({
 
             {/* Author (Allocated more space) */}
             <div className="flex-[1.4] sm:flex-[1.5] px-2 sm:px-0 text-left">
-              <span className="block text-[12px] sm:text-[14px] text-white/90 font-manrope mb-1">
+              <span className="block text-[14px] sm:text-[18px] text-white/90 font-manrope mb-1">
                 by
               </span>
-              <span className="block text-[13px] sm:text-[18px] font-bold text-white font-dm-sans whitespace-normal sm:whitespace-nowrap">
+              <span className="block text-[16px] sm:text-[24px] font-bold text-white font-manrope sm:font-dm-sans whitespace-normal sm:whitespace-nowrap">
                 {author}
               </span>
             </div>
@@ -84,10 +84,10 @@ export default function SingleBlogHero({
 
             {/* Comments */}
             <div className="flex-1 text-left">
-              <span className="block text-[12px] sm:text-[14px] text-white/90 font-manrope mb-1">
+              <span className="block text-[14px] sm:text-[18px] text-white/90 font-manrope mb-1">
                 Comments
               </span>
-              <span className="block text-[13px] sm:text-[18px] font-bold text-white font-dm-sans whitespace-nowrap">
+              <span className="block text-[16px] sm:text-[24px] font-bold text-white font-manrope sm:font-dm-sans whitespace-nowrap">
                 {commentsCount}
               </span>
             </div>

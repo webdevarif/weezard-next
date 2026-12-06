@@ -39,7 +39,7 @@ export function OpportunityGallery({ images }: OpportunityGalleryProps) {
 
     const cleanups: Array<() => void> = [];
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       const cards = galleryEl.querySelectorAll<HTMLElement>(
         "[data-opportunity-card]"
       );
@@ -51,7 +51,7 @@ export function OpportunityGallery({ images }: OpportunityGalleryProps) {
           start: "top 82%",
           once: true,
           onEnter: () => {
-            ctx.add(() => {
+            self.add(() => {
               animateStagger(galleryEl, "[data-opportunity-card]", {
                 duration: 0.8,
                 stagger: 0.12,

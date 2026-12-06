@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { gsap, animateTextReveal } from "@/lib/animations/gsap";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
 interface TestimonialsHeaderProps {
   title: string;
@@ -23,7 +24,7 @@ export const TestimonialsHeader: React.FC<TestimonialsHeaderProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const subtitleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -41,20 +42,23 @@ export const TestimonialsHeader: React.FC<TestimonialsHeaderProps> = ({
   return (
     <div
       ref={containerRef}
-      className="flex flex-col items-center text-center gap-3 sm:gap-4 max-w-[848px] mx-auto select-none"
+      className="flex flex-col items-center text-center gap-[10px] sm:gap-4 max-w-[848px] mx-auto select-none"
     >
       <h2
         ref={titleRef}
-        className="font-dm-sans font-bold text-[30px] sm:text-[38px] lg:text-[45px] leading-tight lg:leading-[54px] tracking-[-0.02em] text-[#092856]"
+        className="font-dm-sans font-bold text-[32px] leading-[45px] sm:text-[38px] lg:text-[45px] lg:leading-[54px] tracking-[-0.02em] text-[#092856]"
       >
         {title}
       </h2>
-      <p
-        ref={subtitleRef}
-        className="font-manrope font-normal text-base sm:text-[18px] leading-relaxed lg:leading-[27px] text-[#495162]"
-      >
-        {subtitle}
-      </p>
+      <div ref={subtitleRef} className="w-full">
+        <ExpandableParagraph
+          text={subtitle}
+          lines={3}
+          variant="blue"
+          align="center"
+          className="font-manrope font-normal text-[14px] leading-[22px] sm:text-[18px] lg:leading-[27px] text-[#495162]"
+        />
+      </div>
     </div>
   );
 };

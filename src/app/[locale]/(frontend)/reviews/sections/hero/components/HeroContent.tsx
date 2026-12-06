@@ -31,7 +31,7 @@ export function HeroContent({
       <div className="flex flex-col gap-[8px] lg:gap-[16px]">
         <h1
           ref={headingRef}
-          className="font-dm-sans font-bold text-navy text-[44px] sm:text-[52px] lg:text-[64px] xl:text-[72px] leading-[1.15] xl:leading-[85px] tracking-[-0.02em]"
+          className="font-dm-sans font-bold text-navy text-[48px] leading-[54px] sm:text-[52px] lg:text-[64px] xl:text-[72px] sm:leading-[1.15] xl:leading-[85px] tracking-[-0.02em]"
         >
           Listen Directly from Our Past Clients
         </h1>
@@ -53,7 +53,7 @@ export function HeroContent({
           label="See Our Services"
           variant="solid-blue"
           size="lg"
-          className="w-full h-[48px] sm:h-auto sm:w-auto justify-center shadow-[0_9px_45px_rgba(0,100,210,0.37)] hover:shadow-[0_12px_50px_rgba(0,100,210,0.45)]"
+          className="w-full !min-h-[48px] h-[48px] sm:!min-h-[60px] sm:h-auto sm:w-auto justify-center shadow-[0_9px_45px_rgba(0,100,210,0.37)] hover:shadow-[0_12px_50px_rgba(0,100,210,0.45)]"
         />
       </div>
     </div>

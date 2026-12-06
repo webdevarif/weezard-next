@@ -68,9 +68,15 @@ export function ComparisonTableSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-[60px] sm:py-[80px] lg:py-[120px] bg-white"
+      className="relative py-[60px] sm:py-[80px] lg:py-[120px] bg-white overflow-x-clip"
     >
-      <div className="container">
+      {/* Ambient Glows (Figma 65237:7059) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30 overflow-hidden">
+        <span className="absolute top-[10%] left-[6%] w-[506px] h-[506px] rounded-full bg-[#EAD53F] opacity-80 blur-[250px]" />
+        <span className="absolute top-[35%] left-[40%] w-[454px] h-[454px] rounded-full bg-[#903DD1] blur-[300px]" />
+        <span className="absolute bottom-[5%] right-[5%] w-[702px] h-[702px] rounded-full bg-[#86DDF1] blur-[300px]" />
+      </div>
+      <div className="container relative z-10">
         {/* Section Header */}
         <div className="max-w-[948px] mx-auto text-center mb-[36px] lg:mb-[50px]">
           <h2
@@ -81,7 +87,7 @@ export function ComparisonTableSection() {
           </h2>
           <p
             ref={descRef}
-            className="font-manrope font-normal text-[16px] sm:text-[17px] lg:text-heading-2 leading-[1.5] text-secondary mt-[16px]"
+            className="font-manrope font-normal text-[16px] sm:text-[17px] lg:text-heading-2 leading-[1.5] text-secondary mt-[16px] max-w-[780px] mx-auto"
           >
             {COMPARISON_TABLE_DATA.description}
           </p>

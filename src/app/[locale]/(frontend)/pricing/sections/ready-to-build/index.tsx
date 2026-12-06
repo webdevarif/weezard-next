@@ -91,7 +91,7 @@ export function ReadyToBuildSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden pt-[60px] pb-[40px] sm:pt-[90px] sm:pb-[60px] lg:pt-[120px] lg:pb-[70px] bg-white"
+      className="relative overflow-hidden pt-[60px] pb-[40px] sm:pt-[90px] sm:pb-[60px] lg:pt-[120px] lg:pb-[70px] bg-transparent"
     >
       {/* Top #EEF2F9 Split Backdrop matching Figma Rectangle 9071 */}
       <div

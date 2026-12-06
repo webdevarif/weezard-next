@@ -49,14 +49,7 @@ export const TestimonialsGrid: React.FC<TestimonialsGridProps> = ({
         </div>
       </div>
 
-      {/* Mobile & Tablet Responsive Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden gap-6 sm:gap-8 w-full">
-        {currentItems.map((item) => (
-          <div key={item.id} className="flex justify-center w-full">
-            <TestimonialCard item={item} />
-          </div>
-        ))}
-      </div>
+      {/* Mobile & Tablet Responsive Carousel handled in parent */}
     </div>
   );
 };

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { PillButton } from "@/app/[locale]/components/ui/pill-button";
+import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 import { gsap, animateTextReveal } from "@/lib/animations/gsap";
 
 interface StrategyHeaderCardProps {
@@ -30,7 +31,7 @@ export const StrategyHeaderCard: React.FC<StrategyHeaderCardProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const subtitleRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,32 +53,35 @@ export const StrategyHeaderCard: React.FC<StrategyHeaderCardProps> = ({
   return (
     <div
       ref={containerRef}
-      className="w-full rounded-[16px] bg-[#F1F5F8] p-6 sm:p-10 lg:p-[50px] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-[40px] shadow-sm"
+      className="w-full rounded-[6px] lg:rounded-[16px] bg-[#F1F5F8] py-[40px] px-[20px] sm:p-10 lg:p-[50px] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[20px] lg:gap-[40px] lg:shadow-sm"
     >
       {/* Left Content: Title & Subtitle */}
-      <div className="flex flex-col gap-3 sm:gap-4 max-w-[570px]">
+      <div className="flex flex-col gap-[10px] sm:gap-4 max-w-[570px] w-full">
         <h2
           ref={titleRef}
-          className="font-dm-sans font-bold text-[28px] sm:text-[38px] lg:text-[45px] leading-tight lg:leading-[54px] tracking-[-0.02em] text-[#092856]"
+          className="font-dm-sans font-bold text-[32px] leading-[45px] sm:text-[38px] lg:text-[45px] lg:leading-[54px] tracking-[-0.02em] text-[#092856]"
         >
           {title}
         </h2>
-        <p
-          ref={subtitleRef}
-          className="font-manrope font-normal text-base sm:text-[18px] leading-relaxed lg:leading-[27px] text-[#495162]"
-        >
-          {subtitle}
-        </p>
+        <div ref={subtitleRef} className="w-full">
+          <ExpandableParagraph
+            text={subtitle}
+            lines={3}
+            variant="blue"
+            align="left"
+            className="font-manrope font-normal text-[14px] leading-[22px] sm:text-[18px] lg:leading-[27px] text-[#495162]"
+          />
+        </div>
       </div>
 
-      {/* Right Content: Pill CTA Button (width: 312px, height: 60px, #305CD8) */}
+      {/* Right Content: Pill CTA Button (48px mobile, 60px desktop, #305CD8) */}
       <div ref={ctaRef} className="flex-shrink-0 w-full sm:w-auto">
         <PillButton
           href={ctaHref}
           label={ctaText}
           variant="solid-blue"
           size="lg"
-          className="w-full sm:w-auto sm:min-w-[312px] h-[60px] px-[27px] py-[18px]"
+          className="w-full sm:w-auto sm:min-w-[312px] h-[48px] lg:h-[60px] text-[14px] lg:text-[16px] px-[24px] lg:px-[27px] py-[12px] lg:py-[18px]"
         />
       </div>
     </div>

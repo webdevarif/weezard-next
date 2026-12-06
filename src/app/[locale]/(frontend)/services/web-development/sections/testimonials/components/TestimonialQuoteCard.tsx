@@ -24,17 +24,20 @@ export const TestimonialQuoteCard: React.FC<TestimonialQuoteCardProps> = ({
   rating = 5,
 }) => {
   return (
-    <div className="w-full lg:w-[700px] min-h-[360px] sm:min-h-[380px] lg:h-[414px] bg-[#305CD8] rounded-[12px] p-6 sm:p-10 lg:px-[69px] lg:py-[52px] flex flex-col justify-between shadow-lg text-white">
+    <div className="w-full lg:w-[700px] min-h-[336px] sm:min-h-[380px] lg:h-[414px] bg-[#305CD8] rounded-[8px] lg:rounded-[12px] py-[24px] px-[16px] sm:p-10 lg:px-[69px] lg:py-[52px] flex flex-col justify-between gap-[60px] lg:gap-0 shadow-lg text-white">
       {/* Top Section: Stars & Quote */}
-      <div className="flex flex-col gap-4 sm:gap-5">
+      <div className="flex flex-col gap-[24px] sm:gap-5">
         {/* 5-Star Row (Frame 1171276689) */}
-        <div className="flex items-center gap-1.5" aria-label={`${rating} out of 5 stars`}>
+        <div className="flex items-center gap-[5px]" aria-label={`${rating} out of 5 stars`}>
           {[...Array(5)].map((_, idx) => (
             <svg
               key={idx}
-              className={`w-5 h-5 sm:w-6 sm:h-6 ${
-                idx < rating ? "text-[#FE9B0E] fill-current" : "text-[#FE9B0E]/30 fill-none stroke-current"
+              className={`w-[24px] h-[24px] ${
+                idx < rating ? "text-[#FE9B0E] fill-current" : "text-[#FE9B0E] fill-none stroke-current"
               }`}
+              strokeWidth={1.8}
+              strokeLinejoin="round"
+              strokeLinecap="round"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -44,22 +47,22 @@ export const TestimonialQuoteCard: React.FC<TestimonialQuoteCardProps> = ({
         </div>
 
         {/* Quote text */}
-        <p className="font-dm-sans font-normal text-[18px] sm:text-[21px] lg:text-[24px] leading-[28px] sm:leading-[30px] lg:leading-[32px] text-white">
-          &ldquo;{quote}&rdquo;
+        <p className="font-dm-sans font-normal text-[24px] leading-[32px] text-white">
+          {quote}
         </p>
       </div>
 
       {/* Bottom Section: Divider line & Client Details */}
-      <div className="flex flex-col gap-3 sm:gap-3.5 pt-4">
+      <div className="flex flex-col gap-[23px] sm:gap-3.5">
         {/* Divider Vector 88: #EAD53F */}
-        <div className="w-full border-t border-[#EAD53F]" />
+        <div className="w-full border-t border-solid border-[#EAD53F]" />
 
         {/* Client Identity */}
         <div>
-          <h4 className="font-dm-sans font-semibold text-[17px] sm:text-[18px] leading-[27px] text-white">
+          <h4 className="font-dm-sans font-semibold text-[18px] leading-[27px] text-white">
             {clientName}
           </h4>
-          <p className="font-manrope font-normal text-[13px] sm:text-[14px] leading-[22px] text-white/90">
+          <p className="font-manrope font-normal text-[14px] leading-[22px] text-white/90">
             {clientRole}
           </p>
         </div>
