@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/routing";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import Image from "next/image";
 import { FacebookIcon, InstagramIcon, XIcon, LinkedInIcon, LocationIcon, EmailIcon, PhoneIcon, WhatsappIcon, LinkArrowIcon } from "@/lib/icons";
@@ -11,71 +12,133 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "./accordion";
+import { gsap, animateTextReveal, animateParallax } from "@/lib/animations/gsap";
 
 /**
  * Footer Component
- * Locale-aware footer component
+ * Locale-aware footer component with GSAP headline reveal and subtle ambient glow parallax.
  */
-export default function Footer({ variant }: { variant: "default" | "secondary" }) {
+export default function Footer({ variant }: { variant: "default" | "secondary" | "mobile-secondary" }) {
   const t = useTranslations("common");
+  const footerRef = useRef<HTMLElement>(null);
+  const letsTalkRef = useRef<HTMLDivElement>(null);
+  const glowLeftRef = useRef<HTMLSpanElement>(null);
+  const glowRightRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Layer 2 & 3: Scroll-triggered "LET'S TALK!" text reveal + subtle ambient glow parallax
+    const ctx = gsap.context(() => {
+      if (letsTalkRef.current) {
+        animateTextReveal(letsTalkRef.current, { scrollTrigger: true });
+      }
+
+      if (!prefersReducedMotion) {
+        if (glowLeftRef.current) {
+          animateParallax(glowLeftRef.current, {
+            yPercent: -12,
+            scrub: 1,
+            trigger: footerRef.current ?? undefined,
+          });
+        }
+        if (glowRightRef.current) {
+          animateParallax(glowRightRef.current, {
+            yPercent: 12,
+            scrub: 1,
+            trigger: footerRef.current ?? undefined,
+          });
+        }
+      }
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, [variant]);
 
   return (
-    <footer className="border-t bg-navy text-navy-foreground pt-[60px] lg:pt-[100px] pb-[15px] relative">
+    <footer ref={footerRef} className="border-t bg-navy text-navy-foreground pt-[60px] lg:pt-[100px] pb-[15px] relative">
       {/* WHATSAPP BUTTON */}
-      <div className="hidden lg:block absolute top-[-30px] lg:top-[-64px] right-[15px] lg:right-[30px] z-[3]">
-        <Link href="https://wa.me/1234567890" className=" w-[60px] h-[60px] lg:w-[112px] lg:h-[112px] p-[10px] lg:p-[20px] bg-white/50 text-[#289D2C] backdrop-blur-[34px] shadow-[0px_50px_60px_rgba(21,62,122,0.46)] rounded-full flex items-center justify-center">
+      <div className="absolute top-[-30px] lg:top-[-64px] right-[15px] lg:right-[30px] z-[3]">
+        <Link href="https://wa.me/1234567890" aria-label="Chat on WhatsApp" className="w-[60px] h-[60px] lg:w-[112px] lg:h-[112px] p-[10px] lg:p-[20px] bg-white/50 text-[#289D2C] backdrop-blur-[34px] shadow-[0px_50px_60px_rgba(21,62,122,0.46)] rounded-full flex items-center justify-center hover:scale-105 transition-transform">
           <WhatsappIcon size={72} />
         </Link>
       </div>
       <div className="container">
         <div className="relative">
           
-          {variant == 'secondary' && <div className="w-full grid grid-cols-[1fr_auto] items-center mb-[30px]">
-            <div>
-              <span className="text-[48px] lg:text-[120px] xl:text-[150px] leading-[1] text-dm-sans text-geadient-1">LET’S TALK!</span>
-            </div>  
-            <div className="">
-              <Link className="inline-flex" href={'#'}>
-                <LinkArrowIcon className="max-w-[50px] lg:max-w-[12vw] h-auto text-yellow" size={150}/>
-              </Link>
-            </div>  
-          </div>}
+          {(variant === "secondary" || variant === "mobile-secondary") && (
+            <Link
+              href="/contact-us"
+              className={`group w-full grid grid-cols-[1fr_auto] items-center mb-[30px] cursor-pointer${
+                variant === "mobile-secondary" ? " lg:hidden" : ""
+              }`}
+            >
+              <div ref={letsTalkRef}>
+                <span className="text-[48px] lg:text-[120px] xl:text-[150px] leading-[1] text-dm-sans text-geadient-1">
+                  LET’S TALK!
+                </span>
+              </div>
+
+              {/* Exact Figma LinkArrowIcon with liquid water-level & bubble fill on hover */}
+              <div className="relative inline-flex overflow-hidden rounded-full">
+                {/* Rising liquid wave container (100% hidden below circle when not hovered) */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[2px] z-0 overflow-hidden rounded-full"
+                >
+                  <span className="block h-full w-full translate-y-[135%] opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[-12%] group-hover:opacity-100">
+                    <span className="absolute -left-[45%] -top-[18%] h-[190%] w-[190%] rounded-[40%] bg-yellow animate-[spin_4.5s_linear_infinite]" />
+                    <span className="absolute -left-[45%] -top-[14%] h-[190%] w-[190%] rounded-[43%] bg-[#F5C518]/75 animate-[spin_6.5s_linear_infinite_reverse]" />
+                    <span className="absolute bottom-[18%] left-[26%] h-[5px] w-[5px] lg:h-[9px] lg:w-[9px] rounded-full bg-white/55 animate-bounce" />
+                    <span className="absolute bottom-[36%] right-[24%] h-[4px] w-[4px] lg:h-[7px] lg:w-[7px] rounded-full bg-white/45 animate-pulse" />
+                    <span className="absolute bottom-[14%] left-[54%] h-[4px] w-[4px] lg:h-[6px] lg:w-[6px] rounded-full bg-navy/20 animate-ping" />
+                  </span>
+                </span>
+
+                <LinkArrowIcon
+                  className="relative z-10 max-w-[50px] lg:max-w-[12vw] h-auto text-yellow transition-colors duration-500 ease-out group-hover:text-navy"
+                  size={150}
+                />
+              </div>
+            </Link>
+          )}
 
           {/* MENU BOX */}
           <div className="relative z-[1]">
-            <div className="py-[30px] px-[16px] sm:p-[40px] bg-[#08234D]/80 backdrop-blur-[7.5px] rounded-[16px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] gap-[20px] md:gap-[30px] xl:gap-[80px] relative z-[1]">
+            <div className="p-[1px] rounded-[16px] bg-[linear-gradient(90deg,rgba(234,213,63,0.5)_0%,rgba(144,61,209,0.5)_50%,rgba(48,92,216,0.4)_100%)] relative z-[1]">
+            <div className="py-[30px] px-[16px] sm:p-[40px] bg-[#08234D]/95 backdrop-blur-[7.5px] rounded-[15px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] gap-[20px] md:gap-[30px] xl:gap-[80px]">
               {/* GRID ITEM */}
               <div className="h-full flex flex-col justify-center">
                 <div className="max-w-[450px]">
-                  <h3 className="text-heading-1 font-bold mb-[13px]">Check out how we can help your business thrive!</h3>
-                  <InputGroup className="h-auto rounded-[12px] bg-[#1C3D6E] border-none focus-visible:ring-0 focus-visible:ring-offset-0">
-                    <InputGroupInput placeholder="Enter your website" className="ps-[15px] sm:ps-[24px] text-body-base placeholder:text-white/50 placeholder:text-body-base bg-[#1C3D6E] border-none"/>
+                  <h3 className="font-dm-sans font-semibold text-[18px] leading-[27px] mb-[20px] sm:text-heading-1 sm:font-bold sm:mb-[13px]">Check out how we can help your business thrive!</h3>
+                  <InputGroup className="h-auto rounded-[8px] sm:rounded-[12px] bg-[#1C3D6E] border-none focus-visible:ring-0 focus-visible:ring-offset-0">
+                    <InputGroupInput placeholder="Enter your website" className="h-[50px] sm:h-auto ps-[15px] sm:ps-[24px] text-[14px] leading-[27px] sm:text-body-base placeholder:text-white/50 placeholder:text-[14px] sm:placeholder:text-body-base bg-[#1C3D6E] border-none"/>
                     <InputGroupAddon align="inline-end" className="py-0 !me-0 !pe-0">
-                      <InputGroupButton className="h-[55px] px-4 lg:px-6 text-heading-2 font-bold bg-yellow text-navy hover:bg-yellow/90 rounded-[12px]" variant="default">Send me a Proposal</InputGroupButton>
+                      <InputGroupButton className="h-[50px] sm:h-[55px] px-[11px] sm:px-4 lg:px-6 text-[16px] leading-[24px] sm:text-heading-2 font-bold bg-yellow text-navy hover:bg-yellow/90 rounded-[8px] sm:rounded-[12px]" variant="default">Send me a Proposal</InputGroupButton>
                     </InputGroupAddon>
                   </InputGroup>
 
                   {/* SOCIAL LIST */}
-                  <ul className="flex items-center gap-[16px] mt-[24px]">
+                  <ul className="flex items-center justify-center sm:justify-start gap-[24px] sm:gap-[16px] mt-[20px] sm:mt-[24px]">
                     <li>
-                      <Link href="/" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
+                      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
                         <FacebookIcon size={20} />
-                      </Link>
+                      </a>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
+                      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
                         <InstagramIcon size={24} />
-                      </Link>
+                      </a>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
+                      <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
                         <XIcon size={24} />
-                      </Link>
+                      </a>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
+                      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-body-base text-navy w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center hover:text-navy transition-colors">
                         <LinkedInIcon size={24} />
-                      </Link>
+                      </a>
                     </li>
                   </ul>
 
@@ -90,19 +153,22 @@ export default function Footer({ variant }: { variant: "default" | "secondary" }
                     <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Home</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">pricing</Link>
+                    <Link href="/pricing" className="text-body-base text-white/50 hover:text-white transition-colors">pricing</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Portfolio</Link>
+                    <Link href="/portfolio" className="text-body-base text-white/50 hover:text-white transition-colors">Portfolio</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Blog</Link>
+                    <Link href="/blog" className="text-body-base text-white/50 hover:text-white transition-colors">Blog</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">About Us</Link>
+                    <Link href="/about-us" className="text-body-base text-white/50 hover:text-white transition-colors">About Us</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Contact</Link>
+                    <Link href="/contact-us" className="text-body-base text-white/50 hover:text-white transition-colors">Contact</Link>
+                  </li>
+                  <li>
+                    <Link href="/reviews" className="text-body-base text-white/50 hover:text-white transition-colors">Review</Link>
                   </li>
                 </ul>
               </div>
@@ -113,22 +179,22 @@ export default function Footer({ variant }: { variant: "default" | "secondary" }
                 <h4 className="text-heading-2 text-white">Services</h4>
                 <ul className="space-y-[8px] uppercase text-body-base">
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Web Design</Link>
+                    <Link href="/services/web-design" className="text-body-base text-white/50 hover:text-white transition-colors">Web Design</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Development</Link>
+                    <Link href="/services/web-development" className="text-body-base text-white/50 hover:text-white transition-colors">Development</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Marketing</Link>
+                    <Link href="/services/digital-marketing" className="text-body-base text-white/50 hover:text-white transition-colors">Marketing</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">SEO</Link>
+                    <Link href="/services/digital-marketing" className="text-body-base text-white/50 hover:text-white transition-colors">SEO</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Content writing</Link>
+                    <Link href="/services/digital-marketing" className="text-body-base text-white/50 hover:text-white transition-colors">Content writing</Link>
                   </li>
                   <li>
-                    <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Logo & Branding</Link>
+                    <Link href="/services/web-design" className="text-body-base text-white/50 hover:text-white transition-colors">Logo & Branding</Link>
                   </li>
                 </ul>
               </div>
@@ -160,30 +226,33 @@ export default function Footer({ variant }: { variant: "default" | "secondary" }
               <Accordion
                 type="single"
                 collapsible
-                className="sm:hidden"
+                className="sm:hidden px-[14px]"
                 defaultValue="item-1"
               >
                 <AccordionItem className="border-b-transparent" value="item-1">
                   <AccordionTrigger className="!text-body-base hover:no-underline py-[10px] [&>svg]:text-white [&>svg]:w-[20px] [&>svg]:h-[20px]">Quick Links</AccordionTrigger>
                   <AccordionContent>
-                    <ul className="space-y-[8px] uppercase text-body-base">
+                    <ul className="space-y-[8px] uppercase text-[14px] font-medium leading-[20px]">
                     <li>
                       <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Home</Link>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">pricing</Link>
+                      <Link href="/pricing" className="text-body-base text-white/50 hover:text-white transition-colors">pricing</Link>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Portfolio</Link>
+                      <Link href="/portfolio" className="text-body-base text-white/50 hover:text-white transition-colors">Portfolio</Link>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Blog</Link>
+                      <Link href="/blog" className="text-body-base text-white/50 hover:text-white transition-colors">Blog</Link>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">About Us</Link>
+                      <Link href="/about-us" className="text-body-base text-white/50 hover:text-white transition-colors">About Us</Link>
                     </li>
                     <li>
-                      <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Contact</Link>
+                      <Link href="/contact-us" className="text-body-base text-white/50 hover:text-white transition-colors">Contact</Link>
+                    </li>
+                    <li>
+                      <Link href="/reviews" className="text-body-base text-white/50 hover:text-white transition-colors">Review</Link>
                     </li>
                   </ul>
                   </AccordionContent>
@@ -193,22 +262,22 @@ export default function Footer({ variant }: { variant: "default" | "secondary" }
                   <AccordionContent>
                     <ul className="space-y-[8px] uppercase text-body-base">
                       <li>
-                        <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Web Design</Link>
+                        <Link href="/services/web-design" className="text-body-base text-white/50 hover:text-white transition-colors">Web Design</Link>
                       </li>
                       <li>
-                        <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Development</Link>
+                        <Link href="/services/web-development" className="text-body-base text-white/50 hover:text-white transition-colors">Development</Link>
                       </li>
                       <li>
-                        <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Marketing</Link>
+                        <Link href="/services/digital-marketing" className="text-body-base text-white/50 hover:text-white transition-colors">Marketing</Link>
                       </li>
                       <li>
-                        <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">SEO</Link>
+                        <Link href="/services/digital-marketing" className="text-body-base text-white/50 hover:text-white transition-colors">SEO</Link>
                       </li>
                       <li>
-                        <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Content writing</Link>
+                        <Link href="/services/digital-marketing" className="text-body-base text-white/50 hover:text-white transition-colors">Content writing</Link>
                       </li>
                       <li>
-                        <Link href="/" className="text-body-base text-white/50 hover:text-white transition-colors">Logo & Branding</Link>
+                        <Link href="/services/web-design" className="text-body-base text-white/50 hover:text-white transition-colors">Logo & Branding</Link>
                       </li>
                     </ul>
                   </AccordionContent>
@@ -239,9 +308,12 @@ export default function Footer({ variant }: { variant: "default" | "secondary" }
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-            </div>            
-          <span className="absolute top-0 left-0 w-[73px] h-full bg-blue blur-[42px] rounded-full z-[-1]"></span>
-          <span className="absolute top-0 end-0 w-[73px] h-full bg-blue blur-[42px] rounded-full z-[-1]"></span>
+            </div>
+            </div>
+          <span ref={glowLeftRef} className="absolute top-0 left-0 w-[73px] h-full bg-blue opacity-[0.53] blur-[42px] rounded-full z-[-1] pointer-events-none"></span>
+          <span ref={glowRightRef} className="absolute top-0 end-0 w-[73px] h-full bg-blue opacity-[0.53] blur-[42px] rounded-full z-[-1] pointer-events-none"></span>
+          <span aria-hidden="true" className="hidden lg:block absolute -bottom-[40px] left-[10%] w-[117px] h-[148px] rotate-[30deg] bg-[#8C00FF] opacity-60 blur-[40px] rounded-full z-[-1] pointer-events-none"></span>
+          <span aria-hidden="true" className="hidden lg:block absolute -bottom-[30px] right-[12%] w-[55px] h-[139px] bg-[#8C00FF] opacity-60 blur-[40px] rounded-full z-[-1] pointer-events-none"></span>
           </div>
           {variant == 'default' &&
             <div className="w-full pb-[25px] sm:pb-[150px]">
@@ -391,11 +463,11 @@ export default function Footer({ variant }: { variant: "default" | "secondary" }
 
         {/* FOOTER COPYRIGHT */}
         <div className="sm:border-t border-t-white/20 py-[16px] grid gap-[10px] grid-cols-1 sm:grid-cols-[1fr_auto]">
-          <p className="text-body-base text-white/50 text-center sm:text-left">© {new Date().getFullYear()} Weezard. All rights reserved.</p>
+          <p className="text-body-base text-white/50 sm:text-white/80 text-center sm:text-left">© {new Date().getFullYear()} Weezard. All Rights Reserved.</p>
           <div className="flex items-center justify-center sm:justify-start gap-[18px] text-body-base">
-            <Link href="/privacy-policy" className="text-white/50 hover:text-yellow transition-colors">Privacy Policy</Link>
+            <Link href="/privacy-policy" className="text-white/50 sm:text-white/80 hover:text-yellow transition-colors">Privacy Policy</Link>
             <span className="text-white/20">|</span>
-            <Link href="/terms-of-service" className="text-white/50 hover:text-yellow transition-colors">Terms of Service</Link>
+            <Link href="/terms-of-service" className="text-white/50 sm:text-white/80 hover:text-yellow transition-colors">Terms &amp; Conditions</Link>
           </div>
         </div>
       </div>

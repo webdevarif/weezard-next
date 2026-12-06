@@ -1,6 +1,9 @@
+"use client";
+
 import { staggerContainer } from '@/lib/animations';
+import { gsap, animateTextReveal, animateCardTilt } from '@/lib/animations/gsap';
 import { motion } from 'framer-motion';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Link } from '@/lib/i18n/routing';
 import type { StaticImageData } from 'next/image';
@@ -12,6 +15,41 @@ import { Button } from '@/app/[locale]/components/ui/button';
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 
 const TestimonialsSection = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    const descRef = useRef<HTMLDivElement>(null);
+
+    // Unified 5-Layer GSAP choreography: Scroll header reveal & 3D card tilt (compatible with Embla Carousel)
+    useEffect(() => {
+        const cleanups: Array<() => void> = [];
+        const prefersReducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const ctx = gsap.context(() => {
+            // Layer 2: Header & paragraph blur + slide reveal on scroll
+            if (headingRef.current) {
+                animateTextReveal(headingRef.current, { scrollTrigger: true });
+            }
+            if (descRef.current) {
+                animateTextReveal(descRef.current, { scrollTrigger: true, delay: 0.12, y: 20, blur: 5 });
+            }
+
+            // Layer 4: 3D tilt-reactive testimonial cards without interfering with Embla slider transforms
+            if (!prefersReducedMotion) {
+                const cards = sectionRef.current?.querySelectorAll<HTMLElement>(".testimonial-tilt-card");
+                cards?.forEach((card) => {
+                    cleanups.push(animateCardTilt(card, { maxTilt: 5, scale: 1.015 }));
+                });
+            }
+        }, sectionRef);
+
+        return () => {
+            cleanups.forEach((cleanup) => cleanup());
+            ctx.revert();
+        };
+    }, []);
+
     const data = {
         caption: "Testimonials",
         title: "See Our Client Testimonials and Be the Judge",
@@ -56,20 +94,22 @@ const TestimonialsSection = () => {
         ]
     }
     return (
-        <motion.section className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
+        <motion.section ref={sectionRef} className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
             variants={staggerContainer}
             initial="hidden"
             animate="visible">
             <div className="container max-w-[1050px]">
                 <div className="space-y-[10px] lg:text-center">
                     <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>Testimonials</span>
-                    <h3 className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">See Our Client Testimonials and Be the Judge</h3>
-                    <ExpandableParagraph 
-                        text={data.content}
-                        className="text-heading-2 font-normal text-secondary"
-                        variant="blue"
-                        align="left"
-                    />
+                    <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">See Our Client Testimonials and Be the Judge</h3>
+                    <div ref={descRef}>
+                        <ExpandableParagraph 
+                            text={data.content}
+                            className="text-[14px] leading-[22px] lg:text-heading-2 font-normal text-secondary"
+                            variant="blue"
+                            align="left"
+                        />
+                    </div>
                 </div>
             </div>
 
@@ -83,11 +123,11 @@ const TestimonialsSection = () => {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                    <CarouselPrevious className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-navy/20 hover:bg-navy hover:text-navy-foreground' />
-                    <CarouselNext className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-navy/20 hover:bg-navy hover:text-navy-foreground' />
+                    <CarouselPrevious className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-[#495162] text-[#495162] bg-transparent hover:bg-purple hover:border-purple hover:text-white transition-colors' />
+                    <CarouselNext className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-[#495162] text-[#495162] bg-transparent hover:bg-purple hover:border-purple hover:text-white transition-colors' />
 
                     <div className="flex justify-center items-center">
-                        <Button variant={'outline'} className='rounded-full h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-navy/20 text-navy font-semibold text-[14px] px-[25px]' asChild>
+                        <Button variant={'outline'} className='rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]' asChild>
                             <Link href={'/reviews'}>
                                 See More Reviews
                             </Link>
@@ -115,14 +155,17 @@ const TestimonialCard = ({ card }: { card: TestimonialCard }) => {
     const totalStars = 5;
 
     return (
-        <div className="flex flex-col h-full text-center">
+        <div className="testimonial-tilt-card flex flex-col h-full text-center group/card">
             {/* AUTHOR PIC */}
-            <div className="mx-auto relative z-[1] -mb-[30px] lg:-mb-[50px] w-[90px] min-w-[90px] lg:w-[115px] lg:min-w-[115px] aspect-[1] relative rounded-full border-[2px] border-solid border-[#495162]">
-                <Image src={card.authorPic} alt={''} fill style={{objectFit: 'cover', objectPosition: 'center'}}/>
+            <div className="mx-auto relative z-[1] -mb-[30px] lg:-mb-[50px] w-[90px] min-w-[90px] lg:w-[115px] lg:min-w-[115px] aspect-[1] rounded-full p-[2px] bg-[linear-gradient(135deg,#C7B0FE_0%,#305CD8_100%)]">
+                <div className="relative w-full h-full rounded-full overflow-hidden">
+                    <Image src={card.authorPic} alt={''} fill style={{objectFit: 'cover', objectPosition: 'center'}}/>
+                </div>
             </div>
 
             {/* CARD INFORMATION */}
-            <div className="p-[16px] lg:p-[40px] mb-[24px] lg:mb-[40px] pt-[50px] lg:pt-[70px] rounded-[10px] lg:rounded-[20px] bg-white border border-solid border-[#DAE2ED] hover:border-navy/50 transition-all duration-100 hover:shadow-[0px_15px_40px_rgba(0,0,122,0.1)]">
+            <div className="mb-[24px] lg:mb-[40px] rounded-[12px] lg:rounded-[20px] p-[1px] bg-[#DAE2ED] group-hover/card:bg-[linear-gradient(135deg,#C7B0FE_0%,#305CD8_100%)] transition-all duration-200">
+            <div className="p-[16px] lg:p-[40px] pt-[50px] lg:pt-[70px] rounded-[11px] lg:rounded-[19px] bg-white">
                  {/* STAR RATINGS */}
                 <div className="flex justify-center gap-[5px] mb-[6px]">
                     {[...Array(fullStars)].map((_, i) => (
@@ -144,6 +187,7 @@ const TestimonialCard = ({ card }: { card: TestimonialCard }) => {
                         <path opacity="0.2" d="M58.6817 10.6875L58.6082 10.205L58.5317 10.2222C58.0091 7.83552 56.8051 5.64209 55.0591 3.89574C53.3131 2.14938 51.0965 0.921477 48.6657 0.354097C46.2348 -0.213283 43.6892 -0.096948 41.3232 0.689642C38.9573 1.47623 36.8678 2.90093 35.2964 4.79888C33.7251 6.69684 32.7362 8.99047 32.4441 11.4144C32.152 13.8384 32.5686 16.2935 33.6459 18.4959C34.7231 20.6982 36.4169 22.5576 38.5312 23.8591C40.6455 25.1605 43.094 25.8508 45.5933 25.85C46.2492 25.85 46.8786 25.7523 47.5051 25.6633C47.3021 26.3296 47.0933 27.0075 46.758 27.6164C46.4227 28.501 45.8992 29.2679 45.3786 30.0405C44.9433 30.8764 44.1756 31.4422 43.6109 32.1574C43.0197 32.8524 42.2138 33.3149 41.5756 33.8922C40.9491 34.4953 40.1285 34.7969 39.4756 35.222C38.7932 35.604 38.1991 36.0262 37.5638 36.2273L35.9785 36.8649L34.5843 37.4308L36.0079 43L37.7638 42.5864C38.3255 42.4485 39.0108 42.2877 39.7903 42.0952C40.5873 41.9516 41.4373 41.5581 42.3844 41.1991C43.3168 40.7884 44.4021 40.5155 45.408 39.8578C46.4198 39.2316 47.5874 38.7089 48.6168 37.8702C49.6139 37.0057 50.8169 36.256 51.7051 35.1588C52.6757 34.1306 53.6346 33.0506 54.3787 31.8213C55.2405 30.6494 55.8258 29.3627 56.4434 28.0903C57.0023 26.8179 57.4523 25.5168 57.8199 24.253C58.517 21.7197 58.8287 19.3128 58.9493 17.2534C59.0493 15.1912 58.9905 13.4765 58.867 12.2357C58.8256 11.7175 58.7638 11.201 58.6817 10.6875ZM26.3283 10.6875L26.2548 10.205L26.1783 10.2222C25.6557 7.83552 24.4517 5.64209 22.7058 3.89574C20.9598 2.14938 18.7431 0.921477 16.3123 0.354097C13.8815 -0.213283 11.3358 -0.096948 8.96989 0.689642C6.60394 1.47623 4.51442 2.90093 2.94308 4.79888C1.37174 6.69684 0.382808 8.99047 0.0907103 11.4144C-0.201387 13.8384 0.215287 16.2935 1.29252 18.4959C2.36976 20.6982 4.06353 22.5576 6.17785 23.8591C8.29217 25.1605 10.7406 25.8508 13.2399 25.85C13.8958 25.85 14.5252 25.7523 15.1517 25.6633C14.9488 26.3296 14.7399 27.0075 14.4046 27.6164C14.0693 28.501 13.5458 29.2679 13.0252 30.0405C12.5899 30.8764 11.8223 31.4422 11.2575 32.1574C10.6664 32.8524 9.86047 33.3149 9.22222 33.8922C8.59575 34.4953 7.77515 34.7969 7.1222 35.222C6.43984 35.604 5.84571 36.0262 5.21041 36.2273L3.62509 36.8649C2.73979 37.2182 2.2339 37.425 2.2339 37.425L3.65745 42.9942L5.41335 42.5806C5.97512 42.4428 6.66043 42.2819 7.43985 42.0895C8.23692 41.9459 9.08693 41.5524 10.034 41.1934C10.9664 40.7826 12.0517 40.5098 13.0576 39.852C14.0693 39.2259 15.237 38.7032 16.2664 37.8645C17.2635 36.9999 18.4665 36.2503 19.3547 35.1531C20.3253 34.1248 21.2841 33.0449 22.0283 31.8156C22.89 30.6437 23.4753 29.3569 24.093 28.0846C24.6518 26.8122 25.1018 25.511 25.4695 24.2473C26.1666 21.714 26.4783 19.3071 26.5989 17.2477C26.6989 15.1854 26.6401 13.4707 26.5166 12.2299C26.4726 11.7138 26.4099 11.1993 26.3283 10.6875Z" fill="#305CD8"/>
                     </svg>
                 </div>
+            </div>
             </div>
         </div> 
         ) 

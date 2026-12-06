@@ -27,7 +27,7 @@ export const BlogHeroSection: React.FC<BlogHeroSectionProps> = ({
   onSearch,
 }) => {
   return (
-    <section className="relative w-full min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center justify-center overflow-hidden bg-[#091E42]">
+    <section className="relative w-full min-h-[646px] lg:min-h-[800px] flex items-center justify-center overflow-hidden bg-[#092856]">
       {/* Background photo matching Figma Rectangle 9041 */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -38,8 +38,8 @@ export const BlogHeroSection: React.FC<BlogHeroSectionProps> = ({
           className="object-cover object-center"
           sizes="100vw"
         />
-        {/* Ambient Dark Navy gradient overlay for optimal text contrast */}
-        <div className="absolute inset-0 bg-[#091E42]/60 mix-blend-multiply" />
+        {/* Ambient Dark Navy gradient overlay matching Figma 65010:6395 */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#092856_0%,rgba(9,40,86,0.44)_100%)]" />
       </div>
 
       {/* Middle Content Container matching 1014px Figma Frame */}

@@ -23,11 +23,11 @@ export const HeroContent: React.FC = () => {
         Responsive heading:
         On mobile, capped with max-w-[340px] so "Our most recent" and "blog" break into two balanced lines matching Figma.
       */}
-      <h1 className="text-[34px] xs:text-[38px] sm:text-[46px] lg:text-[52px] font-bold font-dm-sans text-white leading-[1.18] -tracking-[0.02em] max-w-[340px] sm:max-w-none mx-auto">
+      <h1 className="text-[48px] leading-[54px] sm:text-[56px] lg:text-[72px] lg:leading-[85px] font-bold font-dm-sans text-white -tracking-[0.02em] max-w-[340px] sm:max-w-none mx-auto">
         Our most recent blog
       </h1>
-      <p className="text-white/80 text-[14.5px] sm:text-[16px] lg:text-[17px] font-dm-sans leading-[1.6] sm:leading-[1.65] max-w-[680px] mx-auto">
-        TechNest empowers small businesses to thrive online by boosting their digital presence. Whether starting a new project or upgrading, we ensure your website and marketing strategies align perfectly.
+      <p className="text-white text-[16px] leading-[27px] lg:text-[24px] lg:leading-[36px] font-manrope max-w-[680px] mx-auto">
+        Weezard empowers small businesses to thrive online by boosting their digital presence. Whether starting a new project or upgrading, we ensure your website and marketing strategies align perfectly.
       </p>
     </motion.div>
   );

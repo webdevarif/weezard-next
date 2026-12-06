@@ -172,18 +172,18 @@ export function PageContent() {
       <section className="py-[40px] sm:py-[60px] lg:py-[80px]">
         <div className="container">
           <PromoBanner
-            variant="center"
+            variant="default"
             title="Let’s Build Something Great Together"
             description="Whether you need a website, marketing help, or a full digital upgrade—we’re ready when you are"
-            primaryButton={{ label: "Start a Project", href: "/contact" }}
-            secondaryButton={{ label: "Book a Free Consultation", href: "/consultation" }}
-            showBorder={false}
+            primaryButton={{ label: "Start a Project", href: "/contact-us" }}
+            secondaryButton={{ label: "Book a Free Consultation", href: "/contact-us" }}
+            showBorder={true}
           />
         </div>
       </section>
 
       {/* 6. Frequently Asked Questions */}
-      <Faq data={data.faqs} />
+      <Faq data={data.faqs} className='pb-0 lg:pb-[100px]' />
     </div>
   );
 }

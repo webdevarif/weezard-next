@@ -9,6 +9,7 @@ export interface PricingSectionDataProps {
         title: string;
         button_label: string;
         button_url: string;
+        mobileOnly?: boolean;
     };
 }
 

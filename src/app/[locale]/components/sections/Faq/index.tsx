@@ -30,10 +30,12 @@ import { Link } from '@/lib/i18n/routing';
 
 const Faq = ({
     data,
-    shapes
+    shapes,
+    className,
 }: {
     shapes?: React.ReactNode
     data: FaqDataProps
+    className?: string
 }) => {
     // Track selected category
     const [activeCategoryIndex, setActiveCategoryIndex] = useState(0) 
@@ -41,16 +43,16 @@ const Faq = ({
     const activeCategory = data.categories[activeCategoryIndex] || data.categories[0];
     
     return (
-    <section className='py-[60px] lg:py-[100px] relative space-y-[20px] lg:space-y-[50px] z-[1] overflow-hidden'>
+    <section className={cn('pt-[60px] pb-[60px] lg:pt-[100px] lg:pb-[100px] relative space-y-[20px] lg:space-y-[50px] z-[1] overflow-hidden', className)}>
         <div className={cn('container', data.variant === 'center' && 'max-w-[920px]')}>
             <div className={`${data.variant === 'center' || data.variant === 'double' ? 'space-y-[32px] lg:space-y-[40px]' : 'grid grid-cols-1 gap-[20px] lg:grid-cols-[390px_1fr] lg:gap-[60px]'}`}>
                 <div className="space-y-[16px]">
-                    <div className={cn('', data.variant === 'center' || data.variant === 'double' ? 'text-center' : '')}>
+                    <div className={cn('', data.variant === 'center' || data.variant === 'double' ? 'text-left lg:text-center' : '')}>
                     { data.title && (
                         <h3 className={cn(
                             'font-bold font-dm-sans tracking-[-0.02em] text-navy',
                             data.variant === 'center' 
-                                ? 'text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.18]' 
+                                ? 'text-[32px] leading-[45px] sm:text-[40px] lg:text-[46px] lg:leading-[1.18]' 
                                 : 'text-subtitle-2 lg:text-title-2'
                         )}>
                             {data.title}
@@ -67,10 +69,10 @@ const Faq = ({
                             type="button"
                             onClick={() => setActiveCategoryIndex(index)}
                             className={cn(
-                                "w-full text-left rounded-[8px] py-[16px] px-[20px] border-b border-solid border-blue flex items-center gap-[10px] text-body-base lg:text-heading-2 font-semibold transition-all duration-200 cursor-pointer",
+                                "w-full text-left rounded-[8px] py-[16px] px-[20px] border-b border-solid border-blue flex items-center gap-[10px] text-body-base lg:text-heading-2 font-semibold font-dm-sans transition-all duration-200 cursor-pointer",
                                 activeCategoryIndex === index
                                     ? "bg-blue text-white shadow-sm"
-                                    : "bg-white text-navy hover:bg-blue/5 hover:translate-x-1"
+                                    : "bg-white text-[#777777] hover:bg-blue/5 hover:translate-x-1"
                             )}
                         >
                             <span>{category.name}</span>
@@ -98,10 +100,10 @@ const Faq = ({
                             key={`faq-${activeCategoryIndex}-${index}`}
                             value={`item-${index + 1}`}
                             className={cn(
-                                'group overflow-hidden border border-[#E5E7EB] p-[18px] sm:p-[22px] lg:p-[24px] !rounded-[12px] sm:!rounded-[14px] bg-background transition-all duration-200',
+                                'group overflow-hidden !border border-solid !border-[#CECECE] p-[16px] sm:p-[20px] lg:p-[24px] !rounded-[10px] lg:!rounded-[14px] bg-white transition-all duration-200',
                                 data.variant === 'center' || data.variant === 'double' 
-                                    ? 'data-[state=open]:bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] data-[state=open]:text-white data-[state=open]:border-transparent shadow-[0_2px_10px_rgba(0,0,0,0.03)]' 
-                                    : 'data-[state=open]:bg-navy data-[state=open]:text-navy-foreground'
+                                    ? 'data-[state=open]:bg-[linear-gradient(273.04deg,_#C7B0FE_-83.65%,_#305CD8_97.64%)] data-[state=open]:text-white data-[state=open]:!border-transparent shadow-[0_2px_10px_rgba(0,0,0,0.03)]' 
+                                    : 'data-[state=open]:bg-navy data-[state=open]:text-navy-foreground data-[state=open]:!border-transparent'
                             )}
                             >
                             <AccordionTrigger 
@@ -141,8 +143,8 @@ const Faq = ({
                                 <span className="text-left font-semibold">{item.title}</span>
                                 </div>
                             </AccordionTrigger>
-                            <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[6px]", data.variant !== "center" && data.variant !== "double" && "ps-[45px] lg:ps-[50px]")}>
-                                <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-normal font-dm-sans leading-[1.65] text-secondary group-data-[state=open]:text-white/90">
+                            <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[4px]", data.variant !== "center" && data.variant !== "double" && "ps-[42px] lg:ps-[52px]")}>
+                                <p className="text-[14px] sm:text-[15px] lg:text-[18px] font-normal font-manrope leading-[1.65] text-secondary group-data-[state=open]:text-white/90">
                                     {item.content}
                                 </p>
                             </AccordionContent>
@@ -151,15 +153,15 @@ const Faq = ({
                     </Accordion>
                     </div>
                     {data.question && (
-                        <div className='bg-[#EEF2F9] -mx-[15px] lg:mx-0 rounded-[16px] py-[40px] lg:py-[45px] px-[20px] sm:px-[35px] lg:px-[45px] text-center lg:text-left flex flex-col-reverse lg:flex-row justify-between items-center gap-[30px]'>
+                        <div className='bg-[#EEF2F9] -mx-4 sm:-mx-6 lg:mx-0 rounded-none lg:rounded-[16px] py-[60px] lg:py-[45px] px-[20px] sm:px-[35px] lg:px-[45px] text-center lg:text-left flex flex-col-reverse lg:flex-row justify-between items-center gap-[51px] lg:gap-[30px]'>
                             <div>
                                 {data.question.title && (
-                                    <h4 className='text-[26px] sm:text-[32px] lg:text-[36px] font-bold text-navy font-dm-sans mb-[18px] lg:mb-[32px] tracking-[-0.02em]'>
+                                    <h4 className='text-[24px] leading-[32px] sm:text-[32px] lg:text-[36px] lg:leading-[1.2] font-bold text-navy font-dm-sans mb-[22px] lg:mb-[32px] tracking-[-0.02em]'>
                                         {data.question.title}
                                     </h4>
                                 )}
                                 {data.question.button_url && (
-                                    <Button variant={'default'} className='bg-purple text-purple-foreground hover:bg-purple/90 hover:text-purple-foreground rounded-full px-7 py-3.5 h-auto font-dm-sans font-medium text-[15px]' asChild>
+                                    <Button variant={'default'} className='bg-purple text-purple-foreground hover:bg-purple/90 hover:text-purple-foreground rounded-full h-[48px] px-[24px] py-[12px] gap-[5px] lg:h-auto lg:px-7 lg:py-3.5 font-dm-sans font-medium text-[14px] leading-[24px] lg:text-[15px]' asChild>
                                         <Link href={data.question.button_url}>
                                             <span>{data.question.button_label}</span>
                                             <GoArrowUpRight className='!w-[20px] !h-[20px]'/>
@@ -167,9 +169,9 @@ const Faq = ({
                                     </Button>
                                 )}
                             </div>
-                            <div>
+                            <div className="flex justify-center items-end self-center lg:self-auto">
                                 <Image 
-                                    className='max-w-[200px] sm:max-w-[240px] lg:max-w-[280px] h-auto' 
+                                    className='w-[220px] sm:w-[240px] lg:w-[280px] h-auto block' 
                                     src={QuestionBanner.src} 
                                     width={QuestionBanner.width} 
                                     height={QuestionBanner.height} 
@@ -185,8 +187,10 @@ const Faq = ({
         {data.description && (
             <div className="container">
                 <div className="relative pt-[30px] border-t-[2px] border-dashed border-[#BEC8E5]">
-                    <div className="p-[20px] lg:p-[50px] !pt-0 rounded-[16px] bg-white border-b border-b-purple border-solid text-secondary text-heading-2 lg:text-heading-1 font-dm-sans">
-                        {data.description}
+                    <div className="p-[1px] rounded-[16px] bg-[linear-gradient(90deg,#305CD8_0%,#903DD1_50%,#EAD53F_100%)]">
+                        <div className="p-[20px] lg:p-[50px] !pt-0 rounded-[15px] bg-white text-secondary text-heading-2 lg:text-heading-1 font-manrope lg:font-dm-sans">
+                            {data.description}
+                        </div>
                     </div>
                 </div>
             </div>
