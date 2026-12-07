@@ -16,7 +16,7 @@ import { WhyChooseUsGraphic } from "./components/WhyChooseUsGraphic";
 export const WhyChooseUsSection: React.FC = () => {
   return (
     <motion.section
-      className="py-[48px] sm:py-[80px] lg:py-[120px] bg-white overflow-hidden"
+      className="py-[48px] sm:py-[80px] lg:pt-[120px] lg:pb-[40px] bg-white overflow-hidden"
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"

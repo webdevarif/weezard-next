@@ -75,15 +75,48 @@ export default function ArticleContent() {
         </div>
       </div>
 
-      {/* Additional Sub-sections */}
+      {/* Additional Sub-sections matching TOC & Figma 65019:7607 */}
       <div id="types-of-ppc-ads" className="my-8 space-y-5">
-        <h2 className="text-[22px] sm:text-[26px] font-bold text-navy font-dm-sans leading-snug">
-          What Does PPC Stand For?
+        <h2 className="text-[24px] leading-[32px] lg:text-[32px] lg:leading-[45px] font-bold text-navy font-dm-sans">
+          Types of PPC Ads
         </h2>
-        <div className="space-y-4 text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope">
+        <div className="space-y-4 text-[#475569] text-[14px] leading-[22px] lg:text-[16px] lg:leading-[27px] font-manrope">
           <p>
-            One of the most common uses of PPC, which stands for Pay-Per-Click, is in marketing. It is a type of internet advertising where advertisers pay an amount every time their ads are clicked. Instead of acquiring visits organically, firms purchase traffic to their sites. For new companies that have limited funds for marketing purposes, this method works best because it offers the fastest means to drive a targeted audience to the website.
+            Pay-per-click advertising comes in several distinct formats, allowing businesses to reach potential customers across search engines, partner websites, social networks, and shopping feeds depending on their campaign goals.
           </p>
+        </div>
+      </div>
+
+      {/* Search Ads */}
+      <div id="search-ads" className="my-8 space-y-5">
+        <h2 className="text-[24px] leading-[32px] lg:text-[32px] lg:leading-[45px] font-bold text-navy font-dm-sans">
+          Search Ads
+        </h2>
+        <div className="space-y-4 text-[#475569] text-[14px] leading-[22px] lg:text-[16px] lg:leading-[27px] font-manrope">
+          <p>
+            Search ads are text-based advertisements that appear at the top or bottom of search engine results pages (SERPs) when users type relevant keywords. Because they capture high-intent queries at the exact moment a prospect is searching for a solution, search ads consistently deliver strong conversion rates.
+          </p>
+        </div>
+      </div>
+
+      {/* Display Ads */}
+      <div id="display-ads" className="my-8 space-y-5">
+        <h2 className="text-[24px] leading-[32px] lg:text-[32px] lg:leading-[45px] font-bold text-navy font-dm-sans">
+          Display Ads
+        </h2>
+        <div className="space-y-4 text-[#475569] text-[14px] leading-[22px] lg:text-[16px] lg:leading-[27px] font-manrope">
+          <p>
+            Display ads use eye-catching banners, graphics, or interactive media across third-party websites, apps, and video networks. They are ideal for building brand awareness, retargeting previous website visitors, and keeping your business top of mind.
+          </p>
+        </div>
+      </div>
+
+      {/* Social Media Ads */}
+      <div id="social-media-ads" className="my-8 space-y-5">
+        <h2 className="text-[24px] leading-[32px] lg:text-[32px] lg:leading-[45px] font-bold text-navy font-dm-sans">
+          Social Media Ads
+        </h2>
+        <div className="space-y-4 text-[#475569] text-[14px] leading-[22px] lg:text-[16px] lg:leading-[27px] font-manrope">
           <p>
             Social media advertising involves PPC adverts shown on platforms such as Facebook, Instagram, Twitter, LinkedIn, and Pinterest. These ads can come in various formats, including image ads, video ads, carousel ads, which combine multiple images or videos into a single ad, and sponsored posts.
           </p>

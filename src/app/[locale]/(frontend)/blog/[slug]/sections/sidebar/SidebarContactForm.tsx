@@ -10,7 +10,7 @@
  */
 
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export default function SidebarContactForm() {
   const [formData, setFormData] = useState({
@@ -31,9 +31,9 @@ export default function SidebarContactForm() {
   };
 
   return (
-    <div className="w-full bg-white rounded-[20px] p-6 border border-[#EEF2F6] shadow-[0_10px_30px_rgba(20,40,90,0.03)]">
+    <div className="w-full bg-[#F4F4F4] rounded-[12px] p-[20px] lg:p-[30px_20px]">
       {/* Title */}
-      <h3 className="text-[20px] font-bold text-navy font-dm-sans mb-5">
+      <h3 className="text-[24px] leading-[32px] font-normal text-navy font-dm-sans mb-5">
         Contact us
       </h3>
 
@@ -50,7 +50,7 @@ export default function SidebarContactForm() {
               placeholder="Name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full bg-[#FAFCFF] border border-[#E2E8F0] rounded-[10px] px-4 py-3 text-[14px] text-navy placeholder-[#94A3B8] focus:outline-none focus:border-[#305CD8] focus:bg-white focus:ring-1 focus:ring-[#305CD8] transition-colors"
+              className="w-full bg-white border-0 rounded-[10px] px-4 py-3 text-[16px] text-navy placeholder-[#495162] font-manrope focus:outline-none focus:ring-1 focus:ring-[#305CD8] transition-colors"
             />
           </div>
 
@@ -61,7 +61,7 @@ export default function SidebarContactForm() {
               placeholder="Email address"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full bg-[#FAFCFF] border border-[#E2E8F0] rounded-[10px] px-4 py-3 text-[14px] text-navy placeholder-[#94A3B8] focus:outline-none focus:border-[#305CD8] focus:bg-white focus:ring-1 focus:ring-[#305CD8] transition-colors"
+              className="w-full bg-white border-0 rounded-[10px] px-4 py-3 text-[16px] text-navy placeholder-[#495162] font-manrope focus:outline-none focus:ring-1 focus:ring-[#305CD8] transition-colors"
             />
           </div>
 
@@ -77,10 +77,10 @@ export default function SidebarContactForm() {
 
           <button
             type="submit"
-            className="w-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold text-[15px] py-3.5 px-6 rounded-[12px] flex items-center justify-between shadow-[0_4px_16px_rgba(139,92,246,0.35)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.45)] transition-all cursor-pointer"
+            className="w-full h-[57px] bg-[#222FF3] hover:bg-[#1924d6] text-white font-manrope font-medium text-[16px] py-3.5 px-6 rounded-[10px] flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
-            <span>Get a Free Quate</span>
-            <ArrowRight className="w-4 h-4 ml-2" />
+            <span>Get a Free Quote</span>
+            <ArrowUpRight className="w-5 h-5" />
           </button>
         </form>
       )}

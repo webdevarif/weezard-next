@@ -1,6 +1,9 @@
+"use client";
+
 import { staggerContainer } from '@/lib/animations';
 import { motion } from 'framer-motion';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { gsap, animateTextReveal, animateCardTilt } from '@/lib/animations/gsap';
 import WebDesignIcon from './assets/web-design.png'
 import DigitalMarkertingIcon from './assets/digital-marketing.png'
 import WebDevelopmentIcon from './assets/web-development.png'
@@ -11,7 +14,59 @@ import { GrCheckmark } from "react-icons/gr";
 import { cn } from '@/lib/utils';
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 
+/**
+ * CoreServices Section Component
+ * Renders the 3 core service pillars with unified GSAP scroll reveal and 3D card tilt interactions.
+ */
 const CoreServices = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const titleRef = useRef<HTMLHeadingElement>(null);
+    const descRef = useRef<HTMLDivElement>(null);
+    const cardsGridRef = useRef<HTMLDivElement>(null);
+    const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+    useEffect(() => {
+        const cleanups: (() => void)[] = [];
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Layer 2 & 4: Scroll-triggered title reveal, staggered cards entrance, and 3D tilt hover
+        const ctx = gsap.context(() => {
+            if (titleRef.current) {
+                animateTextReveal(titleRef.current, { scrollTrigger: true });
+            }
+            if (descRef.current) {
+                animateTextReveal(descRef.current, { scrollTrigger: true, delay: 0.12, y: 20, blur: 5 });
+            }
+
+            if (!prefersReducedMotion) {
+                if (cardsGridRef.current && cardsGridRef.current.children.length) {
+                    gsap.from(cardsGridRef.current.children, {
+                        opacity: 0,
+                        y: 32,
+                        duration: 0.8,
+                        stagger: 0.1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: cardsGridRef.current,
+                            start: "top 82%",
+                            once: true,
+                        },
+                    });
+                }
+
+                cardRefs.current.forEach((card) => {
+                    if (card) {
+                        cleanups.push(animateCardTilt(card, { maxTilt: 4, scale: 1.01 }));
+                    }
+                });
+            }
+        }, sectionRef);
+
+        return () => {
+            cleanups.forEach((cleanup) => cleanup());
+            ctx.revert();
+        };
+    }, []);
     const data ={
 
         list: [
@@ -32,13 +87,13 @@ const CoreServices = () => {
                     { text: "White-label delivery under your brand"},
                 ],
                 button_label: "Design Your Website",
-                button_url: "#",
+                button_url: "/services/web-design",
             },
             {
                 icon: WebDevelopmentIcon,
                 title: "Web Development",
                 info: "Custom-coded, fast, and scalable websites",
-                headerBg: "bg-purple",
+                headerBg: "bg-[linear-gradient(273deg,#C7B0FE_-83%,#903DD1_97%)]",
                 headerText: "text-white",
                 textColor: "#903DD1",
                 contentBg: "bg-[#F7F4FE]",
@@ -51,7 +106,7 @@ const CoreServices = () => {
                     { text: "Delivered fully managed and on-brand"},
                 ],
                 button_label: "Build Your Website",
-                button_url: "#",
+                button_url: "/services/web-development",
             },
             {
                 icon: DigitalMarkertingIcon,
@@ -70,12 +125,12 @@ const CoreServices = () => {
                     { text: "Google Search Console & Analytics setup + optimization"},
                 ],
                 button_label: "Grow with Marketing",
-                button_url: "#",
+                button_url: "/services/digital-marketing",
             }
         ]
     }
   return (
-    <motion.section className='py-[60px] lg:py-[120px] space-y-[50px]'
+    <motion.section ref={sectionRef} className='relative overflow-x-clip py-[60px] lg:py-[120px] space-y-[50px]'
         variants={staggerContainer}
         initial="hidden"
         animate="visible">
@@ -83,13 +138,13 @@ const CoreServices = () => {
             <div className="grid grid-cols-1 gap-[20px] lg:grid-cols-[5fr_7fr] text-center lg:text-start">
                 <div className="grid_item space-y-[10px]">
                     <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>What We Do</span>
-                    <h3 className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">Our Core Services</h3>
+                    <h3 ref={titleRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">Our Core Services</h3>
                 </div>
-                <div className="grid_item">
+                <div ref={descRef} className="grid_item">
                     <div className="lg:ps-[20px] relative before:content-[unset] lg:before:content-[''] before:w-[3px] before:h-full before:absolute before:start-0 before:top-0 before:bg-[linear-gradient(347.21deg,rgba(199,176,254,0.3)_-9.25%,_#903DD1_72.89%)]">
                         <ExpandableParagraph 
                             text="Weezard offers fully managed IT services that provide all aspects of your digital needs. Our services include (but are not limited to) designing custom websites, providing scalable web development services, implementing digital marketing strategies, and more. We manage every detail with precision and expertise. Our goal is to empower your small businesses by taking the tech load off your shoulders. The sole purpose is to produce seamless, scalable solutions under your own brand. No matter where you're based, Basildon, London, anywhere in the UK or across the globe, Weezard is here to help turn your business into a brand."
-                            className="text-heading-2 font-normal"
+                            className="text-[14px] leading-[21px] lg:text-heading-2 font-normal"
                             variant="blue"
                             align="center"
                         />
@@ -98,9 +153,9 @@ const CoreServices = () => {
             </div>
         </div>
         <div className="container">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[30px]">
+            <div ref={cardsGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[30px]">
                 {data.list && data.list.map((card, index) => (
-                   <div key={index} className="grid__item flex flex-col h-full" style={{ '--card-color': card.textColor } as React.CSSProperties}>
+                   <div key={index} ref={(el) => { cardRefs.current[index] = el; }} className="grid__item flex flex-col h-full" style={{ '--card-color': card.textColor } as React.CSSProperties}>
                     {/* HEADER */}
                     <div className={cn('mb-[20px] rounded-[20px] p-[20px] sm:p-[30px] grid items-center grid-cols-[60px_1fr] sm:grid-cols-[70px_1fr] gap-[14px] sm:gap-[16px]', card.headerBg, card.headerText)}>
                         <div>

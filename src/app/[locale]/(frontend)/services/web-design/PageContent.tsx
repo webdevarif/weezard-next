@@ -21,6 +21,7 @@
 import React from "react";
 import HeroSection from "./sections/hero";
 import WhyChooseUsSection from "./sections/why-choose-us";
+import whyChooseBannerImg from "./assets/why_choose_us/why-choose-banner.png";
 import StepProcessSection from "./sections/step-process";
 import RecentProjectsSection from "./sections/recent-projects";
 import Pricing from "@/app/[locale]/components/sections/Pricing";
@@ -166,7 +167,7 @@ export function PageContent() {
       <HeroSection />
 
       {/* 2. Why Choose Our Web Design Packages? */}
-      <WhyChooseUsSection />
+      <WhyChooseUsSection bannerImage={whyChooseBannerImg} />
 
       {/* 3. Our Step-by-Step Process for Building a Professional Website */}
       <StepProcessSection />
@@ -195,7 +196,20 @@ export function PageContent() {
       <CtaFormSection />
 
       {/* 11. FAQ Accordion */}
-      <Faq data={data.faqs} />
+      <div className="relative overflow-x-clip">
+        {/* Desktop FAQ Ambient Glows (Figma 64732:10450) */}
+        <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-0 opacity-30 -z-[1] overflow-hidden">
+          <span className="absolute top-[5%] left-[6%] w-[506px] h-[506px] rounded-full bg-[#EAD53F] opacity-80 blur-[250px]" />
+          <span className="absolute top-[30%] left-[42%] w-[454px] h-[454px] rounded-full bg-[#903DD1] blur-[300px]" />
+          <span className="absolute bottom-0 right-[6%] w-[702px] h-[702px] rounded-full bg-[#86DDF1] blur-[300px]" />
+        </div>
+        {/* Mobile ambient orange glow (Figma 64751:3036 "Ellipse 106") across CTA/FAQ seam */}
+        <div
+          className="block md:hidden absolute -top-[70px] -end-[84px] w-[230px] h-[230px] rounded-full bg-[#FF9900]/40 blur-[150px] pointer-events-none -z-[1]"
+          aria-hidden="true"
+        />
+        <Faq data={data.faqs} className="pb-0 lg:pb-[100px]" />
+      </div>
 
       {/* 12. Conclusion Section */}
       <ConclusionSection />

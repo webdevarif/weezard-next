@@ -1,41 +1,15 @@
-import { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/metadata";
-import { PageContent } from "./PageContent";
-import { BaseLayout } from "@/app/layouts/BaseLayout";
+import { redirect } from "@/lib/i18n/routing";
 
-interface BlogsPageProps {
+interface BlogsRedirectProps {
   params: Promise<{ locale: string }>;
 }
 
 /**
- * Generate metadata for the blogs page
+ * Redirect legacy /blogs route to /blog
  */
-export async function generateMetadata({
+export default async function BlogsRedirectPage({
   params,
-}: BlogsPageProps): Promise<Metadata> {
+}: BlogsRedirectProps) {
   const { locale } = await params;
-
-  return generatePageMetadata(
-    {
-      title: "Blog",
-      description: "Read our latest articles, insights, and updates",
-      path: "/blogs",
-      keywords: ["blog", "articles", "insights", "news"],
-    },
-    locale
-  );
+  redirect({ href: "/blog", locale });
 }
-
-/**
- * Blogs Page
- * 
- * Route: /[locale]/blogs
- */
-export default function BlogsPage() {
-  return (
-    <BaseLayout footerVariant="secondary">
-      <PageContent />
-    </BaseLayout>
-  );
-}
-

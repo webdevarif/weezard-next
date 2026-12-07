@@ -3,6 +3,7 @@
 import { LenisProvider, AnimationProvider } from "@/providers";
 import Header from "@/app/[locale]/components/ui/Header";
 import Footer from "@/app/[locale]/components/ui/Footer";
+import { ConsultationModalProvider } from "@/app/[locale]/components/ui/ConsultationModal";
 
 export interface BaseLayoutProps {
   children: React.ReactNode;
@@ -31,7 +32,7 @@ export interface BaseLayoutProps {
    * Footer variant
    * @default "default"
    */
-  footerVariant?: "default" | "secondary";
+  footerVariant?: "default" | "secondary" | "mobile-secondary";
 
   /**
    * Enable animations (GSAP + Framer Motion)
@@ -102,13 +103,15 @@ export function BaseLayout({
   footerVariant = "default",
 }: BaseLayoutProps) {
   const content = (
-    <div className={`flex flex-col min-h-screen ${className}`}>
-      {showHeader && (customHeader || <Header variant={headerVariant} />)}
-      <main className="flex-1">
-        {children}
-      </main>
-      {showFooter && (customFooter || <Footer variant={footerVariant} />)}
-    </div>
+    <ConsultationModalProvider>
+      <div className={`flex flex-col min-h-screen ${className}`}>
+        {showHeader && (customHeader || <Header variant={headerVariant} />)}
+        <main className="flex-1 overflow-x-clip">
+          {children}
+        </main>
+        {showFooter && (customFooter || <Footer variant={footerVariant} />)}
+      </div>
+    </ConsultationModalProvider>
   );
 
   // Wrap with providers if enabled

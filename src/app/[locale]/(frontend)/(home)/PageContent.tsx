@@ -98,7 +98,7 @@ export function PageContent() {
                 ]
             },
             actionButton: {
-                label: "Get Growth Package",
+                label: "Get Started",
                 href: "/contact-us"
             }
         },
@@ -143,38 +143,37 @@ export function PageContent() {
       footer: {
         title: `Create a custom price quote with <strong>Weezard</strong>`,
         button_label: "Get Your Custom Quote",
-        button_url: "#"
+        button_url: "/contact-us"
       }
     },
     
 
     faqs: {
         title: "Need Help? We’ve Got You Covered!",
-        info: "Got questions? You’re not alone. Here are a few common things small business owners ask us before they get started.",
         categories: [
             {
                 name: "Website Design",
                 slug: "website-design",
                 items: [
                     {
-                        title: 'What is included in your website design package?',
-                        content: `Our website design packages include custom UI/UX design tailored to your brand, responsive desktop and mobile layouts, interactive prototypes, high-converting call-to-actions, and design asset delivery ready for development.`
+                        title: 'What does Weezard offer as part of its managed IT services?',
+                        content: `Weezard provides complete, package-based digital solutions including custom website design, full-stack web development, SEO, digital marketing, and ongoing maintenance—all tailored for small businesses.`
                     },
                     {
-                        title: 'How long does a website design project take?',
-                        content: `Typically, a standard 5-to-10 page website design project takes between 2 to 4 weeks depending on the complexity of the requirements, feedback rounds, and asset availability.`
+                        title: 'Do you offer individual services like just web design or SEO?',
+                        content: `Yes! You can choose a focused package for web design, custom development, or digital marketing & SEO, or bundle them together as your business grows.`
                     },
                     {
-                        title: 'Will my website design be mobile and tablet friendly?',
-                        content: `Yes, absolutely! Every layout is crafted with a mobile-first philosophy, ensuring seamless responsiveness, fast touch targets, and visual consistency across all screen resolutions.`
+                        title: 'Who are your service packages designed for?',
+                        content: `Our packages are specifically designed for small businesses, startups, new ventures, and SMEs looking for agency-grade results with transparent pricing and zero hidden fees.`
                     },
                     {
-                        title: 'Can I request revisions during the design phase?',
-                        content: `Yes, we provide structured feedback milestones and multiple revision rounds at both the wireframe and high-fidelity design stages to ensure the final product exceeds your expectations.`
+                        title: 'What is included in your Basic ($99) package?',
+                        content: `The Starter ($99) package includes a professional redesign for up to 5 pages, mobile-ready responsiveness, basic SEO fixes, visitor analytics, one full revision round, and a full month of support.`
                     },
                     {
-                        title: 'Will I receive the original Figma source files and assets?',
-                        content: `Yes, upon project completion and sign-off, you receive 100% full ownership of all Figma source files, exported SVG graphics, typography guidelines, and design system components.`
+                        title: 'How do I get started with Weezard?',
+                        content: `Simply click "Book a Free Consultation" or "Get Started" on any package to share your goals—we’ll schedule a discovery call and craft a tailored roadmap for your business.`
                     },
                 ]
             },
@@ -291,14 +290,22 @@ export function PageContent() {
   return (
     <>
         <HeroBanner />
-        <CoreServices />
+        <div className="relative overflow-x-clip">
+            {/* Mobile ambient cyan glow (Figma 64681:6058 "Ellipse 105") extending from hero seam into Core Services */}
+            <div className="block md:hidden absolute -top-[43px] -end-[113px] w-[230px] h-[230px] rounded-full bg-[#86DDF1] blur-[200px] pointer-events-none -z-[1]" />
+            {/* Mobile ambient purple glow (Figma 64684:6060 "Ellipse 105") behind Web Development card */}
+            <div className="block md:hidden absolute bottom-[913px] -start-[56px] w-[230px] h-[230px] rounded-full bg-[#903DD1] blur-[200px] pointer-events-none -z-[1]" />
+            {/* Mobile ambient yellow glow (Figma 64684:6061 "Ellipse 105") behind Digital Marketing card */}
+            <div className="block md:hidden absolute bottom-[220px] -end-[126px] w-[230px] h-[230px] rounded-full bg-[#EAD53F] blur-[200px] pointer-events-none -z-[1]" />
+            <CoreServices />
+        </div>
         <ResultsNumber />
         <Portfolio />
         <Pricing data={data.pricing}/>
         <TestimonialsSection />
         <WorkProcess />
         <BlogSection />
-        <CtaVision primaryButton={{ label: "Book a Free Consultation", href: "#" }}/>
+        <CtaVision primaryButton={{ label: "Book a Free Consultation", href: "/contact-us" }}/>
         <Faq data={data.faqs}/>
     </>
   );

@@ -42,7 +42,7 @@ export const HeroTrustBadge: React.FC = () => {
       </div>
 
       {/* Trust Rating Text in Figma #495162 */}
-      <span className="text-[13px] sm:text-[14px] text-[#495162] font-medium tracking-wide">
+      <span className="font-manrope text-[14px] leading-[20px] text-[#495162] font-medium">
         (4,5/5) Trusted by 500+ Businesses
       </span>
     </motion.div>

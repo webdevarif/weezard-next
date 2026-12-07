@@ -1,41 +1,15 @@
-import { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/metadata";
-import { PageContent } from "./PageContent";
-import { BaseLayout } from "@/app/layouts/BaseLayout";
+import { redirect } from "@/lib/i18n/routing";
 
-interface WebDevelopmentServicePageProps {
-  params: Promise<{ locale: string }>;
+interface BlogsSlugRedirectProps {
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 /**
- * Generate metadata for the services page
+ * Redirect legacy /blogs/[slug] route to /blog/[slug]
  */
-export async function generateMetadata({
+export default async function BlogsSlugRedirectPage({
   params,
-}: WebDevelopmentServicePageProps): Promise<Metadata> {
-  const { locale } = await params;
-
-  return generatePageMetadata(
-    {
-      title: "Single Blog Page",
-      description: "Explore our professional services and solutions",
-      path: "/services",
-      keywords: ["services", "solutions", "professional"],
-    },
-    locale
-  );
+}: BlogsSlugRedirectProps) {
+  const { locale, slug } = await params;
+  redirect({ href: `/blog/${slug}`, locale });
 }
-
-/**
- * Services Page
- * 
- * Route: /[locale]/services
- */
-export default function WebDevelopmentSevicesPage() {
-  return (
-      <BaseLayout footerVariant="secondary">
-        <PageContent />
-      </BaseLayout>
-    );
-}
-

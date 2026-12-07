@@ -1,14 +1,20 @@
+/**
+ * Portfolio Index Page Route
+ *
+ * Route: /[locale]/portfolio
+ */
+
 import { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
-import { PageContent } from "./PageContent";
 import { BaseLayout } from "@/app/layouts/BaseLayout";
+import { PageContent } from "./PageContent";
 
 interface PortfolioPageProps {
   params: Promise<{ locale: string }>;
 }
 
 /**
- * Generate metadata for the contact us page
+ * Generate SEO metadata for the Portfolio Index page.
  */
 export async function generateMetadata({
   params,
@@ -17,19 +23,25 @@ export async function generateMetadata({
 
   return generatePageMetadata(
     {
-      title: "Contact Us",
-      description: "Get in touch with us. We'd love to hear from you.",
-      path: "/contact-us",
-      keywords: ["contact", "support", "help", "get in touch"],
+      title: "Portfolio",
+      description:
+        "Explore our collection of web design, web development, digital marketing, SEO, and brand design projects.",
+      path: "/portfolio",
+      keywords: [
+        "portfolio",
+        "case studies",
+        "web design",
+        "web development",
+        "digital marketing",
+        "branding",
+      ],
     },
     locale
   );
 }
 
 /**
- * Contact Us Page
- * 
- * Route: /[locale]/contact-us
+ * Portfolio Index Page Server Component wrapping PageContent inside BaseLayout.
  */
 export default function PortfolioPage() {
   return (
@@ -38,4 +50,3 @@ export default function PortfolioPage() {
     </BaseLayout>
   );
 }
-
