@@ -32,3 +32,52 @@ These rules apply automatically to all agent interactions in this project worksp
 - Match exact padding, gap, border-radius, shadows, and gradient fills.
 - Support both desktop (1440px / 1280px / 1024px) and mobile (< 768px) responsive layouts.
 
+## Stack
+
+- **Language / Runtime**: TypeScript 5.7, React 19, Node.js
+- **Framework**: Next.js 15.1.3 (App Router) with `next-intl` (`en`, `pt`)
+- **Key dependencies**: Tailwind CSS 3.4, Radix UI, Framer Motion, GSAP, Lenis
+- **Package manager**: npm
+
+## Build approach
+
+Tracer Bullet (vertical slices; each feature built end to end through every layer, working).
+
+## Commands
+
+```bash
+# Install
+npm install
+
+# Dev server
+npm run dev
+
+# Build (runs scripts/check-deps.js via prebuild)
+npm run build
+
+# Lint and dependency check
+npm run lint
+npm run check-deps
+
+# Unit tests and Cloudinary seed
+npx vitest run
+npm run seed:cloudinary
+```
+
+## Specs
+
+Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
+
+## Agent skills
+
+- [vitest](.agents/skills/vitest/): `antfu/skills`, Vitest unit and integration testing conventions
+- [react-testing](.agents/skills/react-testing/): `affaan-m/ecc`, React component testing patterns
+- [react-testing-library](.agents/skills/react-testing-library/): `itechmeat/llm-code`, React Testing Library user centric queries and async assertions
+- [javascript-testing-patterns](.agents/skills/javascript-testing-patterns/): `wshobson/agents`, JavaScript and TypeScript testing patterns
+
+## Context files
+
+- [src/lib/media/AGENTS.md](src/lib/media/AGENTS.md): Media library validation, Cloudinary upload/deletion, and safe public rendering
+- [src/app/admin/AGENTS.md](src/app/admin/AGENTS.md): Admin authentication pages, protected dashboard shell, and media library UI
+- [prisma/AGENTS.md](prisma/AGENTS.md): PostgreSQL schema, Prisma 7 migrations, and non destructive content seeding
+

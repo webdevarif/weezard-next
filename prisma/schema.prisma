@@ -1,0 +1,357 @@
+// Weezard CMS & Backend Core Prisma Schema (Prisma 7.10.1)
+// Governs Spec 0001: Auth, Media, Page & Service Templates, Blog, Pricing, Portfolio, Testimonials, Leads.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AdminRole {
+  ADMIN
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum TestimonialSource {
+  MANUAL
+  GOOGLE
+}
+
+enum TestimonialStatus {
+  PENDING
+  APPROVED
+  HIDDEN
+}
+
+enum LeadSource {
+  CONTACT_FORM
+  CONSULTATION_MODAL
+  BLOG_SIDEBAR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  ARCHIVED
+}
+
+// =============================================================================
+// Auth & Admin Identity (Better Auth compatible)
+// =============================================================================
+
+model AdminUser {
+  id            String       @id @default(cuid())
+  name          String
+  email         String       @unique
+  emailVerified Boolean      @default(false)
+  image         String?
+  role          AdminRole    @default(ADMIN)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  sessions      Session[]
+  accounts      Account[]
+  mediaAssets   MediaAsset[]
+  blogPosts     BlogPost[]
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user                  AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+// =============================================================================
+// Media Library
+// =============================================================================
+
+model MediaAsset {
+  id              String           @id @default(cuid())
+  publicId        String           @unique
+  url             String
+  secureUrl       String
+  filename        String
+  mimeType        String
+  bytes           Int
+  width           Int?
+  height          Int?
+  altText         String?
+  folder          String?
+  uploadedById    String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @default(now()) @updatedAt
+
+  uploadedBy      AdminUser?       @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  servicesHero    Service[]
+  blogCovers      BlogPost[]
+  portfolioThumbs PortfolioItem[]
+  portfolioMedia  PortfolioMedia[]
+
+  @@index([uploadedById])
+  @@index([folder])
+  @@index([createdAt])
+}
+
+// =============================================================================
+// Page Templates & Dynamic Pages
+// =============================================================================
+
+model PageTemplate {
+  id              String   @id @default(cuid())
+  key             String   @unique
+  name            String
+  description     String?
+  fieldSchema     Json
+  defaultSections Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  pages           Page[]
+}
+
+model Page {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  status         PublishStatus @default(DRAFT)
+  sections       Json
+  seoTitle       String?
+  seoDescription String?
+  ogImageUrl     String?
+  publishedAt    DateTime?
+  templateId     String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  template       PageTemplate  @relation(fields: [templateId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+  @@index([templateId])
+}
+
+// =============================================================================
+// Service Templates & Dynamic Services
+// =============================================================================
+
+model ServiceTemplate {
+  id              String    @id @default(cuid())
+  key             String    @unique
+  name            String
+  description     String?
+  fieldSchema     Json
+  defaultSections Json
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  services        Service[]
+}
+
+model Service {
+  id               String          @id @default(cuid())
+  slug             String          @unique
+  title            String
+  shortDescription String
+  status           PublishStatus   @default(DRAFT)
+  sortOrder        Int             @default(0)
+  sections         Json
+  seoTitle         String?
+  seoDescription   String?
+  templateId       String
+  heroImageId      String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  template         ServiceTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  heroImage        MediaAsset?     @relation(fields: [heroImageId], references: [id], onDelete: SetNull)
+
+  @@index([status, sortOrder])
+  @@index([templateId])
+}
+
+// =============================================================================
+// Core CMS Modules (Blog, Pricing, Portfolio, Testimonials, Leads)
+// =============================================================================
+
+model BlogPost {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  title           String
+  excerpt         String
+  content         Json
+  category        String
+  tags            String[]
+  isFeatured      Boolean       @default(false)
+  readTimeMinutes Int           @default(3)
+  status          PublishStatus @default(DRAFT)
+  seoTitle        String?
+  seoDescription  String?
+  publishedAt     DateTime?
+  coverImageId    String?
+  authorId        String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  coverImage      MediaAsset?   @relation(fields: [coverImageId], references: [id], onDelete: SetNull)
+  author          AdminUser?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@index([category, status])
+  @@index([authorId])
+}
+
+model PricingPlan {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  name            String
+  badge           String?
+  description     String
+  monthlyCents    Int
+  yearlyCents     Int?
+  isStartingPrice Boolean       @default(false)
+  priceDisplay    String?
+  currency        String        @default("USD")
+  billingLabel    String
+  features        Json
+  ctaLabel        String
+  ctaHref         String
+  isHighlighted   Boolean       @default(false)
+  sortOrder       Int           @default(0)
+  status          PublishStatus @default(PUBLISHED)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model PortfolioItem {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  title       String
+  clientName  String
+  category    String
+  summary     String
+  challenge   String
+  solution    String
+  projectUrl  String?
+  caseStudy   Json?
+  tags        String[]
+  isFeatured  Boolean          @default(false)
+  sortOrder   Int              @default(0)
+  status      PublishStatus    @default(DRAFT)
+  thumbnailId String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  thumbnail   MediaAsset?      @relation(fields: [thumbnailId], references: [id], onDelete: SetNull)
+  gallery     PortfolioMedia[]
+
+  @@index([status, isFeatured, sortOrder])
+}
+
+model PortfolioMedia {
+  id              String        @id @default(cuid())
+  sortOrder       Int           @default(0)
+  altText         String?
+  caption         String?
+  portfolioItemId String
+  mediaAssetId    String
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  portfolioItem   PortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  mediaAsset      MediaAsset    @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@index([portfolioItemId, sortOrder])
+}
+
+model Testimonial {
+  id              String            @id @default(cuid())
+  source          TestimonialSource @default(MANUAL)
+  externalId      String?           @unique
+  category        String
+  authorName      String
+  authorRole      String?
+  companyName     String?
+  authorAvatarUrl String?
+  rating          Float             @default(5.0)
+  quote           String
+  status          TestimonialStatus @default(APPROVED)
+  isFeatured      Boolean           @default(false)
+  sortOrder       Int               @default(0)
+  syncedAt        DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([status, isFeatured, sortOrder])
+  @@index([category, status])
+}
+
+model Lead {
+  id                   String     @id @default(cuid())
+  source               LeadSource
+  name                 String
+  email                String
+  phone                String?
+  company              String?
+  serviceInterest      String?
+  budgetRange          String?
+  preferredContactTime String?
+  message              String
+  status               LeadStatus @default(NEW)
+  notes                String?
+  notifiedAt           DateTime?
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+
+  @@index([status, createdAt])
+}
