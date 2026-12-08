@@ -6,6 +6,8 @@ import { routing } from "@/lib/i18n/routing";
 import { generateBaseMetadata } from "@/lib/metadata";
 import { JsonLdScript, generateWebSiteSchema, generateOrganizationSchema } from "@/lib/metadata";
 import { ThemeProvider, I18nProvider } from "@/providers";
+import { SiteChromeProvider } from "@/app/providers/SiteChromeProvider";
+import { getValidatedSiteChrome } from "@/lib/cms/public-readers";
 import "@/app/globals.css";
 
 const manrope = Manrope({
@@ -68,8 +70,11 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  // Get messages for this locale
-  const messages = await getMessages();
+  // Get messages and validated site chrome for this locale
+  const [messages, siteChrome] = await Promise.all([
+    getMessages(),
+    getValidatedSiteChrome(),
+  ]);
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${manrope.variable} ${dmSans.variable}`}>
@@ -87,7 +92,9 @@ export default async function LocaleLayout({
       <body suppressHydrationWarning className={manrope.className}>
         <ThemeProvider>
           <I18nProvider messages={messages} locale={locale}>
-            {children}
+            <SiteChromeProvider value={siteChrome}>
+              {children}
+            </SiteChromeProvider>
           </I18nProvider>
         </ThemeProvider>
       </body>

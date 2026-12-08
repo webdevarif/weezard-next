@@ -9,14 +9,21 @@
  */
 
 import React from "react";
-import { SERVICES_HIGHLIGHT_DATA } from "../../../data/pricingData";
+import {
+  SERVICES_HIGHLIGHT_DATA,
+  type HighlightServiceItem,
+} from "../../../data/pricingData";
 
 export interface ServicesListCardProps {
   /** Ref attached to the service list container for GSAP stagger reveal */
   listRef: React.RefObject<HTMLDivElement | null>;
+  items?: HighlightServiceItem[];
 }
 
-export function ServicesListCard({ listRef }: ServicesListCardProps) {
+export function ServicesListCard({
+  listRef,
+  items = SERVICES_HIGHLIGHT_DATA.items,
+}: ServicesListCardProps) {
   return (
     <div className="relative pt-[30px] h-full flex flex-col">
       {/* Overlapping "Services" Badge */}
@@ -33,7 +40,7 @@ export function ServicesListCard({ listRef }: ServicesListCardProps) {
             ref={listRef}
             className="flex flex-col justify-between h-full"
           >
-            {SERVICES_HIGHLIGHT_DATA.items.map((item, idx) => (
+            {items.map((item, idx) => (
               <div
                 key={item.title}
                 data-stagger-item
@@ -42,7 +49,7 @@ export function ServicesListCard({ listRef }: ServicesListCardProps) {
                 } ${
                   idx === 0
                     ? "pb-[20px]"
-                    : idx === SERVICES_HIGHLIGHT_DATA.items.length - 1
+                    : idx === items.length - 1
                       ? "pt-[20px]"
                       : "py-[20px]"
                 }`}

@@ -1,12 +1,22 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import type { StaticImageData } from "next/image";
+import Image from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import HeroLeftContent from "./components/HeroLeftContent";
 import HeroBannerIllustration from "./components/HeroBannerIllustration";
 import { gsap, animateParallax } from "@/lib/animations/gsap";
 
+const DEFAULT_DM_HERO_PATHS = new Set<string>([
+  "/services/digital-marketing/hero/hero-banner.png",
+  "/services/digital-marketing/hero/hero_banner.svg",
+  "/seed-assets/services/digital-marketing/hero/hero_banner.svg",
+]);
+
 interface HeroSectionProps {
   data: {
+    badge?: string;
     title: {
       prefix: string;
       accent: string;
@@ -16,6 +26,10 @@ interface HeroSectionProps {
     cta: {
       label: string;
       href: string;
+    };
+    heroImage?: {
+      src: StaticImageData | string;
+      alt?: string;
     };
   };
 }
@@ -46,6 +60,15 @@ export const DigitalMarketingHero: React.FC<HeroSectionProps> = ({ data }) => {
     return () => ctx.revert();
   }, []);
 
+  const customHeroSrc =
+    data.heroImage?.src &&
+    !(
+      typeof data.heroImage.src === "string" &&
+      DEFAULT_DM_HERO_PATHS.has(data.heroImage.src.trim())
+    )
+      ? data.heroImage.src
+      : null;
+
   return (
     <section
       ref={sectionRef}
@@ -67,9 +90,36 @@ export const DigitalMarketingHero: React.FC<HeroSectionProps> = ({ data }) => {
             cta={data.cta}
           />
 
-          {/* Right Column: Hero Banner Vector Graphic with subtle scroll parallax */}
+          {/* Right Column: Hero Banner Vector Graphic or Custom Hero Image */}
           <div ref={visualRef} className="flex justify-center lg:justify-end w-full">
-            <HeroBannerIllustration />
+            {customHeroSrc ? (
+              <div className="relative w-full max-w-[634px] aspect-[634/590] rounded-2xl overflow-hidden shadow-lg">
+                {typeof customHeroSrc === "string" ? (
+                  <SafeMediaImage
+                    asset={{
+                      secureUrl: customHeroSrc,
+                      altText: data.heroImage?.alt || data.description,
+                    }}
+                    alt={data.heroImage?.alt || "Digital marketing showcase"}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 634px"
+                    className="object-cover"
+                    priority
+                  />
+                ) : (
+                  <Image
+                    src={customHeroSrc}
+                    alt={data.heroImage?.alt || "Digital marketing showcase"}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 634px"
+                    className="object-cover"
+                    priority
+                  />
+                )}
+              </div>
+            ) : (
+              <HeroBannerIllustration />
+            )}
           </div>
         </div>
       </div>

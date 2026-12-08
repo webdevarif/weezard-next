@@ -24,9 +24,9 @@ export const HeroMetadataBar = forwardRef<HTMLDivElement, HeroMetadataBarProps>(
         ref={ref}
         className="w-full rounded-[16px] bg-white/20 p-[24px] backdrop-blur-[107px]"
       >
-        <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-y-[12px] md:flex md:flex-nowrap md:items-center md:justify-between md:gap-0">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-y-[12px] md:flex md:flex-wrap md:items-center md:justify-between md:gap-y-4">
           {items.map((item, index) => (
-            <Fragment key={item.label}>
+            <Fragment key={`${item.label}-${index}`}>
               {index > 0 && (
                 <Separator
                   orientation="vertical"

@@ -24,7 +24,21 @@ import {
 } from "./components/HeroFloatingAssets";
 import { HeroHeadline } from "./components/HeroHeadline";
 
-export function PricingHeroSection() {
+export interface PricingHeroSectionProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  accentImage?: { src: string; alt?: string };
+  floatingImages?: { src: string; alt?: string }[];
+}
+
+export function PricingHeroSection({
+  badge,
+  title,
+  subtitle,
+  accentImage,
+  floatingImages,
+}: PricingHeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
@@ -107,7 +121,7 @@ export function PricingHeroSection() {
       </div>
 
       {/* Floating 3D Assets */}
-      <HeroFloatingAssets />
+      <HeroFloatingAssets floatingImages={floatingImages} />
 
       {/* Centered Hero Copy & CTA */}
       <div className="container relative z-10">
@@ -115,6 +129,10 @@ export function PricingHeroSection() {
           titleRef={titleRef}
           subtitleRef={subtitleRef}
           ctaWrapRef={ctaWrapRef}
+          badge={badge}
+          title={title}
+          subtitle={subtitle}
+          accentImage={accentImage}
         />
         <HeroFloatingAssetsMobile />
       </div>

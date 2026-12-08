@@ -13,6 +13,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { gsap, animateCardTilt } from "@/lib/animations/gsap";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import type { ApproachStep } from "../types";
 
 interface ApproachStepCardProps {
@@ -48,17 +49,33 @@ export function ApproachStepCard({ step }: ApproachStepCardProps) {
     </div>
   );
 
+  const isStringUrlIcon =
+    typeof step.icon === "string" &&
+    (step.icon.startsWith("https://") ||
+      step.icon.startsWith("http://") ||
+      step.icon.startsWith("/"));
+
   const connectorVisual = (
     <div className="relative h-[120px] w-full select-none">
       {/* Centered translucent step icon */}
       <div className="mx-auto flex h-[40px] w-[40px] items-center justify-center opacity-50 transition-opacity duration-300 group-hover:opacity-90">
-        <Image
-          src={step.icon}
-          alt={step.title}
-          width={40}
-          height={40}
-          className="h-[40px] w-[40px] object-contain"
-        />
+        {isStringUrlIcon ? (
+          <SafeMediaImage
+            asset={{ secureUrl: step.icon as string, altText: step.title }}
+            alt={step.title}
+            width={40}
+            height={40}
+            className="h-[40px] w-[40px] object-contain"
+          />
+        ) : typeof step.icon !== "string" ? (
+          <Image
+            src={step.icon}
+            alt={step.title}
+            width={40}
+            height={40}
+            className="h-[40px] w-[40px] object-contain"
+          />
+        ) : null}
       </div>
 
       {/* Curved dashed gradient arrow */}

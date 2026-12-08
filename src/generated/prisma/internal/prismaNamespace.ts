@@ -411,7 +411,10 @@ export const ModelName = {
   PortfolioItem: 'PortfolioItem',
   PortfolioMedia: 'PortfolioMedia',
   Testimonial: 'Testimonial',
-  Lead: 'Lead'
+  Lead: 'Lead',
+  NavigationMenu: 'NavigationMenu',
+  NavigationMenuItem: 'NavigationMenuItem',
+  SiteChromeConfig: 'SiteChromeConfig'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "session" | "account" | "verification" | "mediaAsset" | "pageTemplate" | "page" | "serviceTemplate" | "service" | "blogPost" | "pricingPlan" | "portfolioItem" | "portfolioMedia" | "testimonial" | "lead"
+    modelProps: "adminUser" | "session" | "account" | "verification" | "mediaAsset" | "pageTemplate" | "page" | "serviceTemplate" | "service" | "blogPost" | "pricingPlan" | "portfolioItem" | "portfolioMedia" | "testimonial" | "lead" | "navigationMenu" | "navigationMenuItem" | "siteChromeConfig"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1544,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    NavigationMenu: {
+      payload: Prisma.$NavigationMenuPayload<ExtArgs>
+      fields: Prisma.NavigationMenuFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NavigationMenuFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NavigationMenuFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>
+        }
+        findFirst: {
+          args: Prisma.NavigationMenuFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NavigationMenuFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>
+        }
+        findMany: {
+          args: Prisma.NavigationMenuFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>[]
+        }
+        create: {
+          args: Prisma.NavigationMenuCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>
+        }
+        createMany: {
+          args: Prisma.NavigationMenuCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NavigationMenuCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>[]
+        }
+        delete: {
+          args: Prisma.NavigationMenuDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>
+        }
+        update: {
+          args: Prisma.NavigationMenuUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>
+        }
+        deleteMany: {
+          args: Prisma.NavigationMenuDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NavigationMenuUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NavigationMenuUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>[]
+        }
+        upsert: {
+          args: Prisma.NavigationMenuUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuPayload>
+        }
+        aggregate: {
+          args: Prisma.NavigationMenuAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNavigationMenu>
+        }
+        groupBy: {
+          args: Prisma.NavigationMenuGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NavigationMenuGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NavigationMenuCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NavigationMenuCountAggregateOutputType> | number
+        }
+      }
+    }
+    NavigationMenuItem: {
+      payload: Prisma.$NavigationMenuItemPayload<ExtArgs>
+      fields: Prisma.NavigationMenuItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NavigationMenuItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NavigationMenuItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>
+        }
+        findFirst: {
+          args: Prisma.NavigationMenuItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NavigationMenuItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>
+        }
+        findMany: {
+          args: Prisma.NavigationMenuItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>[]
+        }
+        create: {
+          args: Prisma.NavigationMenuItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>
+        }
+        createMany: {
+          args: Prisma.NavigationMenuItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NavigationMenuItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>[]
+        }
+        delete: {
+          args: Prisma.NavigationMenuItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>
+        }
+        update: {
+          args: Prisma.NavigationMenuItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.NavigationMenuItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NavigationMenuItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NavigationMenuItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.NavigationMenuItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NavigationMenuItemPayload>
+        }
+        aggregate: {
+          args: Prisma.NavigationMenuItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNavigationMenuItem>
+        }
+        groupBy: {
+          args: Prisma.NavigationMenuItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NavigationMenuItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NavigationMenuItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NavigationMenuItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    SiteChromeConfig: {
+      payload: Prisma.$SiteChromeConfigPayload<ExtArgs>
+      fields: Prisma.SiteChromeConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SiteChromeConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SiteChromeConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.SiteChromeConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SiteChromeConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>
+        }
+        findMany: {
+          args: Prisma.SiteChromeConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>[]
+        }
+        create: {
+          args: Prisma.SiteChromeConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>
+        }
+        createMany: {
+          args: Prisma.SiteChromeConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SiteChromeConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.SiteChromeConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>
+        }
+        update: {
+          args: Prisma.SiteChromeConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.SiteChromeConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SiteChromeConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SiteChromeConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.SiteChromeConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteChromeConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.SiteChromeConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSiteChromeConfig>
+        }
+        groupBy: {
+          args: Prisma.SiteChromeConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SiteChromeConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SiteChromeConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SiteChromeConfigCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1850,6 +2075,68 @@ export const LeadScalarFieldEnum = {
 } as const
 
 export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
+
+
+export const NavigationMenuScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NavigationMenuScalarFieldEnum = (typeof NavigationMenuScalarFieldEnum)[keyof typeof NavigationMenuScalarFieldEnum]
+
+
+export const NavigationMenuItemScalarFieldEnum = {
+  id: 'id',
+  menuId: 'menuId',
+  parentId: 'parentId',
+  label: 'label',
+  actionType: 'actionType',
+  href: 'href',
+  openInNewTab: 'openInNewTab',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NavigationMenuItemScalarFieldEnum = (typeof NavigationMenuItemScalarFieldEnum)[keyof typeof NavigationMenuItemScalarFieldEnum]
+
+
+export const SiteChromeConfigScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  headerLogoId: 'headerLogoId',
+  headerLogoAlt: 'headerLogoAlt',
+  headerMenuId: 'headerMenuId',
+  headerCtaLabel: 'headerCtaLabel',
+  headerCtaAction: 'headerCtaAction',
+  headerCtaHref: 'headerCtaHref',
+  footerCol1Title: 'footerCol1Title',
+  footerCol1MenuId: 'footerCol1MenuId',
+  footerCol2Title: 'footerCol2Title',
+  footerCol2MenuId: 'footerCol2MenuId',
+  footerLegalMenuId: 'footerLegalMenuId',
+  footerProposalTitle: 'footerProposalTitle',
+  footerProposalPlaceholder: 'footerProposalPlaceholder',
+  footerProposalButtonLabel: 'footerProposalButtonLabel',
+  footerLetsTalkLabel: 'footerLetsTalkLabel',
+  footerLetsTalkHref: 'footerLetsTalkHref',
+  footerContactTitle: 'footerContactTitle',
+  footerAddress: 'footerAddress',
+  footerAddressUrl: 'footerAddressUrl',
+  footerEmail: 'footerEmail',
+  footerPhone: 'footerPhone',
+  footerWhatsappUrl: 'footerWhatsappUrl',
+  footerSocialLinks: 'footerSocialLinks',
+  footerCopyright: 'footerCopyright',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteChromeConfigScalarFieldEnum = (typeof SiteChromeConfigScalarFieldEnum)[keyof typeof SiteChromeConfigScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2232,6 +2519,9 @@ export type GlobalOmitConfig = {
   portfolioMedia?: Prisma.PortfolioMediaOmit
   testimonial?: Prisma.TestimonialOmit
   lead?: Prisma.LeadOmit
+  navigationMenu?: Prisma.NavigationMenuOmit
+  navigationMenuItem?: Prisma.NavigationMenuItemOmit
+  siteChromeConfig?: Prisma.SiteChromeConfigOmit
 }
 
 /* Types for Logging */

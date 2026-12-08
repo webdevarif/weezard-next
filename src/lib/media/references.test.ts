@@ -5,11 +5,13 @@ const {
   mockBlogPostCount,
   mockPortfolioItemCount,
   mockPortfolioMediaCount,
+  mockSiteChromeConfigCount,
 } = vi.hoisted(() => ({
   mockServiceCount: vi.fn(),
   mockBlogPostCount: vi.fn(),
   mockPortfolioItemCount: vi.fn(),
   mockPortfolioMediaCount: vi.fn(),
+  mockSiteChromeConfigCount: vi.fn(),
 }));
 
 vi.mock("@/lib/db/prisma", () => ({
@@ -18,6 +20,7 @@ vi.mock("@/lib/db/prisma", () => ({
     blogPost: { count: mockBlogPostCount },
     portfolioItem: { count: mockPortfolioItemCount },
     portfolioMedia: { count: mockPortfolioMediaCount },
+    siteChromeConfig: { count: mockSiteChromeConfigCount },
   },
 }));
 
@@ -29,13 +32,15 @@ describe("countMediaAssetReferences", () => {
     mockBlogPostCount.mockReset();
     mockPortfolioItemCount.mockReset();
     mockPortfolioMediaCount.mockReset();
+    mockSiteChromeConfigCount.mockReset();
   });
 
-  it("queries all four referencing CMS models and detects active usage (AC-6)", async () => {
+  it("queries all five referencing CMS models and detects active usage (AC-6)", async () => {
     mockServiceCount.mockResolvedValueOnce(1);
     mockBlogPostCount.mockResolvedValueOnce(2);
     mockPortfolioItemCount.mockResolvedValueOnce(0);
     mockPortfolioMediaCount.mockResolvedValueOnce(3);
+    mockSiteChromeConfigCount.mockResolvedValueOnce(1);
 
     const usage = await countMediaAssetReferences("asset-123");
     expect(usage).toEqual({
@@ -43,6 +48,7 @@ describe("countMediaAssetReferences", () => {
       blogPosts: 2,
       portfolioItems: 0,
       portfolioGallery: 3,
+      siteChromeHeaderLogos: 1,
     });
     expect(isMediaAssetInUse(usage)).toBe(true);
     expect(mockServiceCount).toHaveBeenCalledWith({
@@ -57,6 +63,9 @@ describe("countMediaAssetReferences", () => {
     expect(mockPortfolioMediaCount).toHaveBeenCalledWith({
       where: { mediaAssetId: "asset-123" },
     });
+    expect(mockSiteChromeConfigCount).toHaveBeenCalledWith({
+      where: { headerLogoId: "asset-123" },
+    });
   });
 
   it("returns false from isMediaAssetInUse when all counts are zero (AC-6)", async () => {
@@ -64,6 +73,7 @@ describe("countMediaAssetReferences", () => {
     mockBlogPostCount.mockResolvedValueOnce(0);
     mockPortfolioItemCount.mockResolvedValueOnce(0);
     mockPortfolioMediaCount.mockResolvedValueOnce(0);
+    mockSiteChromeConfigCount.mockResolvedValueOnce(0);
 
     const usage = await countMediaAssetReferences("unused-asset");
     expect(isMediaAssetInUse(usage)).toBe(false);

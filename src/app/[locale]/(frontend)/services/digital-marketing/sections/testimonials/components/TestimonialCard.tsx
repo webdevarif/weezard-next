@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { TestimonialItem } from "../data/testimonialsData";
 import { animateCardTilt } from "@/lib/animations/gsap";
 
@@ -69,13 +70,26 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ item }) => {
       {/* Author Profile */}
       <div className="flex items-center gap-[8px] lg:gap-[12px] lg:pt-8 mt-auto">
         <div className="relative w-[40px] h-[40px] lg:w-[50px] lg:h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#E8EDF5]">
-          <Image
-            src={item.author.avatar}
-            alt={item.author.name}
-            fill
-            sizes="50px"
-            className="object-cover object-center"
-          />
+          {typeof item.author.avatar === "string" ? (
+            <SafeMediaImage
+              asset={{
+                secureUrl: item.author.avatar,
+                altText: item.author.name,
+              }}
+              alt={item.author.name}
+              fill
+              sizes="50px"
+              className="object-cover object-center"
+            />
+          ) : (
+            <Image
+              src={item.author.avatar}
+              alt={item.author.name}
+              fill
+              sizes="50px"
+              className="object-cover object-center"
+            />
+          )}
         </div>
         <div className="flex flex-col gap-0.5 min-w-0">
           <span className="font-manrope font-bold text-[14px] leading-[20px] lg:text-[16px] lg:leading-[24px] text-[#092856] truncate">

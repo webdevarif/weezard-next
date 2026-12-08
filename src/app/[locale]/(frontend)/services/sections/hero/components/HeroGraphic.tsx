@@ -19,8 +19,17 @@ import IconWebImg from "../assets/icon-web.webp";
 import IconSeoImg from "../assets/icon-seo.webp";
 import IconDesignImg from "../assets/icon-design.webp";
 import IconDevImg from "../assets/icon-dev.webp";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
-export const HeroGraphic: React.FC = () => {
+export interface ServicesHeroGraphicProps {
+  heroImage?: { src: string; alt?: string };
+  floatingIcons?: { src: string; alt?: string }[];
+}
+
+export const HeroGraphic: React.FC<ServicesHeroGraphicProps> = ({
+  heroImage,
+  floatingIcons,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const iconWebRef = useRef<HTMLDivElement>(null);
   const iconSeoRef = useRef<HTMLDivElement>(null);
@@ -93,14 +102,28 @@ export const HeroGraphic: React.FC = () => {
 
         {/* Man Portrait (68297:36896) — flush to bottom with smooth transparent fade */}
         <div className="absolute -left-[3.39%] bottom-0 w-[98.61%] h-[84.74%] z-[1] pointer-events-none [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)]">
-          <Image
-            src={HeroManImg}
-            alt="Designed to Grow Your Business"
-            fill
-            priority
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 500px, 640px"
-            className="object-contain object-bottom"
-          />
+          {heroImage?.src ? (
+            <SafeMediaImage
+              asset={{
+                secureUrl: heroImage.src,
+                altText: heroImage.alt || "Designed to Grow Your Business",
+              }}
+              alt={heroImage.alt || "Designed to Grow Your Business"}
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 500px, 640px"
+              className="object-contain object-bottom"
+            />
+          ) : (
+            <Image
+              src={HeroManImg}
+              alt="Designed to Grow Your Business"
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 500px, 640px"
+              className="object-contain object-bottom"
+            />
+          )}
         </div>
 
         {/* Floating 3D Icon 1: Web Design Window (68297:36897) */}
@@ -108,7 +131,16 @@ export const HeroGraphic: React.FC = () => {
           ref={iconWebRef}
           className="absolute -left-[5.39%] top-[16.78%] w-[26.04%] aspect-square z-[2] pointer-events-none"
         >
-          <Image src={IconWebImg} alt="" fill className="object-contain" />
+          {floatingIcons?.[3]?.src ? (
+            <SafeMediaImage
+              asset={{ secureUrl: floatingIcons[3].src, altText: floatingIcons[3].alt || "" }}
+              alt={floatingIcons[3].alt || ""}
+              fill
+              className="object-contain"
+            />
+          ) : (
+            <Image src={IconWebImg} alt="" fill className="object-contain" />
+          )}
         </div>
 
         {/* Floating 3D Icon 2: SEO Rocket (68297:36898) */}
@@ -116,7 +148,16 @@ export const HeroGraphic: React.FC = () => {
           ref={iconSeoRef}
           className="absolute left-[49%] top-[1.94%] w-[16.5%] aspect-square z-[2] pointer-events-none"
         >
-          <Image src={IconSeoImg} alt="" fill className="object-contain" />
+          {floatingIcons?.[2]?.src ? (
+            <SafeMediaImage
+              asset={{ secureUrl: floatingIcons[2].src, altText: floatingIcons[2].alt || "" }}
+              alt={floatingIcons[2].alt || ""}
+              fill
+              className="object-contain"
+            />
+          ) : (
+            <Image src={IconSeoImg} alt="" fill className="object-contain" />
+          )}
         </div>
 
         {/* Floating 3D Icon 3: Pen Tool Nib (68297:36899) */}
@@ -124,7 +165,16 @@ export const HeroGraphic: React.FC = () => {
           ref={iconDesignRef}
           className="absolute left-[77.04%] top-[17.48%] w-[16.64%] aspect-square z-[2] pointer-events-none"
         >
-          <Image src={IconDesignImg} alt="" fill className="object-contain" />
+          {floatingIcons?.[0]?.src ? (
+            <SafeMediaImage
+              asset={{ secureUrl: floatingIcons[0].src, altText: floatingIcons[0].alt || "" }}
+              alt={floatingIcons[0].alt || ""}
+              fill
+              className="object-contain"
+            />
+          ) : (
+            <Image src={IconDesignImg} alt="" fill className="object-contain" />
+          )}
         </div>
 
         {/* Floating 3D Icon 4: Code & Mobile Dev (68297:36900) */}
@@ -132,7 +182,16 @@ export const HeroGraphic: React.FC = () => {
           ref={iconDevRef}
           className="absolute left-[80.89%] top-[36.06%] w-[24.96%] aspect-square z-[2] pointer-events-none"
         >
-          <Image src={IconDevImg} alt="" fill className="object-contain" />
+          {floatingIcons?.[1]?.src ? (
+            <SafeMediaImage
+              asset={{ secureUrl: floatingIcons[1].src, altText: floatingIcons[1].alt || "" }}
+              alt={floatingIcons[1].alt || ""}
+              fill
+              className="object-contain"
+            />
+          ) : (
+            <Image src={IconDevImg} alt="" fill className="object-contain" />
+          )}
         </div>
       </div>
     </motion.div>

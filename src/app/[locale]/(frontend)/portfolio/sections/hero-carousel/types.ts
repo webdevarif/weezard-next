@@ -18,8 +18,8 @@ export interface FeaturedSlide {
   category: string;
   /** Lead designer or creator attribution */
   author: string;
-  /** Optimized static image asset */
-  image: StaticImageData;
+  /** Optimized static image asset, CMS URL, or null when no thumbnail is set */
+  image: StaticImageData | string | null;
 }
 
 export interface CarouselNavButtonProps {

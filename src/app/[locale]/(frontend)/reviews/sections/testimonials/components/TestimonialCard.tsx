@@ -10,10 +10,24 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { cn } from "@/lib/utils";
 import { animateCardTilt } from "@/lib/animations/gsap";
 import { ReviewItem } from "../types";
 import { StarRating } from "./StarRating";
+
+/**
+ * Extracts up to two uppercase initials from a reviewer name for avatar fallback.
+ */
+function getInitials(name: string): string {
+  const parts = name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 export interface TestimonialCardProps {
   /** Review record to display. */
@@ -56,14 +70,31 @@ export function TestimonialCard({ review }: TestimonialCardProps) {
 
       {/* Reviewer Avatar + Name + Role */}
       <div className="flex items-center gap-[8px]">
-        <div className="relative w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#F2F4F9]">
-          <Image
-            src={review.avatar}
-            alt={review.name}
-            fill
-            sizes="50px"
-            className="object-cover"
-          />
+        <div className="relative w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] rounded-full overflow-hidden flex-shrink-0 bg-[#EEF2F9]">
+          {typeof review.avatar === "string" && review.avatar.trim().length > 0 ? (
+            <SafeMediaImage
+              asset={{ secureUrl: review.avatar, altText: review.name }}
+              alt={review.name}
+              fill
+              sizes="50px"
+              className="object-cover"
+            />
+          ) : review.avatar && typeof review.avatar === "object" ? (
+            <Image
+              src={review.avatar}
+              alt={review.name}
+              fill
+              sizes="50px"
+              className="object-cover"
+            />
+          ) : (
+            <div
+              className="w-full h-full flex items-center justify-center bg-[#EEF2F9] text-navy font-dm-sans font-semibold text-[15px] sm:text-[17px] select-none"
+              aria-label={review.name}
+            >
+              {getInitials(review.name)}
+            </div>
+          )}
         </div>
         <div className="flex flex-col gap-[4px] min-w-0">
           <h3 className="font-manrope font-bold text-[14px] leading-[20px] sm:text-[16px] sm:leading-[24px] text-navy truncate">

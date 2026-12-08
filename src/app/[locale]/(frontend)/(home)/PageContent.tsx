@@ -1,7 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { staggerContainer, fadeInUp } from '@/lib/animations';
 import React from 'react';
 import Pricing from "../../components/sections/Pricing";
 import Faq from "../../components/sections/Faq";
@@ -13,11 +11,37 @@ import TestimonialsSection from "./sections/testimonials";
 import ResultsNumber from "./sections/results-number";
 import CtaVision from "./sections/cta-vision";
 import Portfolio from "./sections/portfolio";
+import {
+  adaptFaqData,
+  adaptHomeSections,
+  adaptPricingPlans,
+} from "@/lib/cms/page-adapters";
+import type { PublicBlogPostResult } from "@/lib/cms/public-readers";
+import type {
+  SeedPortfolioItem,
+  SeedPricingPlan,
+  SeedTestimonial,
+} from "@/lib/seed-data";
+
+export interface HomePageContentProps {
+  sections?: Record<string, unknown>;
+  blogPosts?: PublicBlogPostResult[];
+  pricingPlans?: SeedPricingPlan[];
+  portfolioItems?: SeedPortfolioItem[];
+  testimonials?: SeedTestimonial[];
+}
 
 /**
  * Home Page Content
  */
-export function PageContent() {
+export function PageContent({
+  sections,
+  blogPosts,
+  pricingPlans,
+  portfolioItems,
+  testimonials,
+}: HomePageContentProps) {
+  const cms = adaptHomeSections(sections);
   const data = {
     
     pricing: {
@@ -287,9 +311,34 @@ export function PageContent() {
 
   }
 
+  const pricingData = adaptPricingPlans(
+    pricingPlans,
+    data.pricing,
+    cms?.pricing
+      ? {
+          caption: data.pricing.header.caption,
+          title: cms.pricing.title,
+          content: cms.pricing.subtitle ?? data.pricing.header.content,
+        }
+      : undefined,
+    cms?.pricing.tiers
+  );
+
+  const faqData = adaptFaqData(cms?.faqs, data.faqs);
+
   return (
     <>
-        <HeroBanner />
+        <HeroBanner
+          badge={cms?.hero.badge}
+          headline={cms?.hero.headline}
+          highlightedWord={cms?.hero.highlightedWord}
+          subheadline={cms?.hero.subheadline}
+          primaryCta={cms?.hero.primaryCta}
+          secondaryCta={cms?.hero.secondaryCta}
+          heroImage={cms?.hero.heroImage}
+          badges={cms?.hero.badges}
+          floatingMetrics={cms?.hero.floatingMetrics}
+        />
         <div className="relative overflow-x-clip">
             {/* Mobile ambient cyan glow (Figma 64681:6058 "Ellipse 105") extending from hero seam into Core Services */}
             <div className="block md:hidden absolute -top-[43px] -end-[113px] w-[230px] h-[230px] rounded-full bg-[#86DDF1] blur-[200px] pointer-events-none -z-[1]" />
@@ -297,16 +346,56 @@ export function PageContent() {
             <div className="block md:hidden absolute bottom-[913px] -start-[56px] w-[230px] h-[230px] rounded-full bg-[#903DD1] blur-[200px] pointer-events-none -z-[1]" />
             {/* Mobile ambient yellow glow (Figma 64684:6061 "Ellipse 105") behind Digital Marketing card */}
             <div className="block md:hidden absolute bottom-[220px] -end-[126px] w-[230px] h-[230px] rounded-full bg-[#EAD53F] blur-[200px] pointer-events-none -z-[1]" />
-            <CoreServices />
+            <CoreServices
+              title={cms?.coreServices.title}
+              subtitle={cms?.coreServices.subtitle}
+              items={cms?.coreServices.items}
+            />
         </div>
-        <ResultsNumber />
-        <Portfolio />
-        <Pricing data={data.pricing}/>
-        <TestimonialsSection />
-        <WorkProcess />
-        <BlogSection />
-        <CtaVision primaryButton={{ label: "Book a Free Consultation", href: "/contact-us" }}/>
-        <Faq data={data.faqs}/>
+        <ResultsNumber
+          badge={cms?.results.badge}
+          title={cms?.results.title}
+          description={cms?.results.description}
+          bannerImage={cms?.results.bannerImage}
+          metrics={cms?.results.metrics}
+        />
+        <Portfolio
+          title={cms?.portfolio.title}
+          subtitle={cms?.portfolio.subtitle}
+          cta={cms?.portfolio.cta}
+          banners={cms?.portfolio.banners}
+          portfolioItems={portfolioItems}
+        />
+        <Pricing data={pricingData}/>
+        <TestimonialsSection
+          title={cms?.testimonials.title}
+          subtitle={cms?.testimonials.subtitle}
+          cta={cms?.testimonials.cta}
+          testimonials={testimonials}
+        />
+        <WorkProcess
+          title={cms?.workProcess.title}
+          subtitle={cms?.workProcess.subtitle}
+          steps={cms?.workProcess.steps}
+        />
+        <BlogSection
+          title={cms?.blogs.title}
+          subtitle={cms?.blogs.subtitle}
+          cta={cms?.blogs.cta}
+          teaserSlugs={cms?.blogs.teaserSlugs}
+          posts={blogPosts}
+        />
+        <CtaVision
+          title={cms?.ctaVision.title}
+          description={cms?.ctaVision.description}
+          primaryButton={
+            cms?.ctaVision.cta ?? {
+              label: "Book a Free Consultation",
+              href: "/contact-us",
+            }
+          }
+        />
+        <Faq data={faqData}/>
     </>
   );
 }

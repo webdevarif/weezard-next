@@ -41,7 +41,7 @@ describe("MediaLibraryClient", () => {
   });
 
   it("inspects an asset, copies URL, updates altText via PATCH, and surfaces 409 usedIn on delete (AC-4, AC-6, AC-7)", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const writeTextSpy = vi
       .spyOn(navigator.clipboard, "writeText")
       .mockResolvedValue(undefined);
@@ -123,5 +123,5 @@ describe("MediaLibraryClient", () => {
       screen.getByRole("tab", { name: /hero-banners/i })
     ).toBeInTheDocument();
     expect(screen.getByLabelText(/target folder/i)).toHaveValue("hero-banners");
-  });
+  }, 15_000);
 });

@@ -10,7 +10,7 @@ export interface OfficeLocation {
   address: string;
   phone: string;
   phoneHref: string;
-  flagImage?: StaticImageData;
+  flagImage?: StaticImageData | string;
   flagVariant?: "bangladesh";
   /** Desktop coordinates (% relative to the 1320x661 map container) */
   position: {

@@ -9,13 +9,24 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import MainCardImg from "../../../assets/hero/image-2.png";
 import SideMockupImg from "../../../assets/hero/image.png";
 import HeroAwardsBadge from "./HeroAwardsBadge";
 
-export const HeroCardMockup: React.FC = () => {
+export interface HeroCardMockupProps {
+  heroImage?: StaticImageData | string;
+  heroImageAlt?: string;
+  badges?: Array<{ src: StaticImageData | string; alt?: string }>;
+}
+
+export const HeroCardMockup: React.FC<HeroCardMockupProps> = ({
+  heroImage = MainCardImg,
+  heroImageAlt = "All-In-One Web Design Packages Showcase",
+  badges,
+}) => {
   return (
     <div className="relative w-full mx-auto select-none">
       {/* Secondary Tilted Mockup (Behind main card, desktop only) */}
@@ -41,15 +52,26 @@ export const HeroCardMockup: React.FC = () => {
         className="relative z-10 w-full select-none"
       >
         {/* 10+ Award Recognition Badge placed BEHIND the main card, centered, tucked under bottom border */}
-        <HeroAwardsBadge />
+        <HeroAwardsBadge badges={badges} />
 
         {/* Main Card Image (z-10 in front of the badge top edge) */}
-        <Image
-          src={MainCardImg}
-          alt="All-In-One Web Design Packages Showcase"
-          priority
-          className="relative z-10 w-full h-auto select-none pointer-events-none"
-        />
+        {typeof heroImage === "string" ? (
+          <SafeMediaImage
+            asset={{ secureUrl: heroImage, altText: heroImageAlt }}
+            alt={heroImageAlt}
+            width={620}
+            height={480}
+            priority
+            className="relative z-10 w-full h-auto select-none pointer-events-none"
+          />
+        ) : (
+          <Image
+            src={heroImage}
+            alt={heroImageAlt}
+            priority
+            className="relative z-10 w-full h-auto select-none pointer-events-none"
+          />
+        )}
       </motion.div>
     </div>
   );

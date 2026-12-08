@@ -11,6 +11,7 @@
 "use client";
 
 import React, { useState } from "react";
+import type { StaticImageData } from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { SliderArrowButton } from "@/app/[locale]/components/ui/slider-arrow-button";
 import { PillButton } from "@/app/[locale]/components/ui/pill-button";
@@ -24,7 +25,7 @@ export interface TestimonialItem {
   clientRole: string;
   quote: string;
   rating: number;
-  image: string;
+  image: StaticImageData | string;
 }
 
 export interface TestimonialsProps {
@@ -44,6 +45,7 @@ export interface TestimonialsProps {
 export const TestimonialsSection: React.FC<TestimonialsProps> = ({ data }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const activeItem = data.items[currentIndex] || data.items[0];
+  if (!activeItem) return null;
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? data.items.length - 1 : prev - 1));

@@ -17,6 +17,7 @@ import WorldMapImage from "./assets/world-map.webp";
 import PortugalFlag from "./assets/portugal-flag.png";
 import { LocationPinCard } from "./components/LocationPinCard";
 import { OfficeLocation } from "./types";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 const OFFICE_LOCATIONS: OfficeLocation[] = [
   {
@@ -45,15 +46,41 @@ const OFFICE_LOCATIONS: OfficeLocation[] = [
   },
 ];
 
+export interface GlobalReachSectionProps {
+  title?: string;
+  description?: string;
+  mapImage?: { src: string; alt?: string };
+  locations?: { country: string; city?: string; flag?: string }[];
+}
+
 /**
  * Serving Businesses Worldwide Section
  */
-export default function GlobalReachSection() {
+export default function GlobalReachSection({
+  title = "Serving Businesses Worldwide",
+  description = "We proudly serve small businesses and startups in the UK and around the globe. Whether you’re a local entrepreneur or a remote agency, Weezard offers professional digital services that meet your needs. Let us help you scale, no matter your location.",
+  mapImage,
+  locations,
+}: GlobalReachSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const [activeLocationId, setActiveLocationId] = useState<string | null>(null);
+
+  const resolvedLocations: OfficeLocation[] =
+    locations && locations.length > 0
+      ? locations.map((loc, idx) => {
+          const fallback = OFFICE_LOCATIONS[idx % OFFICE_LOCATIONS.length];
+          return {
+            ...fallback,
+            id: `${loc.country.toLowerCase()}-${idx}`,
+            country: loc.country,
+            address: loc.city || fallback.address,
+            flagImage: loc.flag || fallback.flagImage,
+          };
+        })
+      : OFFICE_LOCATIONS;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -100,12 +127,12 @@ export default function GlobalReachSection() {
             ref={titleRef}
             className="text-[32px] sm:text-[38px] lg:text-[45px] font-bold font-dm-sans leading-[45px] lg:leading-[1.2] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy"
           >
-            Serving Businesses Worldwide
+            {title}
           </h2>
           {/* Mobile 3-line expandable copy matching Figma 65070:4569 */}
           <div className="md:hidden">
             <ExpandableParagraph
-              text="We proudly serve small businesses and startups in the UK and around the globe. Whether you’re a local entrepreneur or a remote agency, Weezard offers professional digital services that meet your needs. Let us help you scale, no matter your location."
+              text={description}
               lines={3}
               variant="blue"
               align="center"
@@ -118,26 +145,36 @@ export default function GlobalReachSection() {
             ref={descRef}
             className="hidden md:block text-[17px] lg:text-[18px] font-normal font-manrope leading-[1.5] text-secondary"
           >
-            We proudly serve small businesses and startups in the UK and around
-            the globe. Whether you’re a local entrepreneur or a remote agency,
-            Weezard offers professional digital services that meet your needs.
-            Let us help you scale, no matter your location.
+            {description}
           </p>
         </div>
 
         {/* Dotted World Map + Floating Location Pins (all viewports) */}
         <div ref={mapRef} className="relative mx-auto max-w-[1320px]">
-          <Image
-            src={WorldMapImage}
-            alt="Global map highlighting Weezard service hubs"
-            width={2640}
-            height={1322}
-            className="w-full h-auto opacity-65 select-none pointer-events-none"
-          />
+          {mapImage?.src ? (
+            <SafeMediaImage
+              asset={{
+                secureUrl: mapImage.src,
+                altText: mapImage.alt || "Global map highlighting Weezard service hubs",
+              }}
+              alt={mapImage.alt || "Global map highlighting Weezard service hubs"}
+              width={2640}
+              height={1322}
+              className="w-full h-auto opacity-65 select-none pointer-events-none"
+            />
+          ) : (
+            <Image
+              src={WorldMapImage}
+              alt="Global map highlighting Weezard service hubs"
+              width={2640}
+              height={1322}
+              className="w-full h-auto opacity-65 select-none pointer-events-none"
+            />
+          )}
 
           {/* Floating pin cards positioned directly on map across mobile & desktop */}
           <div>
-            {OFFICE_LOCATIONS.map((location) => (
+            {resolvedLocations.map((location) => (
               <LocationPinCard
                 key={location.id}
                 location={location}

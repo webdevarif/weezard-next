@@ -12,14 +12,20 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
-export const WhyChooseUsHeader: React.FC = () => {
+export interface WhyChooseUsHeaderProps {
+  title?: string;
+}
+
+export const WhyChooseUsHeader: React.FC<WhyChooseUsHeaderProps> = ({
+  title = "Why Choose Our Web Design Packages?",
+}) => {
   return (
     <div className="space-y-3.5 mb-6 sm:mb-7">
       <motion.h2
         variants={fadeInUp}
         className="text-[32px] sm:text-[38px] lg:text-[42px] font-bold font-dm-sans text-[#092856] leading-[1.18] -tracking-[0.02em]"
       >
-        Why Choose Our Web Design Packages?
+        {title}
       </motion.h2>
 
       <motion.div variants={fadeInUp}>

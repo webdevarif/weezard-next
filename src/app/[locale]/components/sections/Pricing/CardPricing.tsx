@@ -13,11 +13,33 @@ import { gsap, animateCardTilt } from '@/lib/animations/gsap';
  * Renders individual pricing tier cards (Starter, Growth, Scale) with subtle 3D tilt hover.
  * Matches exact Figma mobile (430px) and desktop specifications.
  */
-const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
+const CardPricing = ({
+  data,
+  billingPeriod = "monthly",
+}: {
+  data: PricingCardDataProps;
+  billingPeriod?: "monthly" | "yearly";
+}) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const isGrowth = Boolean(data.isFeatured || data.title?.toLowerCase() === 'growth');
-  const isScale = data.title?.toLowerCase() === 'scale';
-  const buttonLabel = data.actionButton?.label || (isGrowth ? 'Get Growth Package' : isScale ? 'Claim This Package' : 'Talk to us');
+  const variantKey = (data.slug || data.title || "").trim().toLowerCase();
+  const isStarter = variantKey === "starter";
+  const isGrowth =
+    data.isFeatured !== undefined
+      ? data.isFeatured
+      : variantKey === "growth";
+  const isScale = variantKey === "scale";
+  const showStartingLabel = data.isStartingPrice !== false;
+
+  const useYearly = billingPeriod === "yearly" && Boolean(data.yearlyPrice);
+  const displayedPrice = useYearly ? data.yearlyPrice : data.price;
+  const displayedBillingLabel = useYearly
+    ? data.yearlyBillingLabel ?? "/year"
+    : data.billingLabel;
+  const badgeText = data.badge?.trim() ?? "";
+
+  const buttonLabel =
+    data.actionButton?.label ||
+    (isGrowth ? "Get Growth Package" : isScale ? "Claim This Package" : "Talk to us");
 
   useEffect(() => {
     if (!cardRef.current) return;
@@ -55,7 +77,7 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
         {/* CARD HEADER */}
         <div className='flex items-center gap-[16px] sm:gap-[20px]'>
             <span className='shrink-0 w-[54px] h-[54px] flex items-center justify-center'>
-                {data.title?.toLowerCase() === 'starter' ? (
+                {isStarter ? (
                     /* Starter Card: 4-Point Star Icon */
                     <svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect x="0.888455" y="0.888455" width="51.5556" height="51.5556" rx="25.7778" stroke="#0F9BFB" strokeOpacity="0.1" strokeWidth="1.77778"/>
@@ -117,11 +139,27 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
                     </svg>
                 )}
             </span>
-            <div className='space-y-[6px] min-w-0'>
-                {data.title && (
-                  <h5 className='text-[18px] lg:text-[20px] leading-[27px] tracking-[0.01em] font-bold text-white font-dm-sans'>
-                    {data.title}
-                  </h5>
+            <div className='space-y-[6px] min-w-0 flex-1'>
+                {(data.title || badgeText) && (
+                  <div className='flex flex-wrap items-center gap-[8px]'>
+                    {data.title && (
+                      <h5 className='text-[18px] lg:text-[20px] leading-[27px] tracking-[0.01em] font-bold text-white font-dm-sans'>
+                        {data.title}
+                      </h5>
+                    )}
+                    {badgeText && (
+                      <span
+                        className={cn(
+                          'inline-flex items-center rounded-full px-[10px] py-[2px] text-[11px] font-bold uppercase tracking-[0.04em] font-manrope shrink-0',
+                          isGrowth
+                            ? 'bg-yellow text-navy'
+                            : 'bg-white/15 text-white border border-white/20'
+                        )}
+                      >
+                        {badgeText}
+                      </span>
+                    )}
+                  </div>
                 )}
                 {data.info && (
                   <p className={cn("text-[13px] sm:text-[14px] leading-[1.5]", isGrowth ? "text-white/85" : "text-navy-foreground/80")}>
@@ -133,19 +171,29 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
         
         {/* CARD PRICE */}
         <div className={cn(
-          'rounded-[16px] py-[16px] px-[20px] sm:py-[20px] flex items-center gap-[8px]',
+          'rounded-[16px] py-[16px] px-[20px] sm:py-[20px] flex items-baseline flex-wrap gap-x-[8px] gap-y-[4px]',
           isGrowth ? 'bg-yellow text-navy shadow-sm' : 'bg-[#092856]'
         )}>
-            <span className={cn('text-[13px] sm:text-[14px] font-medium shrink-0', isGrowth ? 'text-navy/90' : 'text-white/80')}>
-              Starts at/
-            </span>
-            {data.price && (
+            {showStartingLabel && (
+              <span className={cn('text-[13px] sm:text-[14px] font-medium shrink-0 self-center', isGrowth ? 'text-navy/90' : 'text-white/80')}>
+                Starts at/
+              </span>
+            )}
+            {displayedPrice && (
               <strong className={cn(
                 'text-[30px] sm:text-[36px] lg:text-[44px] font-dm-sans leading-[1] font-bold tracking-tight',
                 isGrowth ? 'text-navy' : 'text-white'
               )}>
-                {data.price}
+                {displayedPrice}
               </strong>
+            )}
+            {displayedBillingLabel?.trim() && (
+              <span className={cn(
+                'text-[13px] sm:text-[14px] font-medium shrink-0',
+                isGrowth ? 'text-navy/85' : 'text-white/75'
+              )}>
+                {displayedBillingLabel.trim()}
+              </span>
             )}
         </div>
 

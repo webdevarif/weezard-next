@@ -32,7 +32,7 @@ function collectFilesRecursive(dirPath: string): string[] {
 }
 
 /**
- * Seeds MediaAsset rows for all local files in public/seed-assets/ and referenced public/services/ assets.
+ * Seeds MediaAsset rows for all local files in public/seed-assets/.
  * Matches existing records by `url` or `publicId` so Cloudinary sync updates stay idempotent.
  */
 export async function seedMediaAssets(
@@ -40,12 +40,8 @@ export async function seedMediaAssets(
 ): Promise<{ result: SeederResult; mediaByUrl: Map<string, string> }> {
   const publicRoot = path.resolve(process.cwd(), "public");
   const seedAssetsDir = path.join(publicRoot, "seed-assets");
-  const serviceAssetsDir = path.join(publicRoot, "services");
 
-  const files = [
-    ...collectFilesRecursive(seedAssetsDir),
-    ...collectFilesRecursive(serviceAssetsDir),
-  ].sort();
+  const files = collectFilesRecursive(seedAssetsDir).sort();
 
   const existing = await prisma.mediaAsset.findMany({
     select: { id: true, url: true, publicId: true },

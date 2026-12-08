@@ -24,9 +24,9 @@ export const ProjectMetadataTable = forwardRef<
   return (
     <table ref={ref} className="w-full border-collapse">
       <tbody>
-        {items.map((item) => (
+        {items.map((item, index) => (
           <tr
-            key={item.label}
+            key={`${item.label}-${index}`}
             data-overview-row=""
             className="border-t border-solid border-[#E8EBEE]"
           >

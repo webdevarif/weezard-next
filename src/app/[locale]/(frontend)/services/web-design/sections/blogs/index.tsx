@@ -2,22 +2,20 @@
 
 import React, { useEffect, useRef } from "react";
 import { gsap } from "@/lib/animations/gsap";
-import { BLOG_POSTS } from "./data";
+import { BLOG_POSTS, type BlogItem } from "./data";
 import BlogHeader from "./components/BlogHeader";
 import BlogCard from "./components/BlogCard";
 import BlogMobileSlider from "./components/BlogMobileSlider";
 
-/**
- * BlogSection Component for Services / Web Design Page
- * 
- * "Dive into Our Resources for Greater Insights"
- * Features:
- * - Header with bold headline and contextual narrative
- * - Desktop: 3-Card asymmetric layout matching Figma
- * - Mobile: Interactive touch-enabled card slider with dots
- */
+export interface BlogSectionProps {
+  data?: {
+    title?: string;
+    items?: BlogItem[];
+  };
+}
 
-export const BlogSection: React.FC = () => {
+export const BlogSection: React.FC<BlogSectionProps> = ({ data }) => {
+  const items = data?.items && data.items.length > 0 ? data.items : BLOG_POSTS;
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -50,21 +48,21 @@ export const BlogSection: React.FC = () => {
     <section ref={sectionRef} className="py-14 md:py-24 lg:py-28 bg-white relative">
       <div className="container mx-auto px-4 max-w-[1320px]">
         {/* Section Header */}
-        <BlogHeader />
+        <BlogHeader title={data?.title} />
 
         {/* Desktop 3-Card Grid */}
         <div
           ref={gridRef}
           className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-6 lg:gap-8"
         >
-          {BLOG_POSTS.map((blog) => (
+          {items.map((blog) => (
             <BlogCard key={blog.id} blog={blog} />
           ))}
         </div>
 
         {/* Mobile Responsive Touch Slider */}
         <div className="block lg:hidden">
-          <BlogMobileSlider />
+          <BlogMobileSlider items={items} />
         </div>
       </div>
     </section>

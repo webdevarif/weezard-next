@@ -18,10 +18,20 @@ import TestimonialsSection from "./sections/testimonials";
 import CtaBannerSection from "./sections/cta-banner";
 import WebDevFaqSection from "./sections/faq";
 import { webDevelopmentData } from "./content";
+import { adaptWebDevelopmentSections } from "@/lib/cms/service-adapters";
 
-export function PageContent() {
-  // Centralized dynamic data source from content.ts
-  const data = webDevelopmentData;
+export interface WebDevelopmentPageContentProps {
+  sections?: Record<string, unknown>;
+  heroImageUrl?: string | null;
+}
+
+export function PageContent({
+  sections,
+  heroImageUrl,
+}: WebDevelopmentPageContentProps = {}) {
+  // Use validated CMS sections when provided, falling back to static content.ts
+  const data =
+    adaptWebDevelopmentSections(sections, heroImageUrl) ?? webDevelopmentData;
 
   return (
     <main className="w-full min-h-screen bg-white">

@@ -18,7 +18,21 @@ import { staggerContainer } from "@/lib/animations/framer";
 import { HeroContent } from "./components/HeroContent";
 import { HeroGraphic } from "./components/HeroGraphic";
 
-export const HeroSection: React.FC = () => {
+export interface ServicesHeroSectionProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  heroImage?: { src: string; alt?: string };
+  floatingIcons?: { src: string; alt?: string }[];
+}
+
+export const HeroSection: React.FC<ServicesHeroSectionProps> = ({
+  badge,
+  title,
+  subtitle,
+  heroImage,
+  floatingIcons,
+}) => {
   return (
     <motion.section
       className="relative z-0 overflow-hidden pt-[40px] pb-[50px] sm:pt-[65px] sm:pb-[75px] lg:pt-[79px] lg:pb-0 lg:min-h-[800px] lg:flex lg:items-end bg-[linear-gradient(180deg,_#FFFFFF_0%,_#F5F7FA_100%)]"
@@ -59,12 +73,12 @@ export const HeroSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-y-[32px] sm:gap-y-[40px] lg:gap-x-[36px]">
           {/* Left Column: Heading, Subtitle, Button (expanded width for crisp 2-line title) */}
           <div className="w-full lg:w-[560px] min-[1220px]:w-[650px] shrink-0 lg:self-center lg:pb-[73px]">
-            <HeroContent />
+            <HeroContent badge={badge} title={title} subtitle={subtitle} />
           </div>
 
           {/* Right Column: Hero Graphic (649px wide, flush to bottom of 800px hero matching Figma 68297:36896) */}
           <div className="w-full lg:w-[520px] min-[1220px]:w-[649px] shrink-0 lg:self-end">
-            <HeroGraphic />
+            <HeroGraphic heroImage={heroImage} floatingIcons={floatingIcons} />
           </div>
         </div>
       </div>

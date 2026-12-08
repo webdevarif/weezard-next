@@ -11,10 +11,17 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import ArcImg from "../../../assets/hero/hero-arc.png";
 
-export const HeroBackgroundDecor: React.FC = () => {
+export interface HeroBackgroundDecorProps {
+  arcImage?: StaticImageData | string;
+}
+
+export const HeroBackgroundDecor: React.FC<HeroBackgroundDecorProps> = ({
+  arcImage = ArcImg,
+}) => {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
       {/* Top-left soft ambient light glow (from Figma SVG paint1_linear) */}
@@ -25,14 +32,25 @@ export const HeroBackgroundDecor: React.FC = () => {
 
       {/* Decorative Curved Arc from Figma - positioned at right bottom behind right section on desktop only */}
       <div className="hidden lg:block absolute right-0 bottom-0 w-[60vw] min-w-[700px] max-w-[1021px] aspect-[1021/468] opacity-90 pointer-events-none select-none">
-        <Image
-          src={ArcImg}
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1024px) 700px, 1021px"
-          className="object-contain object-right-bottom select-none pointer-events-none"
-        />
+        {typeof arcImage === "string" ? (
+          <SafeMediaImage
+            asset={{ secureUrl: arcImage, altText: "" }}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 700px, 1021px"
+            className="object-contain object-right-bottom select-none pointer-events-none"
+          />
+        ) : (
+          <Image
+            src={arcImage}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 700px, 1021px"
+            className="object-contain object-right-bottom select-none pointer-events-none"
+          />
+        )}
       </div>
     </div>
   );

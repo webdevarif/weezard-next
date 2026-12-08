@@ -25,8 +25,9 @@ export default function SingleBlogHero({
   title = "What Does PPC Stand For In Marketing? How To Do PPC?",
   date = "Jul 27, 2025",
   author = "Nahian Mussarat Isha",
-  commentsCount = "3 Comments",
+  commentsCount,
 }: SingleBlogHeroProps) {
+  const hasComments = Boolean(commentsCount && commentsCount.trim().length > 0);
   return (
     <section className="relative w-full pt-[140px] pb-[80px] lg:pt-[170px] lg:pb-[110px] bg-[#0A122A] overflow-hidden">
       {/* Background ambient image & gradient overlays */}
@@ -79,18 +80,22 @@ export default function SingleBlogHero({
               </span>
             </div>
 
-            {/* Desktop Divider 2 (Exact SVG M545 31V91: 60px solid white line) */}
-            <div className="hidden sm:block w-[1px] h-[60px] bg-white mx-6 shrink-0" />
+            {hasComments && (
+              <>
+                {/* Desktop Divider 2 (Exact SVG M545 31V91: 60px solid white line) */}
+                <div className="hidden sm:block w-[1px] h-[60px] bg-white mx-6 shrink-0" />
 
-            {/* Comments */}
-            <div className="flex-1 text-left">
-              <span className="block text-[14px] sm:text-[18px] text-white/90 font-manrope mb-1">
-                Comments
-              </span>
-              <span className="block text-[16px] sm:text-[24px] font-bold text-white font-manrope sm:font-dm-sans whitespace-nowrap">
-                {commentsCount}
-              </span>
-            </div>
+                {/* Comments */}
+                <div className="flex-1 text-left">
+                  <span className="block text-[14px] sm:text-[18px] text-white/90 font-manrope mb-1">
+                    Comments
+                  </span>
+                  <span className="block text-[16px] sm:text-[24px] font-bold text-white font-manrope sm:font-dm-sans whitespace-nowrap">
+                    {commentsCount}
+                  </span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -18,7 +18,19 @@ import HeroHeadline from "./HeroHeadline";
 import HeroDescription from "./HeroDescription";
 import HeroCtaButton from "./HeroCtaButton";
 
-export const HeroContent: React.FC = () => {
+export interface HeroContentProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  cta?: { label: string; href: string };
+}
+
+export const HeroContent: React.FC<HeroContentProps> = ({
+  badge,
+  title,
+  subtitle,
+  cta,
+}) => {
   return (
     <motion.div
       variants={staggerContainer}
@@ -27,16 +39,16 @@ export const HeroContent: React.FC = () => {
       className="flex flex-col items-center text-center lg:items-start lg:text-start space-y-4 sm:space-y-6 max-w-[600px] mx-auto lg:mx-0 z-10"
     >
       {/* 5-Star Rating & Trust */}
-      <HeroTrustBadge />
+      <HeroTrustBadge label={badge} />
 
       {/* Main Headline */}
-      <HeroHeadline />
+      <HeroHeadline title={title} />
 
       {/* Supporting Copy */}
-      <HeroDescription />
+      <HeroDescription description={subtitle} />
 
       {/* Primary CTA */}
-      <HeroCtaButton />
+      <HeroCtaButton cta={cta} />
     </motion.div>
   );
 };

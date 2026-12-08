@@ -1,12 +1,13 @@
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 interface FeatureCardIconProps {
   /**
    * Optional custom 3D icon path.
    * Defaults to "/services/digital-marketing/why-choose-us/icon_3d.png"
    */
-  iconSrc?: string;
+  iconSrc?: StaticImageData | string;
   /**
    * Card color variant: "white" or "featured"
    */
@@ -38,13 +39,23 @@ export const FeatureCardIcon: React.FC<FeatureCardIconProps> = ({
     >
       {/* 3D Icon Layer */}
       <div className="relative w-[33px] h-[35px] flex items-center justify-center">
-        <Image
-          src={iconSrc}
-          alt="Feature icon"
-          width={33}
-          height={35}
-          className="w-[33px] h-[35px] object-contain drop-shadow-sm select-none"
-        />
+        {typeof iconSrc === "string" ? (
+          <SafeMediaImage
+            asset={{ secureUrl: iconSrc, altText: "Feature icon" }}
+            alt="Feature icon"
+            width={33}
+            height={35}
+            className="w-[33px] h-[35px] object-contain drop-shadow-sm select-none"
+          />
+        ) : (
+          <Image
+            src={iconSrc}
+            alt="Feature icon"
+            width={33}
+            height={35}
+            className="w-[33px] h-[35px] object-contain drop-shadow-sm select-none"
+          />
+        )}
       </div>
     </div>
   );

@@ -11,13 +11,32 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import type { StaticImageData } from "next/image";
 import { gsap } from "@/lib/animations/gsap";
 import RecentProjectsHeader from "./components/RecentProjectsHeader";
 import RecentProjectsGrid from "./components/RecentProjectsGrid";
 import RecentProjectsMobileSlider from "./components/RecentProjectsMobileSlider";
 import BottomFadeOverlay from "./components/BottomFadeOverlay";
 
-export const RecentProjectsSection: React.FC = () => {
+export interface RecentProjectItem {
+  id: string;
+  title: string;
+  category?: string;
+  image: StaticImageData | string;
+  alt: string;
+  href?: string;
+}
+
+export interface RecentProjectsSectionProps {
+  data?: {
+    title?: string;
+    projects?: RecentProjectItem[];
+  };
+}
+
+export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
+  data,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
 
@@ -57,14 +76,14 @@ export const RecentProjectsSection: React.FC = () => {
       {/* Main Content Container (Max width: 1320px in Figma) */}
       <div className="max-w-[1320px] 2xl:max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-14 relative z-0">
         {/* Centered Section Header */}
-        <RecentProjectsHeader />
+        <RecentProjectsHeader title={data?.title} />
 
         <div ref={showcaseRef}>
           {/* Mobile & Tablet Slider (< 1024px) */}
-          <RecentProjectsMobileSlider />
+          <RecentProjectsMobileSlider projects={data?.projects} />
 
           {/* Desktop Asymmetric 4-Card Portfolio Showcase (>= 1024px) */}
-          <RecentProjectsGrid />
+          <RecentProjectsGrid projects={data?.projects} />
         </div>
       </div>
 

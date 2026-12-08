@@ -12,7 +12,13 @@ import { gsap, animateTextReveal } from "@/lib/animations/gsap";
  * - Headline: "Dive into Our Resources for Greater Insights"
  * - Subtitle / Context paragraph (with 3-line clamp and See More toggle on mobile)
  */
-export const BlogHeader: React.FC = () => {
+export interface BlogHeaderProps {
+  title?: string;
+}
+
+export const BlogHeader: React.FC<BlogHeaderProps> = ({
+  title = BLOG_HEADER.title,
+}) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descDesktopRef = useRef<HTMLParagraphElement>(null);
@@ -56,7 +62,7 @@ export const BlogHeader: React.FC = () => {
           ref={titleRef}
           className="text-[#092856] font-dm-sans font-bold text-3xl md:text-4xl lg:text-[42px] leading-tight lg:leading-[52px] tracking-tight"
         >
-          {BLOG_HEADER.title}
+          {title}
         </h2>
       </div>
 

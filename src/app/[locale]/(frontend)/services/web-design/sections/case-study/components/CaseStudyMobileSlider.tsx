@@ -3,7 +3,8 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/routing";
-import { CASE_STUDIES } from "../data";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
+import { CASE_STUDIES, type CaseStudyItem } from "../data";
 import { CalendarIcon, ExternalArrowIcon } from "./CaseStudyIcons";
 import caseStudyPhoto from "../../../assets/case_study/case_study_photo_0.jpg";
 
@@ -21,13 +22,23 @@ import caseStudyPhoto from "../../../assets/case_study/case_study_photo_0.jpg";
  * - Showcase Image below card (`h-[320px] rounded-[8px]`, mt-[24px])
  * - Full-width pill CTA button below image (`h-[48px] bg-[#305CD8]`, mt-[24px])
  */
-export const CaseStudyMobileSlider: React.FC = () => {
+export interface CaseStudyMobileSliderProps {
+  items?: CaseStudyItem[];
+}
+
+export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
+  items = CASE_STUDIES,
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
-  const totalCount = CASE_STUDIES.length;
-  const currentItem = CASE_STUDIES[currentIndex];
+  const totalCount = items.length;
+  const currentItem = items[currentIndex] ?? items[0];
+  const resolvedPhoto =
+    currentItem?.image && currentItem.image !== "/images/case-study-photo.jpg"
+      ? currentItem.image
+      : caseStudyPhoto;
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
@@ -108,7 +119,7 @@ export const CaseStudyMobileSlider: React.FC = () => {
 
         {/* Bottom Pagination Dots inside the card (Figma 64749:2424) */}
         <div className="mt-[24px] flex items-center justify-center gap-[10px]">
-          {CASE_STUDIES.map((_, idx) => (
+          {items.map((_, idx) => (
             <button
               key={idx}
               type="button"
@@ -126,13 +137,23 @@ export const CaseStudyMobileSlider: React.FC = () => {
 
       {/* Mobile Showcase Image below card (Figma 64749:2401) */}
       <div className="mt-[24px] w-full h-[320px] rounded-[8px] overflow-hidden relative bg-slate-100">
-        <Image
-          src={caseStudyPhoto}
-          alt={currentItem.imageAlt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 390px"
-          className="object-cover object-center"
-        />
+        {typeof resolvedPhoto === "string" ? (
+          <SafeMediaImage
+            asset={{ secureUrl: resolvedPhoto, altText: currentItem.imageAlt }}
+            alt={currentItem.imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 390px"
+            className="object-cover object-center"
+          />
+        ) : (
+          <Image
+            src={resolvedPhoto}
+            alt={currentItem.imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 390px"
+            className="object-cover object-center"
+          />
+        )}
         <div
           className="absolute inset-0 bg-gradient-to-t from-[#305CD8]/45 via-[#305CD8]/10 to-transparent pointer-events-none"
           aria-hidden="true"

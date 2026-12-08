@@ -3,7 +3,8 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/routing";
-import { BLOG_POSTS } from "../data";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
+import { BLOG_POSTS, type BlogItem } from "../data";
 import { BlogClockIcon, BlogCommentIcon } from "./BlogIcons";
 
 /**
@@ -20,13 +21,19 @@ import { BlogClockIcon, BlogCommentIcon } from "./BlogIcons";
  * - Touch swipe gestures (left/right) with smooth slide transition
  */
 
-export const BlogMobileSlider: React.FC = () => {
+export interface BlogMobileSliderProps {
+  items?: BlogItem[];
+}
+
+export const BlogMobileSlider: React.FC<BlogMobileSliderProps> = ({
+  items = BLOG_POSTS,
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
-  const totalCount = BLOG_POSTS.length;
-  const currentBlog = BLOG_POSTS[currentIndex];
+  const totalCount = items.length;
+  const currentBlog = items[currentIndex] ?? items[0];
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
@@ -64,14 +71,28 @@ export const BlogMobileSlider: React.FC = () => {
         <Link href={`/blog/${currentBlog.slug}`} className="block focus:outline-none">
           {/* 1. Blog Image Container */}
           <div className="relative w-full h-[280px] sm:h-[300px] rounded-[16px] overflow-hidden bg-slate-100 shadow-sm">
-            <Image
-              src={currentBlog.image}
-              alt={currentBlog.title}
-              fill
-              sizes="(max-width: 640px) 100vw, 420px"
-              className="object-cover object-center"
-              priority
-            />
+            {typeof currentBlog.image === "string" ? (
+              <SafeMediaImage
+                asset={{
+                  secureUrl: currentBlog.image,
+                  altText: currentBlog.title,
+                }}
+                alt={currentBlog.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 420px"
+                className="object-cover object-center"
+                priority
+              />
+            ) : (
+              <Image
+                src={currentBlog.image}
+                alt={currentBlog.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 420px"
+                className="object-cover object-center"
+                priority
+              />
+            )}
           </div>
 
           {/* 2. Overlapping Floating White Info Card */}
@@ -103,7 +124,7 @@ export const BlogMobileSlider: React.FC = () => {
 
       {/* Bottom Pagination Dots */}
       <div className="mt-8 flex items-center justify-center gap-2">
-        {BLOG_POSTS.map((_, idx) => (
+        {items.map((_, idx) => (
           <button
             key={idx}
             type="button"

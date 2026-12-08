@@ -13,6 +13,7 @@
 "use client";
 
 import React from "react";
+import type { StaticImageData } from "next/image";
 import Badge01 from "../../../assets/hero/Badges/Badge_01.png";
 import Badge02 from "../../../assets/hero/Badges/Badge_02.png";
 import Badge03 from "../../../assets/hero/Badges/Badge_03.png";
@@ -23,15 +24,48 @@ export interface HeroAwardsBadgeProps {
   count?: string;
   /** Subtitle or descriptive label (e.g., "Award", "Awards", "Reviews") */
   label?: string;
+  /** Optional custom badge image sources */
+  badges?: Array<{ src: StaticImageData | string; alt?: string }>;
   /** Optional custom styling classes for container */
   className?: string;
+}
+
+function isSafeAssetSrc(candidate?: string | null): candidate is string {
+  if (!candidate) return false;
+  const trimmed = candidate.trim();
+  if (!trimmed || trimmed.startsWith("#")) return false;
+  if (trimmed.startsWith("/")) {
+    return !trimmed.startsWith("//") && !trimmed.startsWith("/\\");
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function resolveBadgeHref(
+  badge: { src: StaticImageData | string } | undefined,
+  fallback: StaticImageData
+): string {
+  if (!badge) return fallback.src;
+  if (typeof badge.src === "string") {
+    return isSafeAssetSrc(badge.src) ? badge.src.trim() : fallback.src;
+  }
+  return badge.src.src;
 }
 
 export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
   count = "10+",
   label = "Award",
+  badges,
   className = "",
 }) => {
+  const b1 = resolveBadgeHref(badges?.[0], Badge01);
+  const b2 = resolveBadgeHref(badges?.[1], Badge02);
+  const b3 = resolveBadgeHref(badges?.[2], Badge03);
+  const b4 = resolveBadgeHref(badges?.[3], Badge04);
   return (
     <div
       className={`absolute top-[72%] sm:top-[74%] lg:top-[75%] left-1/2 -translate-x-1/2 w-[80%] sm:w-[75%] lg:w-[72%] z-0 pointer-events-auto select-none ${className}`}
@@ -68,7 +102,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke1_64746_3149)"
             />
             <image
-              href={Badge01.src}
+              href={b1}
               x="85"
               y="55.5"
               width="30"
@@ -88,7 +122,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke3_64746_3149)"
             />
             <image
-              href={Badge02.src}
+              href={b2}
               x="141"
               y="55.5"
               width="30"
@@ -108,7 +142,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke5_64746_3149)"
             />
             <image
-              href={Badge03.src}
+              href={b3}
               x="197"
               y="55.5"
               width="30"
@@ -128,7 +162,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke7_64746_3149)"
             />
             <image
-              href={Badge04.src}
+              href={b4}
               x="253"
               y="55.5"
               width="30"

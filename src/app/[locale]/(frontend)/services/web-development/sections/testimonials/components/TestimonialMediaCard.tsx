@@ -1,8 +1,9 @@
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 export interface TestimonialMediaCardProps {
-  image: string;
+  image: StaticImageData | string;
   clientName: string;
 }
 
@@ -19,14 +20,25 @@ export const TestimonialMediaCard: React.FC<TestimonialMediaCardProps> = ({
   return (
     <div className="relative w-full lg:w-[590px] h-[270px] sm:h-[380px] lg:h-[414px] rounded-[8px] lg:rounded-[16px] overflow-hidden flex-shrink-0 shadow-md bg-[#092856]">
       {/* Client Portrait Photo */}
-      <Image
-        src={image}
-        alt={clientName}
-        fill
-        className="object-cover object-center transition-all duration-500"
-        sizes="(max-width: 1024px) 100vw, 590px"
-        priority
-      />
+      {typeof image === "string" ? (
+        <SafeMediaImage
+          asset={{ secureUrl: image, altText: clientName }}
+          alt={clientName}
+          fill
+          className="object-cover object-center transition-all duration-500"
+          sizes="(max-width: 1024px) 100vw, 590px"
+          priority
+        />
+      ) : (
+        <Image
+          src={image}
+          alt={clientName}
+          fill
+          className="object-cover object-center transition-all duration-500"
+          sizes="(max-width: 1024px) 100vw, 590px"
+          priority
+        />
+      )}
 
       {/* Figma Gradient Overlay (desktop only; mobile Figma 64834:15675 has clean photo) */}
       <div

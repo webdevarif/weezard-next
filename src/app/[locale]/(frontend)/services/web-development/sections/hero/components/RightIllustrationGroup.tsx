@@ -1,9 +1,14 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import rightIllustrationPng from "../../../assets/hero/right-illustration-figma.png";
+
+export interface RightIllustrationGroupProps {
+  image?: StaticImageData | string;
+}
 
 /**
  * RightIllustrationGroup Component
@@ -13,7 +18,9 @@ import rightIllustrationPng from "../../../assets/hero/right-illustration-figma.
  * - Mobile: Exact height 224.75px (h-[224.75px] w-auto), flush at bottom-0 right-0
  * - Desktop: Floats on the right edge
  */
-export const RightIllustrationGroup: React.FC = () => {
+export const RightIllustrationGroup: React.FC<RightIllustrationGroupProps> = ({
+  image = rightIllustrationPng,
+}) => {
   return (
     <motion.div
       className="absolute right-0 sm:-right-6 lg:right-0 bottom-0 sm:bottom-auto sm:top-[12%] lg:top-[10%] h-[224.75px] w-auto sm:h-auto sm:w-[400px] md:w-[440px] lg:w-[480px] z-20 pointer-events-none select-none flex items-end justify-end"
@@ -35,15 +42,29 @@ export const RightIllustrationGroup: React.FC = () => {
       }}
     >
       <div className="relative h-[224.75px] w-auto sm:h-auto sm:w-full drop-shadow-[0_15px_30px_rgba(48,92,216,0.12)]">
-        <Image
-          src={rightIllustrationPng}
-          alt="High-Performance Web Development Illustration"
-          width={481}
-          height={607}
-          quality={100}
-          className="h-[224.75px] w-auto sm:h-auto sm:w-full object-contain"
-          priority
-        />
+        {typeof image === "string" ? (
+          <SafeMediaImage
+            asset={{
+              secureUrl: image,
+              altText: "High-Performance Web Development Illustration",
+            }}
+            alt="High-Performance Web Development Illustration"
+            width={481}
+            height={607}
+            className="h-[224.75px] w-auto sm:h-auto sm:w-full object-contain"
+            priority
+          />
+        ) : (
+          <Image
+            src={image}
+            alt="High-Performance Web Development Illustration"
+            width={481}
+            height={607}
+            quality={100}
+            className="h-[224.75px] w-auto sm:h-auto sm:w-full object-contain"
+            priority
+          />
+        )}
       </div>
     </motion.div>
   );

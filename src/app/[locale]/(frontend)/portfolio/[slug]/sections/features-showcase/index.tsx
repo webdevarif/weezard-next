@@ -101,7 +101,9 @@ export default function FeaturesShowcaseSection({
           </div>
         </div>
 
-        <FeaturesBannerCard image={data.bannerImage} alt={data.bannerAlt} />
+        {data.bannerImage && (
+          <FeaturesBannerCard image={data.bannerImage} alt={data.bannerAlt} />
+        )}
       </div>
     </section>
   );

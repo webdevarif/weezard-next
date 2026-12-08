@@ -22,6 +22,15 @@ import ContactFormSection from "./sections/contact-form";
 import WhyChooseUsSection from "./sections/why-choose-us";
 import GlobalReachSection from "./sections/global-reach";
 import TeamConnectSection from "./sections/team-connect";
+import {
+  adaptContactUsSections,
+  adaptFaqData,
+  adaptPromoBanner,
+} from "@/lib/cms/page-adapters";
+
+export interface ContactPageContentProps {
+  sections?: Record<string, unknown>;
+}
 
 const CONTACT_FAQS: FaqDataProps = {
   title: "FAQs — About Weezard",
@@ -70,35 +79,65 @@ const CONTACT_FAQS: FaqDataProps = {
 /**
  * Contact Us Page Content Container
  */
-export function PageContent() {
+export function PageContent({ sections }: ContactPageContentProps) {
+  const cms = adaptContactUsSections(sections);
+  const promoProps = adaptPromoBanner(cms?.promoBanner, {
+    title: "Let’s Build Something Great Together",
+    description:
+      "Whether you're launching your first website, need ongoing IT support, or want to boost your digital reach, Weezard is here to give managed IT services for your small business. We specialize in building a strong, lasting online presence.",
+    primaryButton: {
+      label: "Start a Project",
+      href: "#contact-form",
+    },
+    secondaryButton: {
+      label: "Book a Free Consultation",
+      href: "#contact-form",
+    },
+    showBorder: true,
+  });
+  const faqData = adaptFaqData(cms?.faqs, CONTACT_FAQS);
+
   return (
     <>
-      <HeroSection />
-      <ContactFormSection />
-      <WhyChooseUsSection />
-      <GlobalReachSection />
-      <TeamConnectSection />
+      <HeroSection
+        badge={cms?.hero.badge}
+        title={cms?.hero.title}
+        description={cms?.hero.description}
+      />
+      <ContactFormSection
+        title={cms?.contactForm.title}
+        subtitle={cms?.contactForm.subtitle}
+        bannerImage={cms?.contactForm.bannerImage}
+        email={cms?.contactForm.email}
+        phone={cms?.contactForm.phone}
+        address={cms?.contactForm.address}
+      />
+      <WhyChooseUsSection
+        title={cms?.whyChooseUs.title}
+        bannerImage={cms?.whyChooseUs.bannerImage}
+        items={cms?.whyChooseUs.items}
+      />
+      <GlobalReachSection
+        title={cms?.globalReach.title}
+        description={cms?.globalReach.description}
+        mapImage={cms?.globalReach.mapImage}
+        locations={cms?.globalReach.locations}
+      />
+      <TeamConnectSection
+        title={cms?.teamConnect.title}
+        description={cms?.teamConnect.description}
+        bannerImage={cms?.teamConnect.bannerImage}
+        cta={cms?.teamConnect.cta}
+      />
 
       {/* CTA Banner Section (Figma 65065:12354) */}
       <section className="pt-[10px] pb-[20px] lg:pt-[20px] lg:pb-[30px]">
         <div className="container">
-          <PromoBanner
-            title="Let’s Build Something Great Together"
-            description="Whether you're launching your first website, need ongoing IT support, or want to boost your digital reach, Weezard is here to give managed IT services for your small business. We specialize in building a strong, lasting online presence."
-            primaryButton={{
-              label: "Start a Project",
-              href: "#contact-form",
-            }}
-            secondaryButton={{
-              label: "Book a Free Consultation",
-              href: "#contact-form",
-            }}
-            showBorder={true}
-          />
+          <PromoBanner {...promoProps} />
         </div>
       </section>
 
-      <Faq data={CONTACT_FAQS} className="!pb-0 lg:!pb-[100px]" />
+      <Faq data={faqData} className="!pb-0 lg:!pb-[100px]" />
     </>
   );
 }

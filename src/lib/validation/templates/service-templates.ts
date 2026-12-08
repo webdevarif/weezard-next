@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { slugSchema } from "../cms";
 import {
   comparisonRowSchema,
   ctaLinkSchema,
@@ -8,6 +9,8 @@ import {
   pricingTierSummarySchema,
   processStepSchema,
   promoBannerSchema,
+  safeAssetUrlSchema,
+  safeHrefOrAssetSchema,
 } from "./shared";
 
 /**
@@ -19,7 +22,7 @@ const serviceTestimonialItemSchema = z.object({
   authorName: z.string().min(1),
   authorRole: z.string().optional(),
   companyName: z.string().optional(),
-  avatar: z.string().optional(),
+  avatar: safeAssetUrlSchema.optional(),
   rating: z.number().min(1).max(5).default(5),
 });
 
@@ -49,7 +52,7 @@ export const webDesignSectionsSchema = z.object({
   }),
   stepProcess: z.object({
     title: z.string().min(1),
-    hoverBg: z.string().optional(),
+    hoverBg: safeAssetUrlSchema.optional(),
     steps: z.array(processStepSchema).min(1),
   }),
   recentProjects: z.object({
@@ -60,7 +63,7 @@ export const webDesignSectionsSchema = z.object({
           title: z.string().min(1),
           category: z.string().optional(),
           image: imageRefSchema,
-          href: z.string().optional(),
+          href: safeHrefOrAssetSchema.optional(),
         })
       )
       .min(1),
@@ -76,7 +79,7 @@ export const webDesignSectionsSchema = z.object({
   }),
   comparisonTable: z.object({
     title: z.string().min(1),
-    logo: z.string().optional(),
+    logo: safeAssetUrlSchema.optional(),
     rows: z.array(comparisonRowSchema).min(1),
   }),
   caseStudy: z.object({
@@ -85,7 +88,7 @@ export const webDesignSectionsSchema = z.object({
   }),
   testimonials: z.object({
     title: z.string().min(1),
-    ratingImage: z.string().optional(),
+    ratingImage: safeAssetUrlSchema.optional(),
     items: z.array(serviceTestimonialItemSchema).min(1),
   }),
   blogs: z.object({
@@ -93,7 +96,7 @@ export const webDesignSectionsSchema = z.object({
     items: z
       .array(
         z.object({
-          slug: z.string().min(1),
+          slug: slugSchema,
           title: z.string().min(1),
           excerpt: z.string().optional(),
           image: imageRefSchema,
@@ -189,12 +192,14 @@ export const digitalMarketingSectionsSchema = z.object({
   }),
   caseStudies: z.object({
     title: z.string().min(1),
-    tabs: z.array(
-      z.object({
-        tab: z.string().min(1),
-        items: z.array(serviceCaseStudyItemSchema).min(1),
-      })
-    ),
+    tabs: z
+      .array(
+        z.object({
+          tab: z.string().min(1),
+          items: z.array(serviceCaseStudyItemSchema).min(1),
+        })
+      )
+      .min(1),
   }),
   testimonials: z.object({
     title: z.string().min(1),
@@ -205,7 +210,7 @@ export const digitalMarketingSectionsSchema = z.object({
     items: z
       .array(
         z.object({
-          slug: z.string().min(1),
+          slug: slugSchema,
           title: z.string().min(1),
           excerpt: z.string().optional(),
           image: imageRefSchema,

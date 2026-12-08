@@ -21,7 +21,17 @@ import SolutionsBgShape from "./assets/solutions-bg-shape.svg";
 import SolutionsBgShapeMobile from "./assets/solutions-bg-shape-mobile.svg";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
-export function SolutionsSection() {
+export interface SolutionsSectionProps {
+  title?: string;
+  subtitle?: string;
+  items?: { title: string; description: string }[];
+}
+
+export function SolutionsSection({
+  title = SOLUTIONS_DATA.title,
+  subtitle = SOLUTIONS_DATA.description,
+  items,
+}: SolutionsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -89,19 +99,19 @@ export function SolutionsSection() {
               ref={titleRef}
               className="font-dm-sans font-bold text-[32px] leading-[45px] sm:text-[38px] lg:text-title-2 lg:leading-[1.2] tracking-normal lg:tracking-[-0.02em] text-navy"
             >
-              {SOLUTIONS_DATA.title}
+              {title}
             </h2>
             {/* Desktop Description */}
             <p
               ref={descRef}
               className="hidden md:block font-dm-sans font-normal text-[18px] sm:text-[20px] lg:text-heading-1 leading-[1.33] text-secondary mt-[16px]"
             >
-              {SOLUTIONS_DATA.description}
+              {subtitle}
             </p>
             {/* Mobile Expandable Description (Figma 65342:13705: Manrope 14px/22px) */}
             <div className="block md:hidden mt-[10px]">
               <ExpandableParagraph
-                text={SOLUTIONS_DATA.description}
+                text={subtitle}
                 lines={3}
                 variant="blue"
                 align="left"
@@ -109,6 +119,24 @@ export function SolutionsSection() {
                 buttonClassName="font-manrope font-medium text-[14px] leading-[20px] text-[#305CD8]"
               />
             </div>
+
+            {items && items.length > 0 && (
+              <div className="mt-[24px] grid grid-cols-1 sm:grid-cols-2 gap-[14px]">
+                {items.map((item, idx) => (
+                  <div
+                    key={`${item.title}-${idx}`}
+                    className="rounded-[12px] bg-white/85 border border-solid border-[#DDE5F5] p-[16px]"
+                  >
+                    <h3 className="font-dm-sans font-bold text-[17px] leading-[1.35] text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="mt-[4px] font-manrope text-[14px] leading-[1.5] text-secondary">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right Vector Illustration */}

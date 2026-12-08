@@ -39,10 +39,10 @@ export default function WebDevelopmentHero({
       <HeroBackgroundCanvas />
 
       {/* 2. Top-Left Floating Showcase Card (Find a Comfortable workplace) */}
-      <LeftShowcaseCard />
+      <LeftShowcaseCard image={data.leftImage} />
 
       {/* 3. Bottom-Right Floating Illustration Group (Rocket, Team, Dashboard) */}
-      <RightIllustrationGroup />
+      <RightIllustrationGroup image={data.rightImage} />
 
       {/* 4. Desktop-only Animated Trajectory Flight Path */}
       <HeroDashFlightPath />

@@ -11,7 +11,8 @@ export type AdminNavIcon =
   | "pricing"
   | "portfolio"
   | "testimonials"
-  | "leads";
+  | "leads"
+  | "navigation";
 
 export interface AdminNavItem {
   label: string;
@@ -30,4 +31,5 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { label: "Portfolio", href: "/admin/portfolio", icon: "portfolio" },
   { label: "Testimonials", href: "/admin/testimonials", icon: "testimonials" },
   { label: "Leads", href: "/admin/leads", icon: "leads" },
+  { label: "Navigation", href: "/admin/navigation", icon: "navigation" },
 ];

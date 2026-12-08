@@ -1,12 +1,16 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { animateCardTilt } from "@/lib/animations/gsap";
 
 interface CaseStudiesCardStackProps {
-  imageSrc: string;
+  imageSrc: StaticImageData | string;
   activeBorderColor?: string;
+  title?: string;
+  summary?: string;
+  metrics?: string[];
 }
 
 /**
@@ -21,8 +25,15 @@ interface CaseStudiesCardStackProps {
 export const CaseStudiesCardStack: React.FC<CaseStudiesCardStackProps> = ({
   imageSrc,
   activeBorderColor = "#EE3838",
+  title,
+  summary,
+  metrics,
 }) => {
   const stackRef = useRef<HTMLDivElement>(null);
+  const cleanMetrics = (metrics ?? []).map((m) => m.trim()).filter(Boolean);
+  const hasDetails = Boolean(
+    title?.trim() || summary?.trim() || cleanMetrics.length > 0
+  );
 
   useEffect(() => {
     if (!stackRef.current) return;
@@ -59,14 +70,56 @@ export const CaseStudiesCardStack: React.FC<CaseStudiesCardStackProps> = ({
         style={{ borderColor: activeBorderColor }}
         className="absolute left-[32px] lg:left-[33px] top-0 w-[calc(100%-32px)] lg:w-[686px] h-[350px] sm:h-[400px] lg:h-[470px] rounded-[16px] border overflow-hidden shadow-[0px_20px_60px_rgba(37,75,148,0.13)] bg-[#F7A8B8] transition-colors duration-300"
       >
-        <Image
-          src={imageSrc}
-          alt="Real Business Growth Case Study"
-          fill
-          sizes="(max-width: 1024px) 100vw, 686px"
-          className="object-cover object-center"
-          priority={false}
-        />
+        {typeof imageSrc === "string" ? (
+          <SafeMediaImage
+            asset={{
+              secureUrl: imageSrc,
+              altText: title?.trim() || "Real Business Growth Case Study",
+            }}
+            alt={title?.trim() || "Real Business Growth Case Study"}
+            fill
+            sizes="(max-width: 1024px) 100vw, 686px"
+            className="object-cover object-center"
+            priority={false}
+          />
+        ) : (
+          <Image
+            src={imageSrc}
+            alt={title?.trim() || "Real Business Growth Case Study"}
+            fill
+            sizes="(max-width: 1024px) 100vw, 686px"
+            className="object-cover object-center"
+            priority={false}
+          />
+        )}
+
+        {/* Active Tab Case Study Narrative & Metrics Overlay */}
+        {hasDetails && (
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#092856]/95 via-[#092856]/80 to-transparent pt-14 pb-5 px-5 sm:px-7 text-white">
+            {cleanMetrics.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-2.5">
+                {cleanMetrics.map((metric, idx) => (
+                  <span
+                    key={`${metric}-${idx}`}
+                    className="inline-flex items-center px-3 py-1 rounded-full text-xs font-dm-sans font-semibold bg-white/15 backdrop-blur-sm border border-white/25 text-white"
+                  >
+                    {metric}
+                  </span>
+                ))}
+              </div>
+            )}
+            {title?.trim() && (
+              <h3 className="font-dm-sans font-bold text-lg sm:text-xl lg:text-[22px] leading-snug text-white">
+                {title.trim()}
+              </h3>
+            )}
+            {summary?.trim() && (
+              <p className="mt-1 font-manrope text-xs sm:text-sm leading-relaxed text-white/90 line-clamp-3">
+                {summary.trim()}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

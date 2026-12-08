@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import type { StaticImageData } from "next/image";
 import { gsap } from "@/lib/animations/gsap";
-import { TESTIMONIALS } from "./data";
+import { TESTIMONIALS, type TestimonialItem } from "./data";
 import TestimonialsHeader from "./components/TestimonialsHeader";
 import RatingBadgeCard from "./components/RatingBadgeCard";
 import TestimonialCard from "./components/TestimonialCard";
@@ -13,19 +14,18 @@ import {
 import TestimonialsMobileCarousel from "./components/TestimonialsMobileCarousel";
 import TestimonialsBottomCta from "./components/TestimonialsBottomCta";
 
-/**
- * TestimonialsSection Component
- * 
- * "Listen Directly from Our Past Clients"
- * Positioned directly after the Case Study section on the Web Design service page.
- * Features:
- * - Clean ice-blue background fill: #EEF2F9
- * - Header with value proposition
- * - Desktop: 3-Card Interactive Carousel Layout (4.9 vertical card + 2 review cards + floating prev/next)
- * - Mobile: Stacked layout with horizontal rating banner, peek swipe carousel, and full-width bottom CTA
- */
+export interface TestimonialsSectionProps {
+  data?: {
+    title?: string;
+    ratingImage?: StaticImageData | string;
+    items?: TestimonialItem[];
+  };
+}
 
-export const TestimonialsSection: React.FC = () => {
+export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
+  data,
+}) => {
+  const items = data?.items && data.items.length > 0 ? data.items : TESTIMONIALS;
   const [currentIndex, setCurrentIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const desktopGridRef = useRef<HTMLDivElement>(null);
@@ -54,7 +54,7 @@ export const TestimonialsSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  const total = TESTIMONIALS.length;
+  const total = items.length;
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : total - 1));
@@ -65,8 +65,8 @@ export const TestimonialsSection: React.FC = () => {
   };
 
   // Get the 2 testimonials currently visible on desktop
-  const firstCard = TESTIMONIALS[currentIndex];
-  const secondCard = TESTIMONIALS[(currentIndex + 1) % total];
+  const firstCard = items[currentIndex] ?? items[0];
+  const secondCard = items[(currentIndex + 1) % total] ?? items[0];
 
   return (
     <section
@@ -85,7 +85,7 @@ export const TestimonialsSection: React.FC = () => {
 
       <div className="relative z-10 container mx-auto px-4 max-w-[1360px] 2xl:max-w-[1440px]">
         {/* Section Header */}
-        <TestimonialsHeader />
+        <TestimonialsHeader title={data?.title} />
 
         {/* Desktop View (3-Card Layout with floating prev/next) */}
         <div
@@ -93,7 +93,7 @@ export const TestimonialsSection: React.FC = () => {
           className="hidden lg:flex items-stretch gap-6 lg:gap-8 relative"
         >
           {/* 1. Left Accent Card (4.9 Rating Card) */}
-          <RatingBadgeCard variant="desktop" />
+          <RatingBadgeCard variant="desktop" image={data?.ratingImage} />
 
           {/* 2. Right Reviews Carousel Wrapper */}
           <div className="relative flex-1 min-w-0">
@@ -139,10 +139,10 @@ export const TestimonialsSection: React.FC = () => {
         {/* Mobile View (< lg) */}
         <div className="block lg:hidden space-y-5">
           {/* 1. Horizontal Rating Badge Card */}
-          <RatingBadgeCard variant="mobile" />
+          <RatingBadgeCard variant="mobile" image={data?.ratingImage} />
 
           {/* 2. Horizontal Peek Carousel */}
-          <TestimonialsMobileCarousel />
+          <TestimonialsMobileCarousel items={items} />
 
           {/* 3. Full-Width Bottom CTA Button */}
           <TestimonialsBottomCta />

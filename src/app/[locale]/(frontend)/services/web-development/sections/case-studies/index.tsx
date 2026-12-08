@@ -17,8 +17,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { SliderArrowButton } from "@/app/[locale]/components/ui/slider-arrow-button";
 import { PillButton } from "@/app/[locale]/components/ui/pill-button";
 
@@ -26,7 +27,7 @@ export interface CaseStudyItem {
   id: string;
   label: string;
   title: string;
-  image: string;
+  image: StaticImageData | string;
   borderColor: string;
   gradientBg: string;
 }
@@ -48,7 +49,7 @@ export interface CaseStudiesProps {
 export const CaseStudiesSection: React.FC<CaseStudiesProps> = ({ data }) => {
   // Pagination by set of 3 cards
   const cardsPerPage = 3;
-  const totalPages = Math.ceil(data.items.length / cardsPerPage);
+  const totalPages = Math.max(1, Math.ceil(data.items.length / cardsPerPage));
   const [currentPage, setCurrentPage] = useState(0);
 
   const handlePrev = () => {
@@ -123,13 +124,23 @@ export const CaseStudiesSection: React.FC<CaseStudiesProps> = ({ data }) => {
                   >
                     {/* Image Box (Rectangle 8978/8979) */}
                     <div className="relative w-full h-[220px] rounded-[12px] overflow-hidden bg-white shadow-inner">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 372px"
-                      />
+                      {typeof item.image === "string" ? (
+                        <SafeMediaImage
+                          asset={{ secureUrl: item.image, altText: item.title }}
+                          alt={item.title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 372px"
+                        />
+                      ) : (
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 372px"
+                        />
+                      )}
                     </div>
 
                     {/* Bottom Info Frame (Frame 1686558312) */}

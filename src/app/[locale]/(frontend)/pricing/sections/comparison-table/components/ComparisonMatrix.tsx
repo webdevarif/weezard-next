@@ -10,7 +10,10 @@
  */
 
 import React from "react";
-import { COMPARISON_TABLE_DATA } from "../../../data/pricingData";
+import {
+  COMPARISON_TABLE_DATA,
+  type ComparisonRowItem,
+} from "../../../data/pricingData";
 import {
   CloverPlanBadgeIcon,
   MatrixCheckIcon,
@@ -22,6 +25,7 @@ import {
 export interface ComparisonMatrixProps {
   /** Ref attached to the table body for staggered row reveal */
   bodyRef: React.RefObject<HTMLDivElement | null>;
+  rows?: ComparisonRowItem[];
 }
 
 /**
@@ -38,7 +42,10 @@ function CellValue({ value }: { value: boolean | string }) {
   );
 }
 
-export function ComparisonMatrix({ bodyRef }: ComparisonMatrixProps) {
+export function ComparisonMatrix({
+  bodyRef,
+  rows = COMPARISON_TABLE_DATA.rows,
+}: ComparisonMatrixProps) {
   return (
     <div className="relative rounded-[16px] bg-[#EEF2F9] overflow-hidden">
       <div className="overflow-x-auto">
@@ -94,9 +101,9 @@ export function ComparisonMatrix({ bodyRef }: ComparisonMatrixProps) {
 
           {/* Feature Rows (z-20 so text & icons stay crisp above frosted backdrop) */}
           <div ref={bodyRef} className="relative z-20">
-            {COMPARISON_TABLE_DATA.rows.map((row, index) => (
+            {rows.map((row, index) => (
               <div
-                key={row.feature}
+                key={`${row.feature}-${index}`}
                 data-stagger-item
                 className={`grid grid-cols-[34%_22%_22%_22%] items-center min-h-[78px] lg:min-h-[92px] transition-colors hover:bg-white/35 ${
                   index > 0 ? "border-t border-solid border-[#C9CFE6]" : ""

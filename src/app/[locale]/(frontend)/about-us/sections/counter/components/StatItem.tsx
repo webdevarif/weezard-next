@@ -28,11 +28,12 @@ export function StatItem({ metric }: StatItemProps) {
         duration: 1.8,
         prefix: metric.prefix ?? "",
         suffix: metric.suffix ?? "",
+        decimals: metric.decimals ?? 0,
       });
     }, numberRef);
 
     return () => ctx.revert();
-  }, [metric.prefix, metric.suffix, metric.value]);
+  }, [metric.decimals, metric.prefix, metric.suffix, metric.value]);
 
   return (
     <div className="flex items-center gap-[16px] lg:gap-[20px]">

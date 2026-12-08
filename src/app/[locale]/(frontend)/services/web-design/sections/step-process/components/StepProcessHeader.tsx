@@ -14,7 +14,11 @@ import { Link } from "@/lib/i18n/routing";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap";
 
-export const StepProcessHeader: React.FC = () => {
+export interface StepProcessHeaderProps {
+  title?: string;
+}
+
+export const StepProcessHeader: React.FC<StepProcessHeaderProps> = ({ title }) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLDivElement>(null);
@@ -60,8 +64,14 @@ export const StepProcessHeader: React.FC = () => {
           ref={titleRef}
           className="text-[32px] sm:text-[40px] md:text-[46px] lg:text-[50px] font-bold font-dm-sans leading-[1.14] text-[#092856] -tracking-[0.02em]"
         >
-          Our Step-by-Step Process for Building a{" "}
-          <span className="block sm:inline lg:block">Professional Website</span>
+          {title ? (
+            title
+          ) : (
+            <>
+              Our Step-by-Step Process for Building a{" "}
+              <span className="block sm:inline lg:block">Professional Website</span>
+            </>
+          )}
         </h2>
         
         <div ref={descRef} className="mt-4">

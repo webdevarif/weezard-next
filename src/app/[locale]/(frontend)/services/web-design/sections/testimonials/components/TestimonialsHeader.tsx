@@ -14,7 +14,13 @@ import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap"
  * - On mobile (< lg), the CTA is hidden here and placed as a full-width button at the bottom of the section
  */
 
-export const TestimonialsHeader: React.FC = () => {
+export interface TestimonialsHeaderProps {
+  title?: string;
+}
+
+export const TestimonialsHeader: React.FC<TestimonialsHeaderProps> = ({
+  title,
+}) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
@@ -48,8 +54,14 @@ export const TestimonialsHeader: React.FC = () => {
           ref={titleRef}
           className="text-[#092856] font-dm-sans font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight lg:leading-[52px] tracking-tight"
         >
-          Listen Directly from
-          <br className="hidden sm:inline" /> Our Past Clients
+          {title ? (
+            title
+          ) : (
+            <>
+              Listen Directly from
+              <br className="hidden sm:inline" /> Our Past Clients
+            </>
+          )}
         </h2>
       </div>
 

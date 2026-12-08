@@ -61,19 +61,25 @@ export function validateTemplateSections(
   templateKey: string,
   sections: unknown
 ): { success: true; data: Record<string, unknown> } | { success: false; error: string } {
-  const schema = templateSectionSchemas[templateKey];
-  if (!schema) {
+  if (!Object.hasOwn(templateSectionSchemas, templateKey)) {
     return {
       success: false,
       error: `Unknown template key "${templateKey}".`,
     };
   }
 
+  const schema = templateSectionSchemas[templateKey];
   const parsed = schema.safeParse(sections);
   if (!parsed.success) {
     return {
       success: false,
-      error: parsed.error.issues.map((i) => i.message).join("; "),
+      error: parsed.error.issues
+        .map((issue) =>
+          issue.path.length > 0
+            ? `${issue.path.join(".")}: ${issue.message}`
+            : issue.message
+        )
+        .join("; "),
     };
   }
 

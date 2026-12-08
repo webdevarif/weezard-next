@@ -6,14 +6,15 @@
  * 2. WhyChooseUsSection (4 Colored Feature Cards)
  * 3. ProcessSection (Step-by-Step Building Process)
  * 4. Portfolio (Recent Web Design Projects)
- * 5. Pricing (Starter, Growth Featured, Scale)
- * 6. ComparisonTableSection (Desktop Matrix & Mobile Tabs)
- * 7. CaseStudySection (Real Results That Created Impact)
- * 8. TestimonialsSection (Client Feedback & 4.9 Rating)
- * 9. BlogSection (Resources & Insights)
- * 10. CtaFormSection (Lead Generation Contact Form)
- * 11. Faq (Frequently Asked Questions Accordion)
- * 12. ConclusionSection (Summary Card with Gradient Border)
+ * 5. PackageBreakdownSection (Included Deliverables)
+ * 6. Pricing (Starter, Growth Featured, Scale)
+ * 7. ComparisonTableSection (Desktop Matrix & Mobile Tabs)
+ * 8. CaseStudySection (Real Results That Created Impact)
+ * 9. TestimonialsSection (Client Feedback & 4.9 Rating)
+ * 10. BlogSection (Resources & Insights)
+ * 11. CtaFormSection (Lead Generation Contact Form)
+ * 12. Faq (Frequently Asked Questions Accordion)
+ * 13. ConclusionSection (Summary Card with Gradient Border)
  */
 
 "use client";
@@ -24,6 +25,7 @@ import WhyChooseUsSection from "./sections/why-choose-us";
 import whyChooseBannerImg from "./assets/why_choose_us/why-choose-banner.png";
 import StepProcessSection from "./sections/step-process";
 import RecentProjectsSection from "./sections/recent-projects";
+import PackageBreakdownSection from "./sections/package-breakdown";
 import Pricing from "@/app/[locale]/components/sections/Pricing";
 import ComparisonTableSection from "./sections/comparison-table";
 import CaseStudySection from "./sections/case-study";
@@ -32,8 +34,17 @@ import BlogSection from "./sections/blogs";
 import CtaFormSection from "./sections/cta-form";
 import Faq from "@/app/[locale]/components/sections/Faq";
 import ConclusionSection from "./sections/conclusion";
+import { adaptWebDesignSections } from "@/lib/cms/service-adapters";
 
-export function PageContent() {
+export interface WebDesignPageContentProps {
+  sections?: Record<string, unknown>;
+  heroImageUrl?: string | null;
+}
+
+export function PageContent({
+  sections,
+  heroImageUrl,
+}: WebDesignPageContentProps = {}) {
   const data = {
     pricing: {
       header: {
@@ -161,39 +172,57 @@ export function PageContent() {
     }
   };
 
+  const cms = adaptWebDesignSections(
+    sections,
+    heroImageUrl,
+    data.pricing,
+    data.faqs
+  );
+
   return (
     <main className="flex flex-col">
       {/* 1. Hero Section */}
-      <HeroSection />
+      <HeroSection data={cms?.hero} />
 
       {/* 2. Why Choose Our Web Design Packages? */}
-      <WhyChooseUsSection bannerImage={whyChooseBannerImg} />
+      <WhyChooseUsSection
+        bannerImage={cms?.whyChooseUs.bannerImage ?? whyChooseBannerImg}
+        title={cms?.whyChooseUs.title}
+        items={cms?.whyChooseUs.items}
+      />
 
       {/* 3. Our Step-by-Step Process for Building a Professional Website */}
-      <StepProcessSection />
+      <StepProcessSection data={cms?.stepProcess} />
 
       {/* 4. Our Recent Web Design Projects */}
-      <RecentProjectsSection />
+      <RecentProjectsSection data={cms?.recentProjects} />
 
-      {/* 5. Transparent & Affordable Pricing */}
+      {/* 5. Package Deliverables Breakdown */}
+      <PackageBreakdownSection data={cms?.packageBreakdown} />
+
+      {/* 6. Transparent & Affordable Pricing */}
       <div id="pricing">
-        <Pricing data={data.pricing} />
+        <Pricing data={cms?.pricing ?? data.pricing} />
       </div>
 
       {/* 6. Feature Comparison Table Matrix */}
-      <ComparisonTableSection />
+      <ComparisonTableSection
+        header={cms?.comparisonTable.header}
+        rows={cms?.comparisonTable.rows}
+        logo={cms?.comparisonTable.logo}
+      />
 
       {/* 7. Real Results That Created Impact (Case Studies) */}
-      <CaseStudySection />
+      <CaseStudySection data={cms?.caseStudy} />
 
       {/* 8. Client Testimonials & 4.9 Rating */}
-      <TestimonialsSection />
+      <TestimonialsSection data={cms?.testimonials} />
 
       {/* 9. Resources & Blog Section */}
-      <BlogSection />
+      <BlogSection data={cms?.blogs} />
 
       {/* 10. Lead Generation CTA Form */}
-      <CtaFormSection />
+      <CtaFormSection data={cms?.ctaForm} />
 
       {/* 11. FAQ Accordion */}
       <div className="relative overflow-x-clip">
@@ -208,11 +237,11 @@ export function PageContent() {
           className="block md:hidden absolute -top-[70px] -end-[84px] w-[230px] h-[230px] rounded-full bg-[#FF9900]/40 blur-[150px] pointer-events-none -z-[1]"
           aria-hidden="true"
         />
-        <Faq data={data.faqs} className="pb-0 lg:pb-[100px]" />
+        <Faq data={cms?.faqs ?? data.faqs} className="pb-0 lg:pb-[100px]" />
       </div>
 
       {/* 12. Conclusion Section */}
-      <ConclusionSection />
+      <ConclusionSection data={cms?.conclusion} />
     </main>
   );
 }

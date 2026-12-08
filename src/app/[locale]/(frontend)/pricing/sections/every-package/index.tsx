@@ -18,7 +18,21 @@ import { EVERY_PACKAGE_DATA } from "../../data/pricingData";
 import { IncludedFeaturesCard } from "./components/IncludedFeaturesCard";
 import { PackageShowcaseImage } from "./components/PackageShowcaseImage";
 
-export function EveryPackageSection() {
+export interface EveryPackageSectionProps {
+  title?: string;
+  description?: string;
+  photo?: { src: string; alt?: string };
+  priceTag?: { src: string; alt?: string };
+  items?: string[];
+}
+
+export function EveryPackageSection({
+  title = EVERY_PACKAGE_DATA.title,
+  description = EVERY_PACKAGE_DATA.description,
+  photo,
+  priceTag,
+  items,
+}: EveryPackageSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -91,20 +105,20 @@ export function EveryPackageSection() {
             ref={titleRef}
             className="font-dm-sans font-bold text-[30px] sm:text-[38px] lg:text-title-2 leading-[1.2] tracking-[-0.02em] text-navy"
           >
-            {EVERY_PACKAGE_DATA.title}
+            {title}
           </h2>
           <p
             ref={descRef}
             className="font-manrope font-normal text-[16px] sm:text-[17px] lg:text-heading-2 leading-[1.5] text-secondary mt-[16px]"
           >
-            {EVERY_PACKAGE_DATA.description}
+            {description}
           </p>
         </div>
 
         {/* 2-Column Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-[590fr_690fr] gap-[24px] lg:gap-[40px] items-stretch">
-          <IncludedFeaturesCard listRef={listRef} />
-          <PackageShowcaseImage />
+          <IncludedFeaturesCard listRef={listRef} items={items} priceTag={priceTag} />
+          <PackageShowcaseImage photo={photo} />
         </div>
       </div>
     </section>

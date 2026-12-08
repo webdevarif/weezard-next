@@ -8,6 +8,8 @@ import {
   pricingTierSummarySchema,
   processStepSchema,
   promoBannerSchema,
+  safeAssetUrlSchema,
+  safeHrefOrAssetSchema,
   statMetricSchema,
 } from "./shared";
 
@@ -44,7 +46,8 @@ export const homeSectionsSchema = z.object({
           title: z.string().min(1),
           description: z.string().min(1),
           image: imageRefSchema,
-          href: z.string().min(1),
+          href: safeHrefOrAssetSchema,
+          features: z.array(z.string().trim().min(1)).optional(),
         })
       )
       .min(1),
@@ -104,12 +107,12 @@ export const aboutUsSectionsSchema = z.object({
     mission: z.object({
       title: z.string().min(1),
       description: z.string().min(1),
-      icon: z.string().optional(),
+      icon: safeAssetUrlSchema.optional(),
     }),
     vision: z.object({
       title: z.string().min(1),
       description: z.string().min(1),
-      icon: z.string().optional(),
+      icon: safeAssetUrlSchema.optional(),
     }),
   }),
   whyChooseUs: z.object({
@@ -157,7 +160,7 @@ export const contactUsSectionsSchema = z.object({
         z.object({
           country: z.string().min(1),
           city: z.string().optional(),
-          flag: z.string().optional(),
+          flag: safeAssetUrlSchema.optional(),
         })
       )
       .default([]),

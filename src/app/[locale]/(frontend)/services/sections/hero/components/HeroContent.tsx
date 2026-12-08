@@ -17,16 +17,39 @@ import { Button } from "@/app/[locale]/components/ui/button";
 import { Link } from "@/lib/i18n/routing";
 import { GoArrowUpRight } from "react-icons/go";
 
-export const HeroContent: React.FC = () => {
+export interface ServicesHeroContentProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+export const HeroContent: React.FC<ServicesHeroContentProps> = ({
+  badge,
+  title,
+  subtitle = "From Branding design to full-stack development, we provide end-to-end digital solutions.",
+}) => {
   return (
     <div className="text-left w-full max-w-[650px] mx-0">
+      {badge && (
+        <motion.div variants={fadeInUp} className="mb-[12px]">
+          <span className="inline-flex rounded-full bg-blue/10 px-[14px] py-[4px] font-dm-sans text-[13px] font-semibold uppercase tracking-wide text-blue">
+            {badge}
+          </span>
+        </motion.div>
+      )}
       {/* Primary Hero Heading (Mobile: 40px/46px for clean 2-line wrap; sm: 48px/54px; Desktop 68297:36888: 72/700/85) */}
       <motion.h1
         variants={fadeInUp}
         className="text-[48px] leading-[54px] tracking-[-0.01em] lg:tracking-normal lg:text-[62px] min-[1220px]:text-[72px] lg:leading-[1.18] min-[1220px]:leading-[85px] mb-[8px] sm:mb-[16px] text-[#092856] font-bold font-dm-sans text-left"
       >
-        Designed to Grow <br className="hidden sm:inline" />
-        Your Business
+        {title ? (
+          title
+        ) : (
+          <>
+            Designed to Grow <br className="hidden sm:inline" />
+            Your Business
+          </>
+        )}
       </motion.h1>
 
       {/* Subtitle / Descriptive Copy (Mobile 68297:37092: Manrope 16/400/27; Desktop 68297:36889: 24/400/36) */}
@@ -34,7 +57,7 @@ export const HeroContent: React.FC = () => {
         variants={fadeInUp}
         className="font-manrope text-[16px] leading-[27px] sm:text-[18px] lg:text-[21px] min-[1220px]:text-[24px] font-normal text-[#495162] mb-[28px] sm:mb-[36px] lg:mb-[45px] max-w-full lg:max-w-[600px] lg:leading-[32px] min-[1220px]:leading-[36px] text-left"
       >
-        From Branding design to full-stack development, we provide end-to-end digital solutions.
+        {subtitle}
       </motion.p>
 
       {/* Call To Action Button: View Our Packages (Mobile 68297:37094: 48px, DM Sans 14/500/24; Desktop 68297:36890: 60px) */}

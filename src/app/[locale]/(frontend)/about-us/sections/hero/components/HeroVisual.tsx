@@ -11,8 +11,14 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import HeroIllustration from "../assets/hero-illustration.svg";
 import { gsap, animateImage, animateParallax } from "@/lib/animations/gsap";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
-export function HeroVisual() {
+export interface AboutHeroVisualProps {
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+export function HeroVisual({ imageSrc, imageAlt }: AboutHeroVisualProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
 
@@ -32,12 +38,26 @@ export function HeroVisual() {
   return (
     <div ref={wrapperRef} className="relative flex items-center justify-center lg:justify-end">
       <div ref={parallaxRef} className="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[598px]">
-        <Image
-          src={HeroIllustration}
-          alt="Weezard digital services and web solutions illustration"
-          priority
-          className="h-auto w-full select-none"
-        />
+        {imageSrc ? (
+          <SafeMediaImage
+            asset={{
+              secureUrl: imageSrc,
+              altText: imageAlt || "Weezard digital services and web solutions illustration",
+            }}
+            alt={imageAlt || "Weezard digital services and web solutions illustration"}
+            width={598}
+            height={480}
+            priority
+            className="h-auto w-full rounded-[16px] object-cover select-none"
+          />
+        ) : (
+          <Image
+            src={HeroIllustration}
+            alt="Weezard digital services and web solutions illustration"
+            priority
+            className="h-auto w-full select-none"
+          />
+        )}
       </div>
     </div>
   );

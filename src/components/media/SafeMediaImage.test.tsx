@@ -115,4 +115,29 @@ describe("SafeMediaImage", () => {
       "https://res.cloudinary.com/weezard-cloud/image/upload/logo.svg"
     );
   });
+
+  it("returns null safely for #anchor, javascript:, vbscript:, data:, and protocol-relative // URLs", () => {
+    const unsafeUrls = [
+      "#hero-section",
+      "javascript:alert(1)",
+      "vbscript:msgbox(1)",
+      "data:image/svg+xml,<svg/>",
+      "//evil.example.com/banner.png",
+      "/\\evil.example.com/banner.png",
+      "",
+    ];
+
+    for (const unsafeUrl of unsafeUrls) {
+      const { container, unmount } = render(
+        <SafeMediaImage
+          asset={{
+            secureUrl: unsafeUrl,
+            altText: "Unsafe asset",
+          }}
+        />
+      );
+      expect(container).toBeEmptyDOMElement();
+      unmount();
+    }
+  });
 });

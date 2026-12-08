@@ -13,7 +13,10 @@
 
 import React from "react";
 import Image from "next/image";
-import { WHY_CHOOSE_DATA } from "../../../data/pricingData";
+import {
+  WHY_CHOOSE_DATA,
+  type WhyChooseRowItem,
+} from "../../../data/pricingData";
 import WeezardLogoWhite from "../assets/weezard-logo-white.svg";
 import CheckMarkIcon from "../assets/check-mark.svg";
 import CloseMarkIcon from "../assets/close-mark.svg";
@@ -21,6 +24,7 @@ import CloseMarkIcon from "../assets/close-mark.svg";
 export interface WhyChooseMatrixProps {
   /** Ref attached to matrix rows for GSAP stagger reveal */
   rowsRef: React.RefObject<HTMLDivElement | null>;
+  rows?: WhyChooseRowItem[];
 }
 
 /**
@@ -46,7 +50,10 @@ function StatusIndicator({ available }: { available: boolean }) {
   );
 }
 
-export function WhyChooseMatrix({ rowsRef }: WhyChooseMatrixProps) {
+export function WhyChooseMatrix({
+  rowsRef,
+  rows = WHY_CHOOSE_DATA.rows,
+}: WhyChooseMatrixProps) {
   const mobileCards: Array<{
     key: "weezard" | "freelancers" | "diyBuilders" | "traditionalAgencies";
     title: string;
@@ -115,7 +122,7 @@ export function WhyChooseMatrix({ rowsRef }: WhyChooseMatrixProps) {
 
         {/* Comparison Rows (z-20) */}
         <div ref={rowsRef} className="relative z-20">
-          {WHY_CHOOSE_DATA.rows.map((row, index) => (
+          {rows.map((row, index) => (
             <div
               key={row.criteria}
               data-stagger-item
@@ -182,7 +189,7 @@ export function WhyChooseMatrix({ rowsRef }: WhyChooseMatrixProps) {
 
             {/* Card Rows (Figma: pt-19 pb-20, gap-20, px-30, Manrope 18/27) */}
             <div className="relative z-10 pt-[19px] pb-[20px] flex flex-col gap-[20px]">
-              {WHY_CHOOSE_DATA.rows.map((row, idx) => (
+              {rows.map((row, idx) => (
                 <React.Fragment key={row.criteria}>
                   {idx > 0 && (
                     <div className="w-full border-t border-solid border-[#D3D5E8]/[0.31]" />

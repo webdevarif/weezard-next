@@ -80,7 +80,13 @@ export default function OpportunitySection({ data }: OpportunitySectionProps) {
       className="overflow-x-clip pb-0 pt-[30px] lg:pb-0 lg:pt-[50px]"
     >
       <div className="container max-w-[1368px]">
-        <div className="grid grid-cols-1 gap-[32px] lg:grid-cols-[minmax(0,432fr)_minmax(0,768fr)] lg:gap-x-[80px]">
+        <div
+          className={
+            data.images.length > 0
+              ? "grid grid-cols-1 gap-[32px] lg:grid-cols-[minmax(0,432fr)_minmax(0,768fr)] lg:gap-x-[80px]"
+              : "grid grid-cols-1 gap-[32px]"
+          }
+        >
           <div className="flex flex-col gap-[20px] lg:sticky lg:top-[110px] lg:self-start lg:gap-[24px]">
             <h2
               ref={headingRef}
@@ -102,7 +108,9 @@ export default function OpportunitySection({ data }: OpportunitySectionProps) {
             </div>
           </div>
 
-          <OpportunityGallery images={data.images} />
+          {data.images.length > 0 && (
+            <OpportunityGallery images={data.images} />
+          )}
         </div>
       </div>
     </section>

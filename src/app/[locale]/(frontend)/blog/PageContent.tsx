@@ -1,10 +1,47 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import BlogHeroSection from "./sections/hero";
 import BlogFeedSection from "./sections/blog-feed";
 import Faq from "@/app/[locale]/components/sections/Faq";
 import { FaqDataProps } from "@/app/[locale]/components/sections/Faq/types";
+import { adaptBlogSections, adaptFaqData } from "@/lib/cms/page-adapters";
+import type { PublicBlogPostResult } from "@/lib/cms/public-readers";
+import { DEFAULT_BLOG_CATEGORIES } from "./sections/hero/components/CategoryFilters";
+
+export interface BlogPageContentProps {
+  sections?: Record<string, unknown>;
+  blogPosts?: PublicBlogPostResult[];
+}
+
+function buildBlogCategories(
+  blogPosts?: PublicBlogPostResult[]
+): string[] | undefined {
+  if (blogPosts === undefined) {
+    return undefined;
+  }
+
+  const seen = new Set<string>(["latest blog"]);
+  const categories: string[] = ["Latest Blog"];
+
+  for (const coreCategory of DEFAULT_BLOG_CATEGORIES) {
+    const normalized = coreCategory.trim().toLowerCase();
+    if (!normalized || seen.has(normalized)) continue;
+    seen.add(normalized);
+    categories.push(coreCategory);
+  }
+
+  for (const post of blogPosts) {
+    const raw = post.category?.trim();
+    if (!raw) continue;
+    const normalized = raw.toLowerCase();
+    if (seen.has(normalized)) continue;
+    seen.add(normalized);
+    categories.push(raw);
+  }
+
+  return categories;
+}
 
 export const blogFaqData: FaqDataProps = {
   title: "FAQs — About Weezard",
@@ -56,7 +93,14 @@ export const blogFaqData: FaqDataProps = {
  * 2. BlogFeedSection (Featured article, 38 categorized posts, 9 cards/page & pagination)
  * 3. Faq (FAQs — About Weezard 2-column layout with yellow circular minus & blue plus)
  */
-export function BlogPageContent() {
+export function BlogPageContent({ sections, blogPosts }: BlogPageContentProps) {
+  const cms = adaptBlogSections(sections);
+  const faqData = adaptFaqData(cms?.faqs, blogFaqData);
+  const categories = useMemo(
+    () => buildBlogCategories(blogPosts),
+    [blogPosts]
+  );
+
   const [activeCategory, setActiveCategory] = useState("Latest Blog");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -78,10 +122,16 @@ export function BlogPageContent() {
         activeCategory={activeCategory}
         onSelectCategory={handleSelectCategory}
         onSearch={handleSearch}
+        categories={categories}
+        badge={cms?.hero.badge}
+        title={cms?.hero.title}
+        subtitle={cms?.hero.subtitle}
+        backgroundImage={cms?.hero.backgroundImage}
       />
 
       {/* 2. Blog Cards Feed Section with Dynamic Pagination */}
       <BlogFeedSection
+        posts={blogPosts}
         activeCategory={activeCategory}
         searchQuery={searchQuery}
         currentPage={currentPage}
@@ -89,7 +139,7 @@ export function BlogPageContent() {
       />
 
       {/* 3. FAQs — About Weezard Section */}
-      <Faq data={blogFaqData} className="pb-0 lg:pb-[100px]" />
+      <Faq data={faqData} className="pb-0 lg:pb-[100px]" />
     </main>
   );
 }

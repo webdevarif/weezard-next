@@ -3,10 +3,12 @@
 import { staggerContainer } from '@/lib/animations';
 import { gsap, animateTextReveal, animateCardTilt } from '@/lib/animations/gsap';
 import { motion } from 'framer-motion';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { Link } from '@/lib/i18n/routing';
 import type { StaticImageData } from 'next/image';
+import SafeMediaImage from '@/components/media/SafeMediaImage';
+import type { SeedTestimonial } from '@/lib/seed-data';
 import AuthorPic1 from './assets/author-pic-1.png';
 import AuthorPic2 from './assets/author-pic-2.png';
 import AuthorPic3 from './assets/author-pic-3.png';
@@ -14,7 +16,27 @@ import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, Ca
 import { Button } from '@/app/[locale]/components/ui/button';
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 
-const TestimonialsSection = () => {
+function getInitials(name: string): string {
+    const parts = name
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    if (parts.length === 0) return "?";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+const TestimonialsSection = ({
+    title = "See Our Client Testimonials and Be the Judge",
+    subtitle,
+    cta,
+    testimonials,
+}: {
+    title?: string;
+    subtitle?: string;
+    cta?: { label: string; href: string };
+    testimonials?: SeedTestimonial[];
+}) => {
     const sectionRef = useRef<HTMLElement>(null);
     const headingRef = useRef<HTMLHeadingElement>(null);
     const descRef = useRef<HTMLDivElement>(null);
@@ -91,8 +113,28 @@ const TestimonialsSection = () => {
                 text: "Seamlessly evisculate B2B infrastructures for integrated solutions. Energistically deliver error-free methodologies whereas open-source testing procedures. Enthusiastically utilize technically sound interfaces whereas client-focused.",
                 ratings: 4.5,
             },
-        ]
-    }
+        ] as TestimonialCardData[],
+    };
+
+    const resolvedCards: TestimonialCardData[] = useMemo(() => {
+        if (testimonials === undefined) {
+            return data.list;
+        }
+        if (testimonials.length === 0) {
+            return [];
+        }
+        const sorted = [...testimonials].sort((a, b) => a.sortOrder - b.sortOrder);
+        const featured = sorted.filter((t) => t.isFeatured);
+        const selected = featured.length > 0 ? featured : sorted;
+        return selected.map((t) => ({
+            authorPic: t.authorAvatarUrl ?? null,
+            name: t.authorName,
+            text: t.quote,
+            ratings: t.rating,
+        }));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [testimonials]);
+
     return (
         <motion.section ref={sectionRef} className='py-[60px] lg:py-[120px] space-y-[50px] bg-[#EEF2F9]'
             variants={staggerContainer}
@@ -101,10 +143,10 @@ const TestimonialsSection = () => {
             <div className="container max-w-[1050px]">
                 <div className="space-y-[10px] lg:text-center">
                     <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>Testimonials</span>
-                    <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">See Our Client Testimonials and Be the Judge</h3>
+                    <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
                     <div ref={descRef}>
                         <ExpandableParagraph 
-                            text={data.content}
+                            text={subtitle || data.content}
                             className="text-[14px] leading-[22px] lg:text-heading-2 font-normal text-secondary"
                             variant="blue"
                             align="left"
@@ -114,52 +156,90 @@ const TestimonialsSection = () => {
             </div>
 
             <div className="container space-y-[30px]">
-                {/* Mobile Slider */}
-                <Carousel className="w-full">
-                    <CarouselContent className="">
-                        {data.list.map((card, index) => (
-                            <CarouselItem key={index} className="basis-[80%] md:basis-1/2 lg:basis-1/3 ps-[ps-10px] pe-[5px] lg:ps-[25px] lg:pe-[10px]">
-                                <TestimonialCard card={card} />
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                    <CarouselPrevious className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-[#495162] text-[#495162] bg-transparent hover:bg-purple hover:border-purple hover:text-white transition-colors' />
-                    <CarouselNext className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-[#495162] text-[#495162] bg-transparent hover:bg-purple hover:border-purple hover:text-white transition-colors' />
-
-                    <div className="flex justify-center items-center">
-                        <Button variant={'outline'} className='rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]' asChild>
-                            <Link href={'/reviews'}>
-                                See More Reviews
-                            </Link>
-                        </Button>         
-                        <CarouselDots className='lg:hidden ml-auto [&_.carousel-bullet]:bg-[#D9D9D9] [&_.carousel-bullet-active]:!bg-[#305CD8]'/>
+                {resolvedCards.length === 0 ? (
+                    <div className="space-y-[30px]">
+                        <div className="rounded-[16px] border border-[#DAE2ED] bg-white px-6 py-12 text-center shadow-[0_8px_30px_rgba(9,40,86,0.06)]">
+                            <p className="font-dm-sans text-[20px] font-bold text-navy mb-2">
+                                No client testimonials yet.
+                            </p>
+                            <p className="font-manrope text-[15px] text-secondary">
+                                Approved client reviews will appear here automatically.
+                            </p>
+                        </div>
+                        <div className="flex justify-center items-center">
+                            <Button variant={'outline'} className='rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]' asChild>
+                                <Link href={cta?.href || '/reviews'}>
+                                    {cta?.label || 'See More Reviews'}
+                                </Link>
+                            </Button>
+                        </div>
                     </div>
-                </Carousel>
+                ) : (
+                    /* Mobile & Desktop Slider */
+                    <Carousel className="w-full">
+                        <CarouselContent className="">
+                            {resolvedCards.map((card, index) => (
+                                <CarouselItem key={index} className="basis-[80%] md:basis-1/2 lg:basis-1/3 ps-[ps-10px] pe-[5px] lg:ps-[25px] lg:pe-[10px]">
+                                    <TestimonialCard card={card} />
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                        <CarouselPrevious className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-[#495162] text-[#495162] bg-transparent hover:bg-purple hover:border-purple hover:text-white transition-colors' />
+                        <CarouselNext className='hidden lg:inline-flex w-[50px] h-[50px] border border-solid border-[#495162] text-[#495162] bg-transparent hover:bg-purple hover:border-purple hover:text-white transition-colors' />
+
+                        <div className="flex justify-center items-center">
+                            <Button variant={'outline'} className='rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]' asChild>
+                                <Link href={cta?.href || '/reviews'}>
+                                    {cta?.label || 'See More Reviews'}
+                                </Link>
+                            </Button>         
+                            <CarouselDots className='lg:hidden ml-auto [&_.carousel-bullet]:bg-[#D9D9D9] [&_.carousel-bullet-active]:!bg-[#305CD8]'/>
+                        </div>
+                    </Carousel>
+                )}
             </div>
         </motion.section>
     )
 }
-interface TestimonialCard {
-  authorPic: StaticImageData;
+interface TestimonialCardData {
+  authorPic: StaticImageData | string | null;
   name: string;
   text: string;
   ratings: number;
 }
 
-const TestimonialCard = ({ card }: { card: TestimonialCard }) => {
-    const fullStars = Math.floor(card.ratings) 
-    const decimal = card.ratings - fullStars 
-    const hasHalfStar = decimal >= 0.25 && decimal < 0.75 
-    const extraFull = decimal >= 0.75 ? 1 : 0 
-    const totalFilled = fullStars + extraFull 
+const TestimonialCard = ({ card }: { card: TestimonialCardData }) => {
+    const clampedRatings = Math.max(0, Math.min(5, card.ratings));
+    const fullStars = Math.floor(clampedRatings);
+    const decimal = clampedRatings - fullStars;
+    const hasHalfStar = decimal >= 0.25 && decimal < 0.75;
+    const extraFull = decimal >= 0.75 ? 1 : 0;
+    const totalFilled = fullStars + extraFull;
     const totalStars = 5;
 
     return (
         <div className="testimonial-tilt-card flex flex-col h-full text-center group/card">
             {/* AUTHOR PIC */}
             <div className="mx-auto relative z-[1] -mb-[30px] lg:-mb-[50px] w-[90px] min-w-[90px] lg:w-[115px] lg:min-w-[115px] aspect-[1] rounded-full p-[2px] bg-[linear-gradient(135deg,#C7B0FE_0%,#305CD8_100%)]">
-                <div className="relative w-full h-full rounded-full overflow-hidden">
-                    <Image src={card.authorPic} alt={''} fill style={{objectFit: 'cover', objectPosition: 'center'}}/>
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#EEF2F9]">
+                    {typeof card.authorPic === "string" && card.authorPic.trim().length > 0 ? (
+                        <SafeMediaImage
+                            asset={{ secureUrl: card.authorPic, altText: card.name }}
+                            alt={card.name}
+                            fill
+                            sizes="115px"
+                            className="object-cover object-center"
+                        />
+                    ) : card.authorPic && typeof card.authorPic === "object" ? (
+                        <Image src={card.authorPic} alt={card.name} fill style={{objectFit: 'cover', objectPosition: 'center'}}/>
+                    ) : (
+                        <div
+                            className="w-full h-full flex items-center justify-center bg-[#EEF2F9] text-navy font-dm-sans font-semibold text-[28px] lg:text-[34px] select-none"
+                            aria-label={card.name}
+                        >
+                            {getInitials(card.name)}
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -168,11 +248,11 @@ const TestimonialCard = ({ card }: { card: TestimonialCard }) => {
             <div className="p-[16px] lg:p-[40px] pt-[50px] lg:pt-[70px] rounded-[11px] lg:rounded-[19px] bg-white">
                  {/* STAR RATINGS */}
                 <div className="flex justify-center gap-[5px] mb-[6px]">
-                    {[...Array(fullStars)].map((_, i) => (
+                    {[...Array(totalFilled)].map((_, i) => (
                         <StarFull key={`full-${i}`} />
                     ))}
                     { hasHalfStar && <StarHalf />}
-                    {[...Array( totalStars - totalFilled - ( hasHalfStar ? 1 : 0 ))].map(( _, i) => <StarEmpty key={`empty-${i}`} />)}
+                    {[...Array( Math.max(0, totalStars - totalFilled - ( hasHalfStar ? 1 : 0 )) )].map(( _, i) => <StarEmpty key={`empty-${i}`} />)}
                 </div>
                 {/* NAME */}
                 <h4 className="text-body-base lg:text-heading-2 font-semibold text-navy">{card.name}</h4>

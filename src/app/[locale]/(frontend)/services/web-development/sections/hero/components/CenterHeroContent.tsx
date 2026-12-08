@@ -4,11 +4,13 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import laptopWebp from "../../../assets/hero/laptop.webp";
-import { HeroDataType, webDevelopmentData } from "../../../content";
+import { webDevelopmentData } from "../../../content";
+import type { HeroSectionData } from "../types";
 
 interface CenterHeroContentProps {
-  data?: HeroDataType;
+  data?: HeroSectionData;
 }
 
 /**
@@ -22,9 +24,10 @@ interface CenterHeroContentProps {
  * - CTA Button: Y=534px, width 390px, height 48px
  */
 export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
-  data = webDevelopmentData.hero
+  data = webDevelopmentData.hero,
 }) => {
-  const { rating, title, description, cta } = data;
+  const { rating, title, description, cta, centerImage } = data as HeroSectionData;
+  const resolvedCenterImage = centerImage ?? laptopWebp;
 
   return (
     <div className="relative z-30 flex flex-col items-center text-center max-w-[390px] sm:max-w-[680px] lg:max-w-[720px] mx-auto pt-[215px] sm:pt-10 pb-[235px] sm:pb-8 px-2 sm:px-4">
@@ -45,21 +48,39 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
       {/* 2. Dynamic Headline matching Figma structure (Figma Y=262px) */}
       <h1 className="font-dm-sans text-[42px] sm:text-5xl lg:text-[72px] font-bold text-[#092856] tracking-[-0.02em] leading-[1.14] lg:leading-[85px] mb-3 sm:mb-5">
         <span className="text-[#305CD8] block sm:inline">{title.primary}</span>
-        <span className="inline-flex items-center align-middle mx-1 translate-y-[-2px] sm:translate-y-[-4px] lg:translate-y-[-6px]">
-          <span className="relative w-[56.35px] h-[36.97px] sm:w-[84px] sm:h-[55px] lg:w-[105.42px] lg:h-[69.17px] inline-block -rotate-[15deg]">
-            <Image
-              src={laptopWebp}
-              alt="Laptop Website Preview"
-              width={105}
-              height={69}
-              className="w-full h-full object-contain"
-              priority
-            />
-          </span>
-        </span>
-        <span className="text-[#092856]">{title.accent}</span>{" "}
-        <br className="hidden sm:inline" />
-        <span className="text-[#092856]">{title.highlight}</span>
+        {title.accent || title.highlight ? (
+          <>
+            <span className="inline-flex items-center align-middle mx-1 translate-y-[-2px] sm:translate-y-[-4px] lg:translate-y-[-6px]">
+              <span className="relative w-[56.35px] h-[36.97px] sm:w-[84px] sm:h-[55px] lg:w-[105.42px] lg:h-[69.17px] inline-block -rotate-[15deg]">
+                {typeof resolvedCenterImage === "string" ? (
+                  <SafeMediaImage
+                    asset={{
+                      secureUrl: resolvedCenterImage,
+                      altText: "Website Preview",
+                    }}
+                    alt="Website Preview"
+                    width={105}
+                    height={69}
+                    className="w-full h-full object-contain"
+                    priority
+                  />
+                ) : (
+                  <Image
+                    src={resolvedCenterImage}
+                    alt="Laptop Website Preview"
+                    width={105}
+                    height={69}
+                    className="w-full h-full object-contain"
+                    priority
+                  />
+                )}
+              </span>
+            </span>
+            <span className="text-[#092856]">{title.accent}</span>{" "}
+            <br className="hidden sm:inline" />
+            <span className="text-[#092856]">{title.highlight}</span>
+          </>
+        ) : null}
       </h1>
 
       {/* 3. Dynamic Subtitle / Description (Figma Y=384px) */}

@@ -12,12 +12,16 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { GoArrowUpRight } from "react-icons/go";
+import { Link } from "@/lib/i18n/routing";
+import { Button } from "@/app/[locale]/components/ui/button";
 import { DotGridBackground } from "./components/DotGridBackground";
 import { PortfolioHeader } from "./components/PortfolioHeader";
 import { PortfolioCategoryFilter } from "./components/PortfolioCategoryFilter";
 import { PortfolioVerticalSlider } from "./components/PortfolioVerticalSlider";
 import { PortfolioMobileCarousel } from "./components/PortfolioMobileCarousel";
 import { CategoryFilterItem, PortfolioItem } from "./types";
+import type { SeedPortfolioItem } from "@/lib/seed-data";
 
 // Local image assets
 import Banner1 from "./assets/banner-1.jpg";
@@ -96,21 +100,61 @@ const PORTFOLIO_ITEMS: PortfolioItem[] = [
   { id: 8, category: "SEO", image: Banner3 },
 ];
 
-const Portfolio: React.FC = () => {
+export interface HomePortfolioProps {
+  title?: string;
+  subtitle?: string;
+  cta?: { label: string; href: string };
+  banners?: { src: string; alt?: string }[];
+  portfolioItems?: SeedPortfolioItem[];
+}
+
+const Portfolio: React.FC<HomePortfolioProps> = ({
+  title,
+  subtitle,
+  cta,
+  banners,
+  portfolioItems,
+}) => {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+
+  const resolvedItems: PortfolioItem[] = useMemo(() => {
+    if (portfolioItems !== undefined) {
+      const featured = portfolioItems.filter((item) => item.isFeatured);
+      const nonFeatured = portfolioItems.filter((item) => !item.isFeatured);
+      return [...featured, ...nonFeatured].map((item) => ({
+        id: item.slug,
+        slug: item.slug,
+        title: item.title,
+        category: item.category,
+        image: item.thumbnailUrl,
+      }));
+    }
+
+    if (!banners || banners.length === 0) {
+      return PORTFOLIO_ITEMS;
+    }
+    return PORTFOLIO_ITEMS.map((item, idx) => ({
+      ...item,
+      image: banners[idx % banners.length]?.src || item.image,
+    }));
+  }, [banners, portfolioItems]);
 
   // Dynamically filter items based on the active category pill
   const filteredItems = useMemo(() => {
-    if (activeCategory.toLowerCase() === "all") {
-      return PORTFOLIO_ITEMS;
+    if (resolvedItems.length === 0) {
+      return [];
     }
-    const filtered = PORTFOLIO_ITEMS.filter((item) =>
-      item.category.toLowerCase().includes(activeCategory.toLowerCase()) ||
-      activeCategory.toLowerCase().includes(item.category.toLowerCase())
+    if (activeCategory.toLowerCase() === "all") {
+      return resolvedItems;
+    }
+    const filtered = resolvedItems.filter(
+      (item) =>
+        item.category.toLowerCase().includes(activeCategory.toLowerCase()) ||
+        activeCategory.toLowerCase().includes(item.category.toLowerCase())
     );
     // Fallback to all items if a category has no items yet
-    return filtered.length > 0 ? filtered : PORTFOLIO_ITEMS;
-  }, [activeCategory]);
+    return filtered.length > 0 ? filtered : resolvedItems;
+  }, [activeCategory, resolvedItems]);
 
   return (
     <section className="relative w-full py-20 lg:py-28 overflow-hidden bg-white">
@@ -127,18 +171,48 @@ const Portfolio: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Header and Interactive Floating Filter Buttons */}
           <div className="col-span-1 lg:col-span-5 flex flex-col justify-center">
-            <PortfolioHeader />
+            <PortfolioHeader title={title} description={subtitle} />
             <PortfolioCategoryFilter
               categories={CATEGORIES}
               activeCategory={activeCategory}
               onSelectCategory={setActiveCategory}
             />
+            {cta?.label && cta?.href && (
+              <div className="mt-[24px] lg:mt-[32px]">
+                <Button
+                  variant="outline"
+                  className="rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]"
+                  asChild
+                >
+                  <Link
+                    href={cta.href}
+                    className="inline-flex items-center gap-[8px]"
+                  >
+                    <span>{cta.label}</span>
+                    <GoArrowUpRight className="!h-[18px] !w-[18px]" />
+                  </Link>
+                </Button>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Dynamic Project Showcase (Vertical Ticker on Desktop, Carousel on Mobile) */}
           <div className="col-span-1 lg:col-span-7">
-            <PortfolioVerticalSlider items={filteredItems} />
-            <PortfolioMobileCarousel items={filteredItems} />
+            {filteredItems.length > 0 ? (
+              <>
+                <PortfolioVerticalSlider items={filteredItems} />
+                <PortfolioMobileCarousel items={filteredItems} />
+              </>
+            ) : (
+              <div className="rounded-[16px] border border-[#CCD4EB] bg-white/80 p-10 text-center shadow-[0_8px_30px_rgba(9,40,86,0.06)]">
+                <p className="font-dm-sans text-[20px] font-bold text-navy mb-2">
+                  No portfolio projects yet
+                </p>
+                <p className="font-manrope text-[15px] text-secondary">
+                  Published case studies will appear here automatically.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

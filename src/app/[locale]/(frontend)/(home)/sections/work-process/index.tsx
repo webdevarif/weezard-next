@@ -8,14 +8,30 @@ import MettingIcon from './assets/metting-icon.svg';
 import LaunchGrowIcon from './assets/launch-grow-icon.svg';
 import DesignBuildIcon from './assets/design-build-icon.svg';
 import GetCustomStrategyIcon from './assets/get-custom-strategy-icon.svg';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { GoArrowUpRight } from 'react-icons/go';
 import { Link } from '@/lib/i18n/routing';
 import { motion } from 'framer-motion';
 import { animationModes, childAnimations } from '@/lib/animations/framer';
 import { gsap, animateScrollTimeline, animateTextReveal, animateMagnetic } from '@/lib/animations/gsap';
+import SafeMediaImage from '@/components/media/SafeMediaImage';
 
-const ProcessSection = () => {
+export interface ProcessSectionProps {
+  title?: string;
+  subtitle?: string;
+  steps?: {
+    step?: string | number;
+    title: string;
+    description: string;
+    image?: string;
+  }[];
+}
+
+const ProcessSection: React.FC<ProcessSectionProps> = ({
+  title = "See Our Work Process for Fully managed IT Services",
+  subtitle = "Weezard’s process is designed for efficiency and success. We start by scheduling a consultation to understand your goals and needs. From there, we build a custom strategy that leverages our expertise in IT services. Our team works diligently to execute your plan by keeping you updated and informed every step of the way. After launching your solution, we continue to monitor performance and make necessary adjustments. In one way or another, we ensure your business sees continuous growth and success in the digital world.",
+  steps: stepsOverride,
+}) => {
   // Animation mode options: 'onLoad' | 'onScroll' | 'onScrollSlow'
   const animationMode = 'onScroll'; // Change this to switch modes
 
@@ -63,7 +79,12 @@ const ProcessSection = () => {
     };
   }, []);
   
-  const steps = [
+  const defaultSteps: {
+    icon: StaticImageData | string;
+    title: string;
+    description: string;
+    stepNumber: string;
+  }[] = [
     {
         icon: MettingIcon,
         title: 'Schedule a Meeting',
@@ -90,6 +111,20 @@ const ProcessSection = () => {
     }
   ];
 
+  const steps = stepsOverride && stepsOverride.length > 0
+    ? stepsOverride.map((item, idx) => ({
+        icon: item.image || defaultSteps[idx % defaultSteps.length].icon,
+        title: item.title,
+        description: item.description,
+        stepNumber:
+          item.step !== undefined && item.step !== ""
+            ? typeof item.step === "number"
+              ? `step ${item.step}`
+              : String(item.step)
+            : `step ${idx + 1}`,
+      }))
+    : defaultSteps;
+
   return (
     <motion.section 
         ref={sectionRef}
@@ -115,14 +150,14 @@ const ProcessSection = () => {
               </span>
               
               <h2 ref={headingRef} className="text-[32px] leading-[45px] lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] lg:leading-tight mb-6 max-w-[480px]">
-                See Our Work Process for Fully managed IT Services
+                {title}
               </h2>
             </div>
             
             {/* Right Side - Description */}
             <div className="">
               <ExpandableParagraph
-                text="Weezard’s process is designed for efficiency and success. We start by scheduling a consultation to understand your goals and needs. From there, we build a custom strategy that leverages our expertise in IT services. Our team works diligently to execute your plan by keeping you updated and informed every step of the way. After launching your solution, we continue to monitor performance and make necessary adjustments. In one way or another, we ensure your business sees continuous growth and success in the digital world."
+                text={subtitle}
                 className="text-[14px] leading-[22px] lg:text-heading-2 font-normal text-secondary"
                 variant="blue"
                 align="left"
@@ -156,7 +191,17 @@ const ProcessSection = () => {
                     )}
                     
                   {/* Icon Bubble */}
-                  <Image src={step.icon} className='mx-auto mb-[36px]' alt="" />
+                  {typeof step.icon === "string" ? (
+                    <SafeMediaImage
+                      asset={{ secureUrl: step.icon, altText: step.title }}
+                      alt={step.title}
+                      width={96}
+                      height={96}
+                      className='mx-auto mb-[36px] object-contain'
+                    />
+                  ) : (
+                    <Image src={step.icon} className='mx-auto mb-[36px]' alt="" />
+                  )}
                   
                   {/* Step Content */}
                   <h4 className="text-heading-1 font-dm-sans font-bold text-navy mb-[6px]">{step.title}</h4>
@@ -200,7 +245,17 @@ const ProcessSection = () => {
                     )}
                     
                     {/* Icon Bubble */}
-                    <Image src={step.icon} className='mx-auto mb-[36px]' alt="" />
+                    {typeof step.icon === "string" ? (
+                      <SafeMediaImage
+                        asset={{ secureUrl: step.icon, altText: step.title }}
+                        alt={step.title}
+                        width={96}
+                        height={96}
+                        className='mx-auto mb-[36px] object-contain'
+                      />
+                    ) : (
+                      <Image src={step.icon} className='mx-auto mb-[36px]' alt="" />
+                    )}
                     
                     {/* Step Content */}
                     <h4 className="text-heading-1 font-dm-sans font-bold text-navy mb-[6px]">{step.title}</h4>

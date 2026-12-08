@@ -92,3 +92,18 @@ export type Testimonial = Prisma.TestimonialModel
  * 
  */
 export type Lead = Prisma.LeadModel
+/**
+ * Model NavigationMenu
+ * 
+ */
+export type NavigationMenu = Prisma.NavigationMenuModel
+/**
+ * Model NavigationMenuItem
+ * 
+ */
+export type NavigationMenuItem = Prisma.NavigationMenuItemModel
+/**
+ * Model SiteChromeConfig
+ * 
+ */
+export type SiteChromeConfig = Prisma.SiteChromeConfigModel

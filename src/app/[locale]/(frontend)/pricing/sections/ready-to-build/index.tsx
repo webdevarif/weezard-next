@@ -23,11 +23,25 @@ import {
   animateMagnetic,
 } from "@/lib/animations/gsap";
 import ReadyToBuildBanner from "./assets/ready-to-build-banner.png";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
+import { Link } from "@/lib/i18n/routing";
 
 const DESCRIPTION_TEXT =
   "Join the growing list of smart small businesses choosing Weezard to handle their web presence with care and confidence. Let’s turn your ideas into a fully working website that works hard for your goals.";
 
-export function ReadyToBuildSection() {
+export interface ReadyToBuildSectionProps {
+  title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
+  bannerImage?: { src: string; alt?: string };
+}
+
+export function ReadyToBuildSection({
+  title = "Ready to Build the Website Your Business Deserves?",
+  description = DESCRIPTION_TEXT,
+  cta,
+  bannerImage,
+}: ReadyToBuildSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descDesktopRef = useRef<HTMLParagraphElement>(null);
@@ -107,7 +121,7 @@ export function ReadyToBuildSection() {
               ref={titleRef}
               className="font-dm-sans font-bold text-[32px] sm:text-[38px] lg:text-[45px] leading-[1.2] tracking-[-0.02em] text-navy"
             >
-              Ready to Build the Website Your Business Deserves?
+              {title}
             </h2>
 
             {/* Desktop Subtitle */}
@@ -115,13 +129,13 @@ export function ReadyToBuildSection() {
               ref={descDesktopRef}
               className="hidden md:block mt-[14px] font-manrope font-normal text-[17px] lg:text-[18px] leading-[1.55] text-secondary max-w-[640px]"
             >
-              {DESCRIPTION_TEXT}
+              {description}
             </p>
 
             {/* Mobile Expandable Subtitle */}
             <div ref={descMobileRef} className="block md:hidden mt-[10px]">
               <ExpandableParagraph
-                text={DESCRIPTION_TEXT}
+                text={description}
                 lines={3}
                 variant="blue"
                 align="center"
@@ -136,15 +150,26 @@ export function ReadyToBuildSection() {
               variant="default"
               className="w-full md:w-auto h-[48px] sm:h-[56px] rounded-full bg-blue hover:bg-blue/90 text-white px-[28px] font-dm-sans font-semibold text-[15px] sm:text-[16px] shadow-[0_9px_35px_rgba(48,92,216,0.28)] transition-colors"
             >
-              <a
-                ref={ctaRef}
-                href="#pricing-plans"
-                onClick={handleScrollToPlans}
-                className="inline-flex items-center justify-center gap-[8px]"
-              >
-                <span>Pick Your Package</span>
-                <GoArrowUpRight className="!w-[18px] !h-[18px]" />
-              </a>
+              {!cta?.href || cta.href.startsWith("#") ? (
+                <a
+                  ref={ctaRef}
+                  href={cta?.href || "#pricing-plans"}
+                  onClick={handleScrollToPlans}
+                  className="inline-flex items-center justify-center gap-[8px]"
+                >
+                  <span>{cta?.label || "Pick Your Package"}</span>
+                  <GoArrowUpRight className="!w-[18px] !h-[18px]" />
+                </a>
+              ) : (
+                <Link
+                  ref={ctaRef}
+                  href={cta.href}
+                  className="inline-flex items-center justify-center gap-[8px]"
+                >
+                  <span>{cta.label}</span>
+                  <GoArrowUpRight className="!w-[18px] !h-[18px]" />
+                </Link>
+              )}
             </Button>
           </div>
         </div>
@@ -154,13 +179,31 @@ export function ReadyToBuildSection() {
           ref={imageWrapRef}
           className="relative w-full aspect-[390/320] sm:aspect-[16/9] lg:aspect-[1320/629] rounded-[16px] overflow-hidden shadow-[0_16px_50px_rgba(9,40,86,0.08)]"
         >
-          <Image
-            src={ReadyToBuildBanner}
-            alt="Small business owner reviewing website strategy with Weezard"
-            fill
-            sizes="(max-width: 768px) 100vw, 1320px"
-            className="object-cover object-center"
-          />
+          {bannerImage?.src ? (
+            <SafeMediaImage
+              asset={{
+                secureUrl: bannerImage.src,
+                altText:
+                  bannerImage.alt ||
+                  "Small business owner reviewing website strategy with Weezard",
+              }}
+              alt={
+                bannerImage.alt ||
+                "Small business owner reviewing website strategy with Weezard"
+              }
+              fill
+              sizes="(max-width: 768px) 100vw, 1320px"
+              className="object-cover object-center"
+            />
+          ) : (
+            <Image
+              src={ReadyToBuildBanner}
+              alt="Small business owner reviewing website strategy with Weezard"
+              fill
+              sizes="(max-width: 768px) 100vw, 1320px"
+              className="object-cover object-center"
+            />
+          )}
           {/* Subtle bottom royal-blue atmospheric tint matching Figma */}
           <div
             aria-hidden="true"

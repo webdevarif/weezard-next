@@ -17,9 +17,19 @@ import FeatureCardsList from "./components/FeatureCardsList";
 
 export interface WhyChooseUsSectionProps {
   bannerImage?: StaticImageData | string;
+  title?: string;
+  items?: Array<{
+    title: string;
+    description: string;
+    icon?: string;
+  }>;
 }
 
-export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ bannerImage }) => {
+export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
+  bannerImage,
+  title,
+  items,
+}) => {
   return (
     <section className="relative py-[60px] sm:py-[75px] lg:py-[105px] bg-white overflow-x-clip">
       {/* Desktop Ambient Glows (Figma 64724:8468) */}
@@ -37,8 +47,8 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({ bannerIm
 
           {/* Right Column (Desktop) / Top (Mobile): Title, Narrative & 4 Colored Cards (6 cols) */}
           <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col justify-center">
-            <WhyChooseUsHeader />
-            <FeatureCardsList />
+            <WhyChooseUsHeader title={title} />
+            <FeatureCardsList items={items} />
           </div>
         </div>
       </div>

@@ -35,6 +35,25 @@ export interface SafeMediaImageProps {
 const DEFAULT_FALLBACK_WIDTH = 1200;
 const DEFAULT_FALLBACK_HEIGHT = 800;
 
+/**
+ * Allows only root-relative paths (/... excluding // and /\) or http(s):// URLs.
+ * Rejects #anchors, javascript:, vbscript:, data:, and malformed strings that would throw in next/image.
+ */
+function isSafeAssetSrc(candidate?: string | null): candidate is string {
+  if (!candidate) return false;
+  const trimmed = candidate.trim();
+  if (!trimmed || trimmed.startsWith("#")) return false;
+  if (trimmed.startsWith("/")) {
+    return !trimmed.startsWith("//") && !trimmed.startsWith("/\\");
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export default function SafeMediaImage({
   asset,
   alt,
@@ -45,12 +64,17 @@ export default function SafeMediaImage({
   className,
   priority = false,
 }: SafeMediaImageProps) {
+  const resolvedSrc = asset?.secureUrl?.trim() ?? "";
+  if (!isSafeAssetSrc(resolvedSrc)) {
+    return null;
+  }
+
   const resolvedAlt = alt ?? asset.altText ?? asset.filename ?? "";
   const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim();
 
   const isSvg =
     asset.mimeType === "image/svg+xml" ||
-    asset.secureUrl.toLowerCase().endsWith(".svg");
+    resolvedSrc.toLowerCase().endsWith(".svg");
 
   const isCloudinaryHost = (candidate?: string | null): boolean => {
     if (!candidate) return false;
@@ -66,10 +90,10 @@ export default function SafeMediaImage({
   };
 
   const isCloudinaryUrl =
-    isCloudinaryHost(asset.secureUrl) || isCloudinaryHost(asset.url);
+    isCloudinaryHost(resolvedSrc) || isCloudinaryHost(asset.url);
 
   if (!isSvg && Boolean(cloudName) && isCloudinaryUrl) {
-    const cldSrc = asset.publicId || asset.secureUrl;
+    const cldSrc = asset.publicId || resolvedSrc;
 
     if (fill) {
       return (
@@ -105,7 +129,7 @@ export default function SafeMediaImage({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={asset.secureUrl}
+        src={resolvedSrc}
         alt={resolvedAlt}
         width={fill ? undefined : (width ?? asset.width ?? undefined)}
         height={fill ? undefined : (height ?? asset.height ?? undefined)}
@@ -119,12 +143,12 @@ export default function SafeMediaImage({
     );
   }
 
-  const isLocalAsset = asset.secureUrl.startsWith("/");
+  const isLocalAsset = resolvedSrc.startsWith("/");
 
   if (fill) {
     return (
       <Image
-        src={asset.secureUrl}
+        src={resolvedSrc}
         alt={resolvedAlt}
         fill
         sizes={sizes ?? "100vw"}
@@ -137,7 +161,7 @@ export default function SafeMediaImage({
 
   return (
     <Image
-      src={asset.secureUrl}
+      src={resolvedSrc}
       alt={resolvedAlt}
       width={width ?? asset.width ?? DEFAULT_FALLBACK_WIDTH}
       height={height ?? asset.height ?? DEFAULT_FALLBACK_HEIGHT}

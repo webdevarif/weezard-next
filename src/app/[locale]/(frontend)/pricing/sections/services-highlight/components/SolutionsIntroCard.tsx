@@ -13,17 +13,22 @@ import Image from "next/image";
 import { animateCardTilt } from "@/lib/animations/gsap";
 import { SERVICES_HIGHLIGHT_DATA } from "../../../data/pricingData";
 import ServicesVisual from "../assets/services-highlight-visual.webp";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 export interface SolutionsIntroCardProps {
   /** Ref passed to the H2 title for Layer 2 GSAP text reveal */
   titleRef: React.RefObject<HTMLHeadingElement | null>;
   /** Ref passed to the description paragraph for Layer 2 GSAP text reveal */
   descRef: React.RefObject<HTMLParagraphElement | null>;
+  title?: string;
+  visual?: { src: string; alt?: string };
 }
 
 export function SolutionsIntroCard({
   titleRef,
   descRef,
+  title = SERVICES_HIGHLIGHT_DATA.title,
+  visual,
 }: SolutionsIntroCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +48,7 @@ export function SolutionsIntroCard({
           ref={titleRef}
           className="font-dm-sans font-bold text-[28px] sm:text-[36px] lg:text-title-2 leading-[1.2] tracking-[-0.02em] text-navy"
         >
-          {SERVICES_HIGHLIGHT_DATA.title}
+          {title}
         </h2>
         <p
           ref={descRef}
@@ -58,11 +63,24 @@ export function SolutionsIntroCard({
         aria-hidden="true"
         className="pointer-events-none select-none absolute -bottom-[110px] sm:-bottom-[130px] right-0 w-[290px] sm:w-[370px] lg:w-[429px] rounded-tl-[16px] overflow-hidden"
       >
-        <Image
-          src={ServicesVisual}
-          alt=""
-          className="w-full h-auto object-contain"
-        />
+        {visual?.src ? (
+          <SafeMediaImage
+            asset={{
+              secureUrl: visual.src,
+              altText: visual.alt || "",
+            }}
+            alt={visual.alt || ""}
+            width={429}
+            height={429}
+            className="w-full h-auto object-contain"
+          />
+        ) : (
+          <Image
+            src={ServicesVisual}
+            alt=""
+            className="w-full h-auto object-contain"
+          />
+        )}
       </div>
     </div>
   );

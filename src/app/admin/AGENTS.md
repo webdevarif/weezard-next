@@ -8,7 +8,8 @@ This area holds the standalone admin authentication pages, the protected dashboa
 - Dashboard shell & overview: `src/app/admin/(dashboard)/layout.tsx`, `src/app/admin/(dashboard)/page.tsx`
 - Shared dashboard components (`AdminShell`, `AdminSidebar`, `AdminTopBar`, `MediaPicker`): `src/app/admin/(dashboard)/components/`
 - Media library UI: `src/app/admin/(dashboard)/media/`
-- Governing specs: `docs/specs/0003-admin-authentication-dashboard-shell/index.md`, `docs/specs/0004-media-library-image-upload.md`
+- CMS modules (`pages`, `services`, `blog`, `pricing`, `portfolio`, `testimonials`, `leads`): `src/app/admin/(dashboard)/`
+- Governing specs: `docs/specs/0003-admin-authentication-dashboard-shell/index.md` through `docs/specs/0011-contact-consultation-leads-inbox.md`
 
 ## Conventions
 

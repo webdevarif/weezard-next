@@ -13,10 +13,23 @@ import {
   animateTextReveal,
   animateStagger,
 } from "@/lib/animations/gsap";
-import { COMPARISON_TABLE_DATA } from "../../data/pricingData";
+import {
+  COMPARISON_TABLE_DATA,
+  type ComparisonRowItem,
+} from "../../data/pricingData";
 import { ComparisonMatrix } from "./components/ComparisonMatrix";
 
-export function ComparisonTableSection() {
+export interface ComparisonTableSectionProps {
+  title?: string;
+  subtitle?: string;
+  rows?: ComparisonRowItem[];
+}
+
+export function ComparisonTableSection({
+  title = COMPARISON_TABLE_DATA.title,
+  subtitle = COMPARISON_TABLE_DATA.description,
+  rows,
+}: ComparisonTableSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -83,18 +96,18 @@ export function ComparisonTableSection() {
             ref={titleRef}
             className="font-dm-sans font-bold text-[30px] sm:text-[38px] lg:text-title-2 leading-[1.2] tracking-[-0.02em] text-navy"
           >
-            {COMPARISON_TABLE_DATA.title}
+            {title}
           </h2>
           <p
             ref={descRef}
             className="font-manrope font-normal text-[16px] sm:text-[17px] lg:text-heading-2 leading-[1.5] text-secondary mt-[16px] max-w-[780px] mx-auto"
           >
-            {COMPARISON_TABLE_DATA.description}
+            {subtitle}
           </p>
         </div>
 
         {/* Plan Comparison Table */}
-        <ComparisonMatrix bodyRef={bodyRef} />
+        <ComparisonMatrix bodyRef={bodyRef} rows={rows} />
       </div>
     </section>
   );

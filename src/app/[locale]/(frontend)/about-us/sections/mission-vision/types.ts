@@ -9,7 +9,7 @@ import type { StaticImageData } from "next/image";
 export interface MissionVisionItem {
   title: string;
   description: string;
-  icon: StaticImageData;
+  icon: StaticImageData | string;
   iconAlt: string;
   elevated?: boolean;
 }

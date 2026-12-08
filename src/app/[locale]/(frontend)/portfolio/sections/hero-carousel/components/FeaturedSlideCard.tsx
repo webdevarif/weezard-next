@@ -15,6 +15,7 @@ import Image from "next/image";
 import { AlertCircle } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import { FeaturedSlideCardProps } from "../types";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 /**
  * Displays a single featured portfolio showcase card inside the hero carousel.
@@ -22,20 +23,39 @@ import { FeaturedSlideCardProps } from "../types";
 export const FeaturedSlideCard: React.FC<FeaturedSlideCardProps> = ({
   slide,
 }) => {
+  const imageString =
+    typeof slide.image === "string" ? slide.image.trim() : null;
+
   return (
     <Link
       href={`/portfolio/${slide.slug}`}
       className="group relative block w-full h-[440px] sm:h-[480px] md:h-[580px] lg:h-[680px] xl:h-[783px] rounded-[16px] overflow-hidden bg-navy shadow-[0_20px_60px_rgba(9,40,86,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4"
     >
-      {/* Featured Showcase Image */}
-      <Image
-        src={slide.image}
-        alt={slide.title}
-        fill
-        priority
-        sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1320px"
-        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-      />
+      {/* Featured Showcase Image or Navy Placeholder */}
+      {imageString ? (
+        <SafeMediaImage
+          asset={{ secureUrl: imageString, altText: slide.title }}
+          alt={slide.title}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1320px"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+        />
+      ) : slide.image && typeof slide.image !== "string" ? (
+        <Image
+          src={slide.image}
+          alt={slide.title}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1320px"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(60%_70%_at_20%_20%,rgba(48,92,216,0.45)_0%,transparent_65%),radial-gradient(50%_60%_at_80%_25%,rgba(144,61,209,0.35)_0%,transparent_70%),linear-gradient(135deg,#092856_0%,#113775_60%,#092856_100%)]"
+        />
+      )}
 
       {/* Bottom Blue Gradient Overlay matching Figma 65023:4132 */}
       <div

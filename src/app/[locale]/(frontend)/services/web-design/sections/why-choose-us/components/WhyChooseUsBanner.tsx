@@ -11,6 +11,7 @@ import React from "react";
 import Image, { StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import { Link } from "@/lib/i18n/routing";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { fadeInUp } from "@/lib/animations/framer";
 import DefaultWhyChoosePhoto from "../../../assets/why_choose_us/why-choose-banner.png";
 
@@ -30,14 +31,28 @@ export const WhyChooseUsBanner: React.FC<WhyChooseUsBannerProps> = ({
       className="relative w-full aspect-[635/865] rounded-[20px] sm:rounded-[24px] lg:rounded-[28px] overflow-hidden shadow-[0_15px_40px_rgba(20,40,90,0.08)] border border-black/[0.04] bg-[#F5F7FA]"
     >
       {/* High-Resolution Team Collaboration Photo */}
-      <Image
-        src={bannerImage}
-        alt="Weezard Web Design Team Collaboration"
-        fill
-        priority
-        className="object-cover"
-        sizes="(max-width: 1024px) 100vw, 635px"
-      />
+      {typeof bannerImage === "string" ? (
+        <SafeMediaImage
+          asset={{
+            secureUrl: bannerImage,
+            altText: "Weezard Web Design Team Collaboration",
+          }}
+          alt="Weezard Web Design Team Collaboration"
+          fill
+          priority
+          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 635px"
+        />
+      ) : (
+        <Image
+          src={bannerImage}
+          alt="Weezard Web Design Team Collaboration"
+          fill
+          priority
+          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 635px"
+        />
+      )}
 
       {/* Subtle bottom gradient to enhance depth */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />

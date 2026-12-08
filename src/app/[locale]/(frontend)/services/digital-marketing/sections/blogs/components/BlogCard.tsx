@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image, { type StaticImageData } from "next/image";
 import { Link } from "@/lib/i18n/routing";
-import { gsap, animateCardTilt } from "@/lib/animations/gsap";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
+import { animateCardTilt } from "@/lib/animations/gsap";
 
 export interface BlogArticleItem {
   id: string;
@@ -13,6 +15,10 @@ export interface BlogArticleItem {
   excerpt: string;
   href: string;
   accentColor?: string;
+  image?: {
+    src: StaticImageData | string;
+    alt?: string;
+  };
 }
 
 interface BlogCardProps {
@@ -41,6 +47,30 @@ export const BlogCard: React.FC<BlogCardProps> = ({ article }) => {
       className="group relative flex flex-col justify-between rounded-[16px] bg-white border border-[#E2E8F5] p-6 sm:p-8 shadow-[0_12px_36px_rgba(37,75,148,0.06)] hover:border-[#305CD8]/40 hover:shadow-[0_20px_50px_rgba(37,75,148,0.12)] transition-colors duration-300"
     >
       <div>
+        {article.image?.src && (
+          <div className="relative w-full h-[180px] rounded-[12px] overflow-hidden mb-5 bg-[#EEF2F9]">
+            {typeof article.image.src === "string" ? (
+              <SafeMediaImage
+                asset={{
+                  secureUrl: article.image.src,
+                  altText: article.image.alt || article.title,
+                }}
+                alt={article.image.alt || article.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 380px"
+                className="object-cover"
+              />
+            ) : (
+              <Image
+                src={article.image.src}
+                alt={article.image.alt || article.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 380px"
+                className="object-cover"
+              />
+            )}
+          </div>
+        )}
         <div className="flex items-center justify-between gap-3 mb-5">
           <span
             className="inline-flex items-center px-3 py-1 rounded-full text-xs font-dm-sans font-semibold text-white"

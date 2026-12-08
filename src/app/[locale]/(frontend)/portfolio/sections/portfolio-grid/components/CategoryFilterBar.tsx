@@ -28,7 +28,8 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
       className="flex flex-wrap items-center justify-start lg:justify-center gap-[6px] sm:gap-4 mb-6 sm:mb-9 lg:mb-10"
     >
       {categories.map((category) => {
-        const isActive = activeCategory === category;
+        const isActive =
+          activeCategory.trim().toLowerCase() === category.trim().toLowerCase();
 
         return (
           <motion.button

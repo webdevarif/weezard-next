@@ -301,6 +301,7 @@ export type MediaAssetWhereInput = {
   blogCovers?: Prisma.BlogPostListRelationFilter
   portfolioThumbs?: Prisma.PortfolioItemListRelationFilter
   portfolioMedia?: Prisma.PortfolioMediaListRelationFilter
+  siteChromeLogos?: Prisma.SiteChromeConfigListRelationFilter
 }
 
 export type MediaAssetOrderByWithRelationInput = {
@@ -323,6 +324,7 @@ export type MediaAssetOrderByWithRelationInput = {
   blogCovers?: Prisma.BlogPostOrderByRelationAggregateInput
   portfolioThumbs?: Prisma.PortfolioItemOrderByRelationAggregateInput
   portfolioMedia?: Prisma.PortfolioMediaOrderByRelationAggregateInput
+  siteChromeLogos?: Prisma.SiteChromeConfigOrderByRelationAggregateInput
 }
 
 export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -348,6 +350,7 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   blogCovers?: Prisma.BlogPostListRelationFilter
   portfolioThumbs?: Prisma.PortfolioItemListRelationFilter
   portfolioMedia?: Prisma.PortfolioMediaListRelationFilter
+  siteChromeLogos?: Prisma.SiteChromeConfigListRelationFilter
 }, "id" | "publicId">
 
 export type MediaAssetOrderByWithAggregationInput = {
@@ -411,6 +414,7 @@ export type MediaAssetCreateInput = {
   blogCovers?: Prisma.BlogPostCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUncheckedCreateInput = {
@@ -432,6 +436,7 @@ export type MediaAssetUncheckedCreateInput = {
   blogCovers?: Prisma.BlogPostUncheckedCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUpdateInput = {
@@ -453,6 +458,7 @@ export type MediaAssetUpdateInput = {
   blogCovers?: Prisma.BlogPostUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateInput = {
@@ -474,6 +480,7 @@ export type MediaAssetUncheckedUpdateInput = {
   blogCovers?: Prisma.BlogPostUncheckedUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetCreateManyInput = {
@@ -729,6 +736,22 @@ export type MediaAssetUpdateOneRequiredWithoutPortfolioMediaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutPortfolioMediaInput, Prisma.MediaAssetUpdateWithoutPortfolioMediaInput>, Prisma.MediaAssetUncheckedUpdateWithoutPortfolioMediaInput>
 }
 
+export type MediaAssetCreateNestedOneWithoutSiteChromeLogosInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutSiteChromeLogosInput, Prisma.MediaAssetUncheckedCreateWithoutSiteChromeLogosInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutSiteChromeLogosInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneWithoutSiteChromeLogosNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutSiteChromeLogosInput, Prisma.MediaAssetUncheckedCreateWithoutSiteChromeLogosInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutSiteChromeLogosInput
+  upsert?: Prisma.MediaAssetUpsertWithoutSiteChromeLogosInput
+  disconnect?: Prisma.MediaAssetWhereInput | boolean
+  delete?: Prisma.MediaAssetWhereInput | boolean
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutSiteChromeLogosInput, Prisma.MediaAssetUpdateWithoutSiteChromeLogosInput>, Prisma.MediaAssetUncheckedUpdateWithoutSiteChromeLogosInput>
+}
+
 export type MediaAssetCreateWithoutUploadedByInput = {
   id?: string
   publicId: string
@@ -747,6 +770,7 @@ export type MediaAssetCreateWithoutUploadedByInput = {
   blogCovers?: Prisma.BlogPostCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUncheckedCreateWithoutUploadedByInput = {
@@ -767,6 +791,7 @@ export type MediaAssetUncheckedCreateWithoutUploadedByInput = {
   blogCovers?: Prisma.BlogPostUncheckedCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetCreateOrConnectWithoutUploadedByInput = {
@@ -833,6 +858,7 @@ export type MediaAssetCreateWithoutServicesHeroInput = {
   blogCovers?: Prisma.BlogPostCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUncheckedCreateWithoutServicesHeroInput = {
@@ -853,6 +879,7 @@ export type MediaAssetUncheckedCreateWithoutServicesHeroInput = {
   blogCovers?: Prisma.BlogPostUncheckedCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetCreateOrConnectWithoutServicesHeroInput = {
@@ -889,6 +916,7 @@ export type MediaAssetUpdateWithoutServicesHeroInput = {
   blogCovers?: Prisma.BlogPostUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutServicesHeroInput = {
@@ -909,6 +937,7 @@ export type MediaAssetUncheckedUpdateWithoutServicesHeroInput = {
   blogCovers?: Prisma.BlogPostUncheckedUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetCreateWithoutBlogCoversInput = {
@@ -929,6 +958,7 @@ export type MediaAssetCreateWithoutBlogCoversInput = {
   servicesHero?: Prisma.ServiceCreateNestedManyWithoutHeroImageInput
   portfolioThumbs?: Prisma.PortfolioItemCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUncheckedCreateWithoutBlogCoversInput = {
@@ -949,6 +979,7 @@ export type MediaAssetUncheckedCreateWithoutBlogCoversInput = {
   servicesHero?: Prisma.ServiceUncheckedCreateNestedManyWithoutHeroImageInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutThumbnailInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetCreateOrConnectWithoutBlogCoversInput = {
@@ -985,6 +1016,7 @@ export type MediaAssetUpdateWithoutBlogCoversInput = {
   servicesHero?: Prisma.ServiceUpdateManyWithoutHeroImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutBlogCoversInput = {
@@ -1005,6 +1037,7 @@ export type MediaAssetUncheckedUpdateWithoutBlogCoversInput = {
   servicesHero?: Prisma.ServiceUncheckedUpdateManyWithoutHeroImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetCreateWithoutPortfolioThumbsInput = {
@@ -1025,6 +1058,7 @@ export type MediaAssetCreateWithoutPortfolioThumbsInput = {
   servicesHero?: Prisma.ServiceCreateNestedManyWithoutHeroImageInput
   blogCovers?: Prisma.BlogPostCreateNestedManyWithoutCoverImageInput
   portfolioMedia?: Prisma.PortfolioMediaCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUncheckedCreateWithoutPortfolioThumbsInput = {
@@ -1045,6 +1079,7 @@ export type MediaAssetUncheckedCreateWithoutPortfolioThumbsInput = {
   servicesHero?: Prisma.ServiceUncheckedCreateNestedManyWithoutHeroImageInput
   blogCovers?: Prisma.BlogPostUncheckedCreateNestedManyWithoutCoverImageInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedCreateNestedManyWithoutMediaAssetInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetCreateOrConnectWithoutPortfolioThumbsInput = {
@@ -1081,6 +1116,7 @@ export type MediaAssetUpdateWithoutPortfolioThumbsInput = {
   servicesHero?: Prisma.ServiceUpdateManyWithoutHeroImageNestedInput
   blogCovers?: Prisma.BlogPostUpdateManyWithoutCoverImageNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutPortfolioThumbsInput = {
@@ -1101,6 +1137,7 @@ export type MediaAssetUncheckedUpdateWithoutPortfolioThumbsInput = {
   servicesHero?: Prisma.ServiceUncheckedUpdateManyWithoutHeroImageNestedInput
   blogCovers?: Prisma.BlogPostUncheckedUpdateManyWithoutCoverImageNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetCreateWithoutPortfolioMediaInput = {
@@ -1121,6 +1158,7 @@ export type MediaAssetCreateWithoutPortfolioMediaInput = {
   servicesHero?: Prisma.ServiceCreateNestedManyWithoutHeroImageInput
   blogCovers?: Prisma.BlogPostCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemCreateNestedManyWithoutThumbnailInput
+  siteChromeLogos?: Prisma.SiteChromeConfigCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetUncheckedCreateWithoutPortfolioMediaInput = {
@@ -1141,6 +1179,7 @@ export type MediaAssetUncheckedCreateWithoutPortfolioMediaInput = {
   servicesHero?: Prisma.ServiceUncheckedCreateNestedManyWithoutHeroImageInput
   blogCovers?: Prisma.BlogPostUncheckedCreateNestedManyWithoutCoverImageInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutThumbnailInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedCreateNestedManyWithoutHeaderLogoInput
 }
 
 export type MediaAssetCreateOrConnectWithoutPortfolioMediaInput = {
@@ -1177,6 +1216,7 @@ export type MediaAssetUpdateWithoutPortfolioMediaInput = {
   servicesHero?: Prisma.ServiceUpdateManyWithoutHeroImageNestedInput
   blogCovers?: Prisma.BlogPostUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUpdateManyWithoutThumbnailNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutPortfolioMediaInput = {
@@ -1197,6 +1237,107 @@ export type MediaAssetUncheckedUpdateWithoutPortfolioMediaInput = {
   servicesHero?: Prisma.ServiceUncheckedUpdateManyWithoutHeroImageNestedInput
   blogCovers?: Prisma.BlogPostUncheckedUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedUpdateManyWithoutThumbnailNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedUpdateManyWithoutHeaderLogoNestedInput
+}
+
+export type MediaAssetCreateWithoutSiteChromeLogosInput = {
+  id?: string
+  publicId: string
+  url: string
+  secureUrl: string
+  filename: string
+  mimeType: string
+  bytes: number
+  width?: number | null
+  height?: number | null
+  altText?: string | null
+  folder?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  uploadedBy?: Prisma.AdminUserCreateNestedOneWithoutMediaAssetsInput
+  servicesHero?: Prisma.ServiceCreateNestedManyWithoutHeroImageInput
+  blogCovers?: Prisma.BlogPostCreateNestedManyWithoutCoverImageInput
+  portfolioThumbs?: Prisma.PortfolioItemCreateNestedManyWithoutThumbnailInput
+  portfolioMedia?: Prisma.PortfolioMediaCreateNestedManyWithoutMediaAssetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutSiteChromeLogosInput = {
+  id?: string
+  publicId: string
+  url: string
+  secureUrl: string
+  filename: string
+  mimeType: string
+  bytes: number
+  width?: number | null
+  height?: number | null
+  altText?: string | null
+  folder?: string | null
+  uploadedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  servicesHero?: Prisma.ServiceUncheckedCreateNestedManyWithoutHeroImageInput
+  blogCovers?: Prisma.BlogPostUncheckedCreateNestedManyWithoutCoverImageInput
+  portfolioThumbs?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutThumbnailInput
+  portfolioMedia?: Prisma.PortfolioMediaUncheckedCreateNestedManyWithoutMediaAssetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutSiteChromeLogosInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutSiteChromeLogosInput, Prisma.MediaAssetUncheckedCreateWithoutSiteChromeLogosInput>
+}
+
+export type MediaAssetUpsertWithoutSiteChromeLogosInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutSiteChromeLogosInput, Prisma.MediaAssetUncheckedUpdateWithoutSiteChromeLogosInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutSiteChromeLogosInput, Prisma.MediaAssetUncheckedCreateWithoutSiteChromeLogosInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutSiteChromeLogosInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutSiteChromeLogosInput, Prisma.MediaAssetUncheckedUpdateWithoutSiteChromeLogosInput>
+}
+
+export type MediaAssetUpdateWithoutSiteChromeLogosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  secureUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  bytes?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  folder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedBy?: Prisma.AdminUserUpdateOneWithoutMediaAssetsNestedInput
+  servicesHero?: Prisma.ServiceUpdateManyWithoutHeroImageNestedInput
+  blogCovers?: Prisma.BlogPostUpdateManyWithoutCoverImageNestedInput
+  portfolioThumbs?: Prisma.PortfolioItemUpdateManyWithoutThumbnailNestedInput
+  portfolioMedia?: Prisma.PortfolioMediaUpdateManyWithoutMediaAssetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutSiteChromeLogosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  secureUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  bytes?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  folder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  servicesHero?: Prisma.ServiceUncheckedUpdateManyWithoutHeroImageNestedInput
+  blogCovers?: Prisma.BlogPostUncheckedUpdateManyWithoutCoverImageNestedInput
+  portfolioThumbs?: Prisma.PortfolioItemUncheckedUpdateManyWithoutThumbnailNestedInput
+  portfolioMedia?: Prisma.PortfolioMediaUncheckedUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetCreateManyUploadedByInput = {
@@ -1233,6 +1374,7 @@ export type MediaAssetUpdateWithoutUploadedByInput = {
   blogCovers?: Prisma.BlogPostUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutUploadedByInput = {
@@ -1253,6 +1395,7 @@ export type MediaAssetUncheckedUpdateWithoutUploadedByInput = {
   blogCovers?: Prisma.BlogPostUncheckedUpdateManyWithoutCoverImageNestedInput
   portfolioThumbs?: Prisma.PortfolioItemUncheckedUpdateManyWithoutThumbnailNestedInput
   portfolioMedia?: Prisma.PortfolioMediaUncheckedUpdateManyWithoutMediaAssetNestedInput
+  siteChromeLogos?: Prisma.SiteChromeConfigUncheckedUpdateManyWithoutHeaderLogoNestedInput
 }
 
 export type MediaAssetUncheckedUpdateManyWithoutUploadedByInput = {
@@ -1281,6 +1424,7 @@ export type MediaAssetCountOutputType = {
   blogCovers: number
   portfolioThumbs: number
   portfolioMedia: number
+  siteChromeLogos: number
 }
 
 export type MediaAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1288,6 +1432,7 @@ export type MediaAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   blogCovers?: boolean | MediaAssetCountOutputTypeCountBlogCoversArgs
   portfolioThumbs?: boolean | MediaAssetCountOutputTypeCountPortfolioThumbsArgs
   portfolioMedia?: boolean | MediaAssetCountOutputTypeCountPortfolioMediaArgs
+  siteChromeLogos?: boolean | MediaAssetCountOutputTypeCountSiteChromeLogosArgs
 }
 
 /**
@@ -1328,6 +1473,13 @@ export type MediaAssetCountOutputTypeCountPortfolioMediaArgs<ExtArgs extends run
   where?: Prisma.PortfolioMediaWhereInput
 }
 
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountSiteChromeLogosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SiteChromeConfigWhereInput
+}
+
 
 export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1349,6 +1501,7 @@ export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   blogCovers?: boolean | Prisma.MediaAsset$blogCoversArgs<ExtArgs>
   portfolioThumbs?: boolean | Prisma.MediaAsset$portfolioThumbsArgs<ExtArgs>
   portfolioMedia?: boolean | Prisma.MediaAsset$portfolioMediaArgs<ExtArgs>
+  siteChromeLogos?: boolean | Prisma.MediaAsset$siteChromeLogosArgs<ExtArgs>
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mediaAsset"]>
 
@@ -1412,6 +1565,7 @@ export type MediaAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   blogCovers?: boolean | Prisma.MediaAsset$blogCoversArgs<ExtArgs>
   portfolioThumbs?: boolean | Prisma.MediaAsset$portfolioThumbsArgs<ExtArgs>
   portfolioMedia?: boolean | Prisma.MediaAsset$portfolioMediaArgs<ExtArgs>
+  siteChromeLogos?: boolean | Prisma.MediaAsset$siteChromeLogosArgs<ExtArgs>
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MediaAssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1429,6 +1583,7 @@ export type $MediaAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
     blogCovers: Prisma.$BlogPostPayload<ExtArgs>[]
     portfolioThumbs: Prisma.$PortfolioItemPayload<ExtArgs>[]
     portfolioMedia: Prisma.$PortfolioMediaPayload<ExtArgs>[]
+    siteChromeLogos: Prisma.$SiteChromeConfigPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1844,6 +1999,7 @@ export interface Prisma__MediaAssetClient<T, Null = never, ExtArgs extends runti
   blogCovers<T extends Prisma.MediaAsset$blogCoversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$blogCoversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlogPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfolioThumbs<T extends Prisma.MediaAsset$portfolioThumbsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$portfolioThumbsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfolioMedia<T extends Prisma.MediaAsset$portfolioMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$portfolioMediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  siteChromeLogos<T extends Prisma.MediaAsset$siteChromeLogosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$siteChromeLogosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SiteChromeConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2400,6 +2556,30 @@ export type MediaAsset$portfolioMediaArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.PortfolioMediaScalarFieldEnum | Prisma.PortfolioMediaScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.siteChromeLogos
+ */
+export type MediaAsset$siteChromeLogosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SiteChromeConfig
+   */
+  select?: Prisma.SiteChromeConfigSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SiteChromeConfig
+   */
+  omit?: Prisma.SiteChromeConfigOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SiteChromeConfigInclude<ExtArgs> | null
+  where?: Prisma.SiteChromeConfigWhereInput
+  orderBy?: Prisma.SiteChromeConfigOrderByWithRelationInput | Prisma.SiteChromeConfigOrderByWithRelationInput[]
+  cursor?: Prisma.SiteChromeConfigWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SiteChromeConfigScalarFieldEnum | Prisma.SiteChromeConfigScalarFieldEnum[]
 }
 
 /**

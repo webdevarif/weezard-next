@@ -12,12 +12,13 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { gsap, animateTextReveal } from "@/lib/animations/gsap";
+import type { SeedTestimonial } from "@/lib/seed-data";
 import {
   CLIENT_REVIEWS,
   REVIEW_CATEGORIES,
   REVIEWS_PER_PAGE,
 } from "./data";
-import { ReviewCategory, ReviewItem } from "./types";
+import { ReviewItem } from "./types";
 import { CategoryTabs } from "./components/CategoryTabs";
 import { TestimonialCard } from "./components/TestimonialCard";
 import { Pagination } from "./components/Pagination";
@@ -37,34 +38,69 @@ function distributeIntoColumns(
   return cols;
 }
 
+export interface ReviewsTestimonialsSectionProps {
+  title?: string;
+  categories?: string[];
+  testimonials?: SeedTestimonial[];
+}
+
 /**
  * Filterable & paginated client testimonials section.
  */
-export default function ReviewsTestimonialsSection() {
+export default function ReviewsTestimonialsSection({
+  title = "What Our Clients Say About Us",
+  categories,
+  testimonials,
+}: ReviewsTestimonialsSectionProps) {
+  const resolvedCategories =
+    categories && categories.length > 0 ? categories : REVIEW_CATEGORIES;
+
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const [activeCategory, setActiveCategory] = useState<ReviewCategory>("All");
+  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  // Filter reviews by selected service category
+  // Use live CMS/DB testimonials whenever provided (even when []); only fall back to static when undefined
+  const sourceReviews: ReviewItem[] = useMemo(() => {
+    if (testimonials === undefined) {
+      return CLIENT_REVIEWS;
+    }
+    return testimonials.map((t, idx) => ({
+      id: t.externalId || `${t.authorName}-${idx}`,
+      category: t.category,
+      rating: t.rating,
+      quote: t.quote,
+      name: t.authorName,
+      role:
+        [t.authorRole, t.companyName].filter(Boolean).join(", ") || t.category,
+      avatar: t.authorAvatarUrl ?? null,
+      featured: t.isFeatured,
+    }));
+  }, [testimonials]);
+
+  // Filter reviews case-insensitively by selected service category
   const filteredReviews = useMemo(() => {
-    if (activeCategory === "All") return CLIENT_REVIEWS;
-    return CLIENT_REVIEWS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory.toLowerCase() === "all") return sourceReviews;
+    const normalized = activeCategory.toLowerCase();
+    return sourceReviews.filter(
+      (item) => item.category.toLowerCase() === normalized
+    );
+  }, [activeCategory, sourceReviews]);
 
   const totalPages = Math.max(
     1,
     Math.ceil(filteredReviews.length / REVIEWS_PER_PAGE)
   );
+  const safeCurrentPage = Math.min(currentPage, totalPages);
 
   // Slice reviews for the active page
   const paginatedReviews = useMemo(() => {
-    const start = (currentPage - 1) * REVIEWS_PER_PAGE;
+    const start = (safeCurrentPage - 1) * REVIEWS_PER_PAGE;
     return filteredReviews.slice(start, start + REVIEWS_PER_PAGE);
-  }, [filteredReviews, currentPage]);
+  }, [filteredReviews, safeCurrentPage]);
 
   // 3 masonry columns for desktop matching Figma's 3-column layout
   const desktopColumns = useMemo(
@@ -72,7 +108,7 @@ export default function ReviewsTestimonialsSection() {
     [paginatedReviews]
   );
 
-  const handleCategoryChange = (category: ReviewCategory) => {
+  const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
     setCurrentPage(1);
   };
@@ -134,7 +170,7 @@ export default function ReviewsTestimonialsSection() {
     }, gridRef);
 
     return () => ctx.revert();
-  }, [activeCategory, currentPage]);
+  }, [activeCategory, safeCurrentPage, paginatedReviews.length]);
 
   return (
     <section
@@ -148,7 +184,7 @@ export default function ReviewsTestimonialsSection() {
             ref={titleRef}
             className="font-dm-sans font-bold text-navy text-[32px] sm:text-[38px] lg:text-[45px] leading-[45px] lg:leading-[54px] tracking-normal lg:tracking-[-0.02em]"
           >
-            What Our Clients Say About Us
+            {title}
           </h2>
           <p
             ref={subtitleRef}
@@ -160,38 +196,49 @@ export default function ReviewsTestimonialsSection() {
 
         {/* Category Filter Tabs */}
         <CategoryTabs
-          categories={REVIEW_CATEGORIES}
+          categories={resolvedCategories}
           activeCategory={activeCategory}
           onSelectCategory={handleCategoryChange}
         />
 
-        {/* Staggered Masonry Cards */}
-        <div ref={gridRef} className="w-full">
-          {/* Desktop 3-column staggered masonry matching Figma */}
-          <div className="hidden lg:grid lg:grid-cols-3 gap-[32px] xl:gap-[45px] items-start">
-            {desktopColumns.map((columnItems, colIndex) => (
-              <div
-                key={colIndex}
-                className="flex flex-col gap-[32px] xl:gap-[45px]"
-              >
-                {columnItems.map((review) => (
-                  <TestimonialCard key={review.id} review={review} />
-                ))}
-              </div>
-            ))}
+        {/* Staggered Masonry Cards or Empty State */}
+        {paginatedReviews.length === 0 ? (
+          <div className="w-full rounded-[16px] border border-[#E1E1E1] bg-[#F8FAFC] px-6 py-12 text-center">
+            <p className="font-dm-sans text-[20px] font-bold text-navy mb-2">
+              No client reviews found in this category yet.
+            </p>
+            <p className="font-manrope text-[15px] text-secondary">
+              Approved client testimonials will appear here automatically.
+            </p>
           </div>
+        ) : (
+          <div ref={gridRef} className="w-full">
+            {/* Desktop 3-column staggered masonry matching Figma */}
+            <div className="hidden lg:grid lg:grid-cols-3 gap-[32px] xl:gap-[45px] items-start">
+              {desktopColumns.map((columnItems, colIndex) => (
+                <div
+                  key={colIndex}
+                  className="flex flex-col gap-[32px] xl:gap-[45px]"
+                >
+                  {columnItems.map((review) => (
+                    <TestimonialCard key={review.id} review={review} />
+                  ))}
+                </div>
+              ))}
+            </div>
 
-          {/* Mobile / Tablet responsive grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] md:gap-[24px] lg:hidden">
-            {paginatedReviews.map((review) => (
-              <TestimonialCard key={review.id} review={review} />
-            ))}
+            {/* Mobile / Tablet responsive grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] md:gap-[24px] lg:hidden">
+              {paginatedReviews.map((review) => (
+                <TestimonialCard key={review.id} review={review} />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Pagination Controls */}
         <Pagination
-          currentPage={currentPage}
+          currentPage={safeCurrentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
         />

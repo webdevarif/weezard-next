@@ -1,7 +1,9 @@
+import type { StaticImageData } from "next/image";
+
 export interface TestimonialAuthor {
   name: string;
   role: string;
-  avatar: string;
+  avatar: StaticImageData | string;
 }
 
 export interface TestimonialItem {

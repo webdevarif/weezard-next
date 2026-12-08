@@ -12,13 +12,19 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { ChooseUsVisual } from "@/app/[locale]/(frontend)/about-us/sections/why-choose-us/components/ChooseUsVisual";
 
-export const WhyChooseUsGraphic: React.FC = () => {
+export interface WhyChooseUsGraphicProps {
+  bannerImage?: { src: string; alt?: string };
+}
+
+export const WhyChooseUsGraphic: React.FC<WhyChooseUsGraphicProps> = ({
+  bannerImage,
+}) => {
   return (
     <motion.div
       variants={fadeInUp}
       className="relative w-full max-w-[620px] mx-auto lg:mx-0"
     >
-      <ChooseUsVisual />
+      <ChooseUsVisual bannerImage={bannerImage} />
     </motion.div>
   );
 };

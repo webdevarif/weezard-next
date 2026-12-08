@@ -15,6 +15,7 @@ import { Button } from "@/app/[locale]/components/ui/button";
 import { Input } from "@/app/[locale]/components/ui/input";
 import { Textarea } from "@/app/[locale]/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { submitPublicLead } from "@/lib/leads/submit-lead";
 import { ContactFormErrors, ContactFormValues } from "../types";
 
 export interface ContactFormCardProps {
@@ -38,6 +39,8 @@ const INITIAL_VALUES: ContactFormValues = {
   message: "",
 };
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 /**
  * Interactive contact inquiry form card with validation and feedback state.
  */
@@ -46,7 +49,10 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
   submitBtnRef,
 }) => {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (
@@ -57,6 +63,9 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
   const validate = (): ContactFormErrors => {
@@ -66,25 +75,71 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
     }
     if (!values.email.trim()) {
       nextErrors.email = "Please enter your email address.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    } else if (!EMAIL_PATTERN.test(values.email.trim())) {
       nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!values.message.trim()) {
+      nextErrors.message = "Please enter a message.";
     }
     return nextErrors;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setSubmitted(true);
+
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const result = await submitPublicLead({
+        source: "CONTACT_FORM",
+        name: values.fullName.trim(),
+        email: values.email.trim(),
+        phone: values.phone.trim() || null,
+        company: values.businessName.trim() || null,
+        preferredContactTime: values.preferredTime.trim() || null,
+        message: values.message.trim(),
+        ...(honeypot ? { honeypot } : {}),
+      });
+
+      if (result.ok) {
+        setSubmitted(true);
+        return;
+      }
+
+      setSubmitError(result.error);
+      if (result.fieldErrors) {
+        const mappedErrors: ContactFormErrors = {};
+        if (result.fieldErrors.name) mappedErrors.fullName = result.fieldErrors.name;
+        if (result.fieldErrors.email) mappedErrors.email = result.fieldErrors.email;
+        if (result.fieldErrors.phone) mappedErrors.phone = result.fieldErrors.phone;
+        if (result.fieldErrors.company) mappedErrors.businessName = result.fieldErrors.company;
+        if (result.fieldErrors.preferredContactTime) {
+          mappedErrors.preferredTime = result.fieldErrors.preferredContactTime;
+        }
+        if (result.fieldErrors.message) mappedErrors.message = result.fieldErrors.message;
+        if (Object.keys(mappedErrors).length > 0) {
+          setErrors(mappedErrors);
+        }
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setValues(INITIAL_VALUES);
+    setHoneypot("");
     setErrors({});
+    setSubmitError(null);
+    setIsSubmitting(false);
     setSubmitted(false);
   };
 
@@ -121,6 +176,18 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-[36px]">
+          {/* Autofill-safe honeypot field */}
+          <input
+            type="text"
+            name="honeypot"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            autoComplete="off"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="hidden"
+          />
+
           <div className="space-y-[12px]">
             {/* Full Name */}
             <div className="space-y-[4px]">
@@ -135,6 +202,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                 name="fullName"
                 type="text"
                 required
+                maxLength={120}
                 value={values.fullName}
                 onChange={(e) => handleChange("fullName", e.target.value)}
                 placeholder="e.g., Jane Smith"
@@ -161,6 +229,7 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                 name="email"
                 type="email"
                 required
+                maxLength={160}
                 value={values.email}
                 onChange={(e) => handleChange("email", e.target.value)}
                 placeholder="e.g., jane@yourbusiness.com"
@@ -186,11 +255,18 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                 id="contact-phone"
                 name="phone"
                 type="tel"
+                maxLength={40}
                 value={values.phone}
                 onChange={(e) => handleChange("phone", e.target.value)}
                 placeholder="e.g., +8801XXXXXXXXX"
-                className={inputBaseClass}
+                className={cn(
+                  inputBaseClass,
+                  errors.phone && "border-red-400 focus-visible:ring-red-400"
+                )}
               />
+              {errors.phone && (
+                <p className="text-[13px] font-manrope text-red-300">{errors.phone}</p>
+              )}
             </div>
 
             {/* Business / Website Name */}
@@ -205,11 +281,18 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                 id="contact-business"
                 name="businessName"
                 type="text"
+                maxLength={120}
                 value={values.businessName}
                 onChange={(e) => handleChange("businessName", e.target.value)}
                 placeholder="e.g., www.mysite.com"
-                className={inputBaseClass}
+                className={cn(
+                  inputBaseClass,
+                  errors.businessName && "border-red-400 focus-visible:ring-red-400"
+                )}
               />
+              {errors.businessName && (
+                <p className="text-[13px] font-manrope text-red-300">{errors.businessName}</p>
+              )}
             </div>
 
             {/* Preferred Contact Time */}
@@ -229,7 +312,8 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                   className={cn(
                     inputBaseClass,
                     "w-full appearance-none pr-[42px] cursor-pointer",
-                    !values.preferredTime && "text-white/50 lg:text-[#111111]/70"
+                    !values.preferredTime && "text-white/50 lg:text-[#111111]/70",
+                    errors.preferredTime && "border-red-400 focus-visible:ring-red-400"
                   )}
                 >
                   <option value="" disabled className="bg-[#092856] text-white/70 lg:bg-white lg:text-[#111111]/70">
@@ -246,6 +330,9 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                   className="pointer-events-none absolute right-[15px] top-1/2 -translate-y-1/2 w-[20px] h-[20px] text-white/80 lg:text-[#495162]"
                 />
               </div>
+              {errors.preferredTime && (
+                <p className="text-[13px] font-manrope text-red-300">{errors.preferredTime}</p>
+              )}
             </div>
 
             {/* Message */}
@@ -254,27 +341,45 @@ export const ContactFormCard: React.FC<ContactFormCardProps> = ({
                 htmlFor="contact-message"
                 className="block font-manrope font-medium lg:font-semibold text-[14px] lg:text-[16px] leading-[20px] lg:leading-[27px] text-white"
               >
-                Message
+                Message *
               </label>
               <Textarea
                 id="contact-message"
                 name="message"
+                required
+                maxLength={4000}
                 value={values.message}
                 onChange={(e) => handleChange("message", e.target.value)}
                 placeholder="Briefly describe what you’re looking for…"
-                className="min-h-[160px] rounded-[8px] bg-white/[0.06] lg:bg-white border border-[#5073A7] px-[15px] py-[14px] text-[14px] lg:text-[16px] leading-[22px] font-manrope text-white lg:text-[#111111] placeholder:text-white/50 lg:placeholder:text-[#111111]/70 focus-visible:ring-2 focus-visible:ring-yellow focus-visible:border-yellow resize-y"
+                className={cn(
+                  "min-h-[160px] rounded-[8px] bg-white/[0.06] lg:bg-white border border-[#5073A7] px-[15px] py-[14px] text-[14px] lg:text-[16px] leading-[22px] font-manrope text-white lg:text-[#111111] placeholder:text-white/50 lg:placeholder:text-[#111111]/70 focus-visible:ring-2 focus-visible:ring-yellow focus-visible:border-yellow resize-y",
+                  errors.message && "border-red-400 focus-visible:ring-red-400"
+                )}
               />
+              {errors.message && (
+                <p className="text-[13px] font-manrope text-red-300">{errors.message}</p>
+              )}
             </div>
           </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="rounded-[8px] border border-red-400/50 bg-red-500/15 px-4 py-3 text-[14px] font-manrope text-red-200"
+            >
+              {submitError}
+            </div>
+          )}
 
           {/* Submit CTA Button */}
           <div ref={submitBtnRef}>
             <Button
               type="submit"
               variant="yellow"
+              disabled={isSubmitting}
               className="w-full h-[48px] lg:h-[60px] gap-[5px] px-[24px] py-[12px] lg:px-[27px] rounded-full bg-yellow hover:bg-yellow/90 text-navy font-dm-sans font-semibold text-[14px] lg:text-[16px] leading-[24px] lg:leading-[20px] shadow-[0_9px_45px_rgba(0,100,210,0.37)] transition-colors"
             >
-              <span>Send Message</span>
+              <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
               <GoArrowUpRight className="!w-[20px] !h-[20px] lg:!w-[22px] lg:!h-[22px]" />
             </Button>
           </div>

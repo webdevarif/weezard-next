@@ -25,13 +25,19 @@ export interface HeroAwardsBadgeProps {
   count?: string;
   /** Subtitle or descriptive label (e.g., "Award", "Awards", "Reviews") */
   label?: string;
+  /** Optional custom badge image URLs */
+  badgeImages?: { src: string; alt?: string }[];
   /** Optional custom styling classes for container */
   className?: string;
 }
 
+const resolveAssetSrc = (asset: typeof Badge01 | string) =>
+  typeof asset === "string" ? asset : asset.src;
+
 export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
   count = "10+",
   label = "Award",
+  badgeImages,
   className = "",
 }) => {
   return (
@@ -72,7 +78,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke1_home_hero_awards)"
             />
             <image
-              href={Badge01.src}
+              href={badgeImages?.[0]?.src || resolveAssetSrc(Badge01)}
               x="85"
               y="55.5"
               width="30"
@@ -92,7 +98,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke3_home_hero_awards)"
             />
             <image
-              href={Badge02.src}
+              href={badgeImages?.[1]?.src || resolveAssetSrc(Badge02)}
               x="141"
               y="55.5"
               width="30"
@@ -112,7 +118,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke5_home_hero_awards)"
             />
             <image
-              href={Badge03.src}
+              href={badgeImages?.[2]?.src || resolveAssetSrc(Badge03)}
               x="197"
               y="55.5"
               width="30"
@@ -132,7 +138,7 @@ export const HeroAwardsBadge: React.FC<HeroAwardsBadgeProps> = ({
               mask="url(#stroke7_home_hero_awards)"
             />
             <image
-              href={Badge04.src}
+              href={badgeImages?.[3]?.src || resolveAssetSrc(Badge04)}
               x="253"
               y="55.5"
               width="30"

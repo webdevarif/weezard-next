@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import React, { useEffect, useRef } from 'react';
+import SafeMediaImage from '@/components/media/SafeMediaImage';
 import { motion } from "framer-motion";
 import { fadeInLeft, fadeInRight, fadeInUp, revealFromLeft, staggerContainer } from "@/lib/animations/framer";
 import { gsap, animateTextReveal, animateParallax, animateMagnetic } from "@/lib/animations/gsap";
@@ -25,7 +26,44 @@ import MobileStatsTree from './components/MobileStatsTree';
  * - Desktop HeroAwardsBadge & floating stat cards, plus MobileStatsTree
  * - Multi-layer GSAP scroll parallax, text reveal, and magnetic CTA choreography
  */
-const HeroBanner = () => {
+export interface HeroBannerProps {
+  badge?: string;
+  headline?: string;
+  highlightedWord?: string;
+  subheadline?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  heroImage?: { src: string; alt?: string };
+  badges?: { src: string; alt?: string }[];
+  floatingMetrics?: { label: string; value: string | number; suffix?: string }[];
+}
+
+function renderHighlightedHeadline(headline: string, highlightedWord?: string) {
+  if (!highlightedWord) return headline;
+  const index = headline.indexOf(highlightedWord);
+  if (index === -1) return headline;
+  const before = headline.slice(0, index);
+  const after = headline.slice(index + highlightedWord.length);
+  return (
+    <>
+      {before}
+      <span className="text-blue">{highlightedWord}</span>
+      {after}
+    </>
+  );
+}
+
+const HeroBanner: React.FC<HeroBannerProps> = ({
+  badge = "(4,5/5) Trusted by 500+ Businesses",
+  headline = "Easy IT Services for Small Businesses",
+  highlightedWord = "IT Services",
+  subheadline = "Looking for white label or fully managed IT services for small businesses? Welcome to Weezard! We make it easy to scale your offerings with expert design, web development, digital marketing, and more. Grow your business and transform it to a brand",
+  primaryCta,
+  secondaryCta,
+  heroImage,
+  badges,
+  floatingMetrics,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLDivElement>(null);
@@ -103,27 +141,33 @@ const HeroBanner = () => {
                 <div className="grid__item">
                     <motion.div variants={fadeInUp} className='flex justify-center md:justify-start gap-[8px] md:gap-[10px] mb-[8px] md:mb-[15px] items-center font-manrope font-medium text-[14px] leading-[20px] text-[#495162]'>
                         <Image src={Stars} className='max-w-full' alt='Stars' />
-                        <span>(4,5/5) Trusted by 500+ Businesses</span>
+                        <span>{badge}</span>
                     </motion.div>
                     <h1 ref={headlineRef} className="text-[48px] leading-[54px] lg:text-[72px] lg:leading-[1.2] mb-[6px] sm:mb-[24px] text-[#092856] font-bold font-dm-sans tracking-[-0.01em] lg:-tracking-[0.03em] text-center md:text-left">
-                        Easy <span className="text-blue">IT Services</span> for Small Businesses
+                        {renderHighlightedHeadline(headline, highlightedWord)}
                     </h1>
                     <div ref={descRef} className="font-manrope text-[16px] leading-[27px] sm:text-heading-2 font-normal text-[#495162] mb-[24px] sm:mb-[36px] text-center md:text-left">
-                        <p>Looking for white label or fully managed IT services for small businesses? Welcome to Weezard! We make it easy to scale your offerings with expert design, web development, digital marketing, and more. Grow your business and transform it to a brand</p>
+                        <p>{subheadline}</p>
                     </div>
-                    <HeroActionButtons primaryCtaRef={primaryCtaRef} />
+                    <HeroActionButtons
+                      primaryCtaRef={primaryCtaRef}
+                      primaryLabel={primaryCta?.label}
+                      primaryHref={primaryCta?.href}
+                      secondaryLabel={secondaryCta?.label}
+                      secondaryHref={secondaryCta?.href}
+                    />
 
                     {/* Desktop Hero Awards Badge - 48px visual gap below CTA buttons (8px + 40px SVG filter offset) matching Figma I65088:12724;65088:12148 */}
                     <div ref={awardsBadgeRef} className="hidden md:block -ml-[60px] mt-[8px]">
                       <motion.div variants={fadeInUp}>
-                          <HeroAwardsBadge count="10+" label="Award" />
+                          <HeroAwardsBadge count="10+" label="Award" badgeImages={badges} />
                       </motion.div>
                     </div>
 
 
 
                     {/* MOBILE - 100% Pixel-Perfect Match to Figma 64673:9486 */}
-                    <MobileStatsTree />
+                    <MobileStatsTree floatingMetrics={floatingMetrics} />
                 </div>
                 <div className="grid__item hidden lg:block text-end">                        
                     <motion.div className="relative inline-flex">
@@ -154,7 +198,21 @@ const HeroBanner = () => {
                         </svg>
                         
                         <motion.div variants={fadeInUp} className='absolute bottom-0 start-0 h-[calc(100%+30px)] w-full z-[2]'>
-                            <Image src={ManLaptop} alt='Man Laptop' fill style={{objectFit: 'contain'}}/>
+                            {heroImage?.src ? (
+                              <SafeMediaImage
+                                asset={{
+                                  secureUrl: heroImage.src,
+                                  altText: heroImage.alt || "Man Laptop",
+                                }}
+                                alt={heroImage.alt || "Man Laptop"}
+                                fill
+                                sizes="580px"
+                                className="object-contain"
+                                priority
+                              />
+                            ) : (
+                              <Image src={ManLaptop} alt='Man Laptop' fill style={{objectFit: 'contain'}}/>
+                            )}
                         </motion.div>
 
                         <div ref={shape1Ref} className="absolute -top-[30%] start-0 min-w-[55vw] h-full overflow-hidden">
@@ -193,17 +251,25 @@ const HeroBanner = () => {
                         
                         {/* Client Satisfaction */}
                         <motion.div variants={fadeInUp} className='font-bold text-white uppercase text-body-base absolute z-[3] bottom-[33%] end-[33%]'>
-                            <div className="text-[64px] tracking-[-0.03em] leading-[1] font-dm-sans">95%</div>
-                            <div>Client Satisfaction</div>
+                            <div className="text-[64px] tracking-[-0.03em] leading-[1] font-dm-sans">
+                              {floatingMetrics?.[1]
+                                ? `${floatingMetrics[1].value}${floatingMetrics[1].suffix ?? ""}`
+                                : "95%"}
+                            </div>
+                            <div>{floatingMetrics?.[1]?.label || "Client Satisfaction"}</div>
                         </motion.div>
 
-                        {/* Client Satisfaction */}
+                        {/* Years of Experience */}
                         <div ref={badgeExpRef} className="absolute -bottom-[30px] -start-[50px] z-[3]">
                           <motion.div variants={fadeInRight} className='bg-[linear-gradient(301.37deg,#305CD8_-71.49%,rgba(48,92,216,0)_42.23%)] p-[20px] rounded-[8px] grid grid-cols-[60px_1fr] items-center gap-[14px] shadow-[0px_-16.3238px_20.4047px_rgba(46,104,253,0.04),-20.4047px_20.4047px_30.6071px_rgba(46,104,253,0.08)] uppercase text-body-base text-secondary bg-white font-semibold'>
                               <Image src={YearsExperienceIcon} alt='Years of Experience'/>
                               <div>
-                                  <div className="text-[64px] leading-[1] text-left font-bold text-navy font-dm-sans">12+</div>
-                                  <div>Year of Experience</div>
+                                  <div className="text-[64px] leading-[1] text-left font-bold text-navy font-dm-sans">
+                                    {floatingMetrics?.[0]
+                                      ? `${floatingMetrics[0].value}${floatingMetrics[0].suffix ?? ""}`
+                                      : "12+"}
+                                  </div>
+                                  <div>{floatingMetrics?.[0]?.label || "Year of Experience"}</div>
                               </div>
                           </motion.div>
                         </div>

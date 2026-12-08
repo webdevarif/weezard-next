@@ -30,14 +30,21 @@ export interface FaqSectionProps {
     };
     items: FaqItem[];
     conclusion?: {
+      title?: string;
       text: string;
+      cta?: {
+        label: string;
+        href: string;
+      };
     };
   };
 }
 
 export const WebDevFaqSection: React.FC<FaqSectionProps> = ({ data }) => {
-  // By default, the first item ("faq-1") is open. Only 1 item can be open at a time.
-  const [activeId, setActiveId] = useState<string | null>("faq-1");
+  // By default, the first item is open. Only 1 item can be open at a time.
+  const [activeId, setActiveId] = useState<string | null>(
+    data.items.find((i) => i.isOpenDefault)?.id ?? data.items[0]?.id ?? null
+  );
 
   const handleToggle = (id: string) => {
     setActiveId((prev) => (prev === id ? null : id));
@@ -87,7 +94,11 @@ export const WebDevFaqSection: React.FC<FaqSectionProps> = ({ data }) => {
 
         {/* Bottom Conclusion Section matching Figma Frame 1686557869 */}
         {data.conclusion && data.conclusion.text && (
-          <FaqConclusion text={data.conclusion.text} />
+          <FaqConclusion
+            title={data.conclusion.title}
+            text={data.conclusion.text}
+            cta={data.conclusion.cta}
+          />
         )}
       </div>
     </section>

@@ -32,7 +32,7 @@ export interface SeedPortfolioItem {
   isFeatured: boolean;
   sortOrder: number;
   status: "PUBLISHED";
-  thumbnailUrl: string;
+  thumbnailUrl: string | null;
   media: SeedPortfolioMedia[];
 }
 

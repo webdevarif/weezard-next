@@ -66,12 +66,46 @@ const APPROACH_STEPS: ApproachStep[] = [
   },
 ];
 
-export default function OurApproachSection() {
+export interface OurApproachSectionProps {
+  title?: string;
+  description?: string;
+  steps?: {
+    step?: string | number;
+    title: string;
+    description?: string;
+    image?: string;
+  }[];
+}
+
+export default function OurApproachSection({
+  title = "Our Approach",
+  description = "We follow a process that puts your needs first—understanding your business, designing for your audience, and developing smart, scalable solutions.",
+  steps,
+}: OurApproachSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
+
+  const resolvedSteps: ApproachStep[] =
+    steps && steps.length > 0
+      ? steps.map((item, idx) => {
+          const fallback = APPROACH_STEPS[idx % APPROACH_STEPS.length];
+          return {
+            stepLabel:
+              item.step !== undefined && item.step !== ""
+                ? typeof item.step === "number"
+                  ? `step ${item.step}`
+                  : String(item.step)
+                : `step ${idx + 1}`,
+            title: item.title,
+            icon: item.image || fallback.icon,
+            titlePosition: idx % 2 === 0 ? "top" : "bottom",
+            connector: fallback.connector,
+          };
+        })
+      : APPROACH_STEPS;
 
   useEffect(() => {
     const headerCtx = gsap.context(() => {
@@ -109,11 +143,11 @@ export default function OurApproachSection() {
             ref={titleRef}
             className="font-dm-sans text-[32px] font-bold leading-[45px] tracking-[-0.02em] text-white lg:text-title-2"
           >
-            Our Approach
+            {title}
           </h2>
           <div ref={descRef} className="mx-auto mt-[16px] w-full text-left lg:text-center">
             <ExpandableParagraph
-              text="We follow a process that puts your needs first—understanding your business, designing for your audience, and developing smart, scalable solutions."
+              text={description}
               lines={3}
               variant="yellow"
               align="left"
@@ -126,9 +160,9 @@ export default function OurApproachSection() {
         <div className="lg:hidden">
           <Carousel opts={{ align: "start", loop: false }} className="w-full">
             <CarouselContent className="-ml-4">
-              {APPROACH_STEPS.map((step) => (
+              {resolvedSteps.map((step, index) => (
                 <CarouselItem
-                  key={step.stepLabel}
+                  key={`${step.stepLabel}-${index}`}
                   className="basis-[72%] pl-4 sm:basis-[48%]"
                 >
                   <ApproachStepCard step={step} />
@@ -150,8 +184,8 @@ export default function OurApproachSection() {
           </div>
 
           <div className="grid grid-cols-5 gap-[20px]">
-            {APPROACH_STEPS.map((step) => (
-              <ApproachStepCard key={step.stepLabel} step={step} />
+            {resolvedSteps.map((step, index) => (
+              <ApproachStepCard key={`${step.stepLabel}-${index}`} step={step} />
             ))}
           </div>
         </div>

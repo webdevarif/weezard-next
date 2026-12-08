@@ -46,7 +46,11 @@ describe("media validation schemas", () => {
     expect(parsed.altText).toBeNull();
   });
 
-  it("groups seed-assets/* paths under preset folders in mergeMediaFolders (AC-3)", () => {
+  it("includes testimonials in MEDIA_FOLDERS and groups seed-assets/* paths under preset folders in mergeMediaFolders (AC-3)", () => {
+    expect(MEDIA_FOLDERS).toContain("testimonials");
+    expect(mediaListQuerySchema.parse({ folder: "testimonials" }).folder).toBe(
+      "testimonials"
+    );
     expect(
       mergeMediaFolders([
         "seed-assets/about-us",

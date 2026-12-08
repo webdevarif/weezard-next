@@ -25,18 +25,18 @@ export interface PortfolioProject {
   /** Project display title */
   title: string;
   /** Assigned portfolio category */
-  category: Exclude<PortfolioCategory, "All">;
-  /** Optimized project thumbnail image */
-  image: StaticImageData;
+  category: string;
+  /** Optimized static image asset, CMS URL, or null when no thumbnail is set */
+  image: StaticImageData | string | null;
 }
 
 export interface CategoryFilterBarProps {
   /** Ordered list of filter categories */
-  categories: readonly PortfolioCategory[];
+  categories: readonly string[];
   /** Currently active category filter */
-  activeCategory: PortfolioCategory;
+  activeCategory: string;
   /** Callback fired when user selects a category */
-  onSelectCategory: (category: PortfolioCategory) => void;
+  onSelectCategory: (category: string) => void;
 }
 
 export interface PortfolioCardProps {

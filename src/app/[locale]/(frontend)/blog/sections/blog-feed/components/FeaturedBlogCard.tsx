@@ -13,6 +13,7 @@ import { Link } from "@/lib/i18n/routing";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { Clock, MessageSquare } from "lucide-react";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { BlogArticle } from "../data";
 
 interface FeaturedBlogCardProps {
@@ -20,6 +21,8 @@ interface FeaturedBlogCardProps {
 }
 
 export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({ article }) => {
+  const imageUrl = typeof article.image === "string" ? article.image.trim() : "";
+
   return (
     <motion.article
       variants={fadeInUp}
@@ -29,17 +32,34 @@ export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({ article }) =
       className="w-full bg-white rounded-[20px] p-4 sm:p-6 lg:p-7 border border-[#E2E8F4] shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_50px_rgba(20,40,90,0.06)] transition-all duration-300"
     >
       <div className="flex flex-col lg:flex-row items-center gap-7 lg:gap-10 xl:gap-12">
-        {/* Left Column: Cover Image with 3 MIN READ floating badge */}
+        {/* Left Column: Cover Image or Styled Placeholder with 3 MIN READ floating badge */}
         <div className="w-full lg:w-[50%] xl:w-[52%] aspect-[645/422] relative rounded-[16px] overflow-hidden group">
           <Link href={`/blog/${article.slug}`} className="block w-full h-full">
-            <Image
-              src={article.image}
-              alt={article.title}
-              fill
-              priority
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 1024px) 100vw, 645px"
-            />
+            {imageUrl ? (
+              <SafeMediaImage
+                asset={{ secureUrl: imageUrl, altText: article.title }}
+                alt={article.title}
+                fill
+                priority
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 645px"
+              />
+            ) : article.image && typeof article.image !== "string" ? (
+              <Image
+                src={article.image}
+                alt={article.title}
+                fill
+                priority
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 645px"
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-[#092856] via-[#133B7C] to-[#305CD8] flex flex-col items-start justify-end p-6 sm:p-8 transition-transform duration-700 group-hover:scale-105">
+                <span className="inline-flex rounded-[6px] bg-white/15 backdrop-blur-sm border border-white/20 px-3 py-1 text-[11px] sm:text-[12px] font-dm-sans font-semibold uppercase tracking-wider text-white">
+                  {article.category}
+                </span>
+              </div>
+            )}
           </Link>
 
           {/* Floating Read Time pill at bottom right */}
@@ -63,10 +83,12 @@ export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({ article }) =
               <span>{article.date}</span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-secondary text-[13px] sm:text-[14px] font-dm-sans">
-              <MessageSquare className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />
-              <span>{article.comments}</span>
-            </div>
+            {article.comments && (
+              <div className="flex items-center gap-1.5 text-secondary text-[13px] sm:text-[14px] font-dm-sans">
+                <MessageSquare className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />
+                <span>{article.comments}</span>
+              </div>
+            )}
           </div>
 
           {/* Title */}

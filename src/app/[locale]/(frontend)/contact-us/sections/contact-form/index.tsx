@@ -18,10 +18,26 @@ import {
 import { ConversationIntro } from "./components/ConversationIntro";
 import { ContactFormCard } from "./components/ContactFormCard";
 
+export interface ContactFormSectionProps {
+  title?: string;
+  subtitle?: string;
+  bannerImage?: { src: string; alt?: string };
+  email?: string;
+  phone?: string;
+  address?: string;
+}
+
 /**
  * Contact Form Section
  */
-export default function ContactFormSection() {
+export default function ContactFormSection({
+  title,
+  subtitle,
+  bannerImage,
+  email,
+  phone,
+  address,
+}: ContactFormSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -84,7 +100,17 @@ export default function ContactFormSection() {
 
       <div className="container relative z-[1]">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_540px] xl:grid-cols-[650fr_600fr] gap-[16px] lg:gap-[60px] xl:gap-[70px] items-start">
-          <ConversationIntro headingRef={headingRef} descRef={descRef} imageRef={imageRef} />
+          <ConversationIntro
+            headingRef={headingRef}
+            descRef={descRef}
+            imageRef={imageRef}
+            title={title}
+            subtitle={subtitle}
+            bannerImage={bannerImage}
+            email={email}
+            phone={phone}
+            address={address}
+          />
           <ContactFormCard cardRef={cardRef} submitBtnRef={submitBtnRef} />
         </div>
       </div>

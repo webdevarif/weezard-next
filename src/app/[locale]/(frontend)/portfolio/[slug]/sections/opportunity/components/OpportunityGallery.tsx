@@ -12,6 +12,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import {
   gsap,
   ScrollTrigger,
@@ -29,7 +30,7 @@ export function OpportunityGallery({ images }: OpportunityGalleryProps) {
 
   useEffect(() => {
     const galleryEl = galleryRef.current;
-    if (!galleryEl) return;
+    if (!galleryEl || images.length === 0) return;
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
@@ -76,7 +77,11 @@ export function OpportunityGallery({ images }: OpportunityGalleryProps) {
       cleanups.forEach((fn) => fn());
       ctx.revert();
     };
-  }, []);
+  }, [images.length]);
+
+  if (images.length === 0) {
+    return null;
+  }
 
   return (
     <div ref={galleryRef} className="space-y-[16px]">
@@ -86,12 +91,23 @@ export function OpportunityGallery({ images }: OpportunityGalleryProps) {
           data-opportunity-card=""
           className="overflow-hidden rounded-[8px] shadow-[0_8px_30px_rgba(9,40,86,0.05)] will-change-transform"
         >
-          <Image
-            src={item.src}
-            alt={item.alt}
-            sizes="(max-width: 1024px) 100vw, 768px"
-            className="block h-auto w-full max-w-full"
-          />
+          {typeof item.src === "string" ? (
+            <SafeMediaImage
+              asset={{ secureUrl: item.src, altText: item.alt }}
+              alt={item.alt}
+              width={768}
+              height={768}
+              sizes="(max-width: 1024px) 100vw, 768px"
+              className="block h-auto w-full max-w-full"
+            />
+          ) : (
+            <Image
+              src={item.src}
+              alt={item.alt}
+              sizes="(max-width: 1024px) 100vw, 768px"
+              className="block h-auto w-full max-w-full"
+            />
+          )}
         </div>
       ))}
     </div>

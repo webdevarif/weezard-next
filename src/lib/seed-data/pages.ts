@@ -1,5 +1,5 @@
 import type { PageTemplateKey } from "../validation/templates";
-import { SEED_PRICING_PLANS } from "./pricing";
+import { CANONICAL_PRICING_TIER_SUMMARIES } from "./pricing";
 
 /**
  * Pure TypeScript PageTemplate and Page seed data for all 8 marketing/overview pages.
@@ -23,19 +23,6 @@ export interface SeedPage {
   ogImageUrl: string;
   sections: Record<string, unknown>;
 }
-
-const DEFAULT_PRICING_TIERS = SEED_PRICING_PLANS.map((p) => ({
-  slug: p.slug,
-  name: p.name,
-  badge: p.badge,
-  description: p.description,
-  priceDisplay: p.priceDisplay,
-  billingLabel: p.billingLabel,
-  features: p.features,
-  ctaLabel: p.ctaLabel,
-  ctaHref: p.ctaHref,
-  isHighlighted: p.isHighlighted,
-}));
 
 const HOME_SECTIONS: Record<string, unknown> = {
   hero: {
@@ -91,6 +78,14 @@ const HOME_SECTIONS: Record<string, unknown> = {
           alt: "Web design showcase",
         },
         href: "/services/web-design",
+        features: [
+          "Custom-made UI/UX to reflect your brand’s identity.",
+          "Responsive layouts that work on every screen.",
+          "Conversion-driven design principles to increase engagement.",
+          "Figma to live prototype support.",
+          "Fast delivery with pixel-perfect precision",
+          "White-label delivery under your brand",
+        ],
       },
       {
         slug: "web-development",
@@ -102,6 +97,14 @@ const HOME_SECTIONS: Record<string, unknown> = {
           alt: "Web development showcase",
         },
         href: "/services/web-development",
+        features: [
+          "Built for speed, scalability, and security",
+          "Expert in WordPress, Shopify, Webflow, and custom stacks",
+          "Frontend & backend dev with clean, maintainable code",
+          "E-commerce, landing pages, and full-site builds",
+          "Ongoing support and maintenance options",
+          "Delivered fully managed and on-brand",
+        ],
       },
       {
         slug: "digital-marketing",
@@ -113,6 +116,14 @@ const HOME_SECTIONS: Record<string, unknown> = {
           alt: "Digital marketing showcase",
         },
         href: "/services/digital-marketing",
+        features: [
+          "Targeted SEO to rank higher and reach the right audience",
+          "Keyword research and crawling strategies for organic visibility",
+          "Social media management & content strategy",
+          "Monthly reporting with real results",
+          "Email marketing & automation setup",
+          "Google Search Console & Analytics setup + optimization",
+        ],
       },
     ],
   },
@@ -145,7 +156,7 @@ const HOME_SECTIONS: Record<string, unknown> = {
   pricing: {
     title: "Simple, Transparent Pricing",
     subtitle: "Packages designed for small businesses and scaling teams.",
-    tiers: DEFAULT_PRICING_TIERS,
+    tiers: CANONICAL_PRICING_TIER_SUMMARIES,
   },
   blogs: {
     title: "Latest Insights & Guides",
@@ -331,7 +342,7 @@ const PRICING_SECTIONS: Record<string, unknown> = {
     badge: "Starting at just $99",
     title: "Affordable Packages for Small Businesses",
     subtitle:
-      "No hidden costs, no cut corners. Just powerful, fully managed website solutions built to give you everything you need within your budget.",
+      "No hidden costs, no cut corners. Just powerful, fully managed website solutions wrapped in affordable seo packages for small businesses. Whether you're just starting out or scaling up, our pricing plans are built to give you everything you need within your budget.",
     accentImage: {
       src: "/seed-assets/pricing/hero/hero-title-accent.png",
       alt: "Pricing highlight accent",
@@ -346,7 +357,7 @@ const PRICING_SECTIONS: Record<string, unknown> = {
   everyPackage: {
     title: "Every Plan Comes Fully Loaded",
     description:
-      "Every package includes design, development, SEO basics, performance tracking, and post-launch support.",
+      "At Weezard, we don’t believe in giving you “just enough.” Every package includes design, development, SEO basics, performance tracking, and post-launch support. The difference? Just how much and how far we go for you.",
     photo: {
       src: "/seed-assets/pricing/every-package/every-package-photo.webp",
       alt: "Included in every package",
@@ -367,52 +378,72 @@ const PRICING_SECTIONS: Record<string, unknown> = {
   tiers: {
     title: "Choose the Plan That Fits Your Growth",
     subtitle:
-      "From simple redesigns to complete eCommerce-ready websites, our plans scale with any business.",
-    list: DEFAULT_PRICING_TIERS,
+      "From simple redesigns to complete eCommerce-ready websites, our plans can scale with any business. All packages include end-to-end service, expert guidance, and full transparency.",
+    list: CANONICAL_PRICING_TIER_SUMMARIES,
   },
   comparisonTable: {
-    title: "Side by Side Comparison of Our Packages",
+    title: "Side by Side Comparison of Our SEO Packages for Small Businesses",
+    subtitle:
+      "Understand what each package offers at a glance. This comparison helps you choose the plan that aligns best with your business needs and growth stage.",
     rows: [
       { feature: "Professional Redesign", weezard: true, freelancer: true, agency: true },
       { feature: "Custom Website Design", weezard: true, freelancer: false, agency: true },
       { feature: "Mobile-Ready Responsiveness", weezard: true, freelancer: true, agency: true },
-      { feature: "Advanced SEO Setup", weezard: true, freelancer: false, agency: true },
+      { feature: "Basic SEO Fix", weezard: false, freelancer: true, agency: false },
+      { feature: "Advanced SEO Setup & Strategy", weezard: true, freelancer: false, agency: true },
+      { feature: "eCommerce Setup", weezard: "Advanced", freelancer: false, agency: "Basic" },
+      { feature: "Blog/News/Article Guidance", weezard: true, freelancer: false, agency: true },
+      { feature: "Social Media Integration", weezard: true, freelancer: false, agency: true },
+      { feature: "Digital Marketing Support", weezard: true, freelancer: false, agency: false },
+      { feature: "Monthly Performance Reports", weezard: true, freelancer: false, agency: false },
+      { feature: "Revision Rounds", weezard: "Unlimited", freelancer: "1", agency: "3" },
+      { feature: "Support Duration", weezard: "1 Month 24/7 Premium", freelancer: "1 Month", agency: "1 Month Priority" },
     ],
   },
   ctaBanner: {
-    title: "Need a Custom Scope?",
-    description: "Tell us what you are building and we will craft a tailored quote.",
-    cta: { label: "Request Custom Quote", href: "/contact-us" },
+    title: "Not Sure What You Need? Let’s Talk",
+    description:
+      "Every business is unique, and your website should reflect that. Book a free consultation with our team where we’ll help you pick the perfect plan based on your goals.",
+    cta: { label: "Book Free Consultation", href: "/contact-us" },
   },
   whyChoose: {
-    title: "Why Choose Weezard Over Alternatives",
+    title: "Weezard vs. The Rest: What Sets Us Apart",
     items: [
-      { title: "Transparent Pricing", description: "Clear deliverables with zero surprise invoices." },
-      { title: "Dedicated Team", description: "Designers, developers, and SEO specialists aligned." },
+      { title: "Custom Design", description: "Tailored design compared with freelancers and traditional agencies." },
+      { title: "SEO Optimization", description: "Built-in technical and on-page SEO across every package." },
+      { title: "eCommerce Integration", description: "Seamless storefront and checkout setup ready to scale." },
+      { title: "Dedicated Support", description: "Direct access to our team without agency delays." },
+      { title: "Affordable Pricing", description: "Transparent package rates built for small business budgets." },
+      { title: "Quick Turnaround", description: "Streamlined delivery without sacrificing quality." },
     ],
   },
   servicesHighlight: {
-    title: "Everything Included Under One Roof",
+    title: "Beyond Websites: Comprehensive Digital Solutions",
     visual: {
       src: "/seed-assets/pricing/services-highlight/services-highlight-visual.webp",
       alt: "Services highlight visual",
     },
     items: [
-      { title: "UI/UX Design", description: "Clean modern interfaces tailored for conversion." },
-      { title: "Next.js Engineering", description: "Fast, accessible, SEO friendly builds." },
+      { title: "Brand Identity Design", description: "Crafting logos and brand materials that resonate." },
+      { title: "Digital Marketing", description: "Strategies to increase your online visibility and reach." },
+      { title: "Content Creation", description: "Engaging content to attract and retain your audience." },
+      { title: "Website Maintenance", description: "Ongoing support to keep your site updated and secure." },
     ],
   },
   solutions: {
-    title: "Built for Every Stage of Growth",
+    title: "Built to Grow With You",
+    subtitle:
+      "Your needs evolve, and so should your website. That’s why our plans are flexible. Upgrade anytime, add new pages or features, or scale your support as your business grows.",
     items: [
       { title: "Startups", description: "Launch fast with high credibility." },
       { title: "Growing Brands", description: "Scale traffic, content, and ecommerce." },
     ],
   },
   customPlan: {
-    title: "Create a Custom Price Quote with Weezard",
-    description: "Have unique integrations or multi page requirements? We can scope a custom plan.",
-    cta: { label: "Get Your Custom Quote", href: "/contact-us" },
+    title: "Want a Custom Plan?",
+    description:
+      "Have something unique in mind? We also build custom websites tailored to your specific needs. Integrate CRM integrations, or advanced UI features seamlessly. Let’s talk about your idea and turn it into a live, working product.",
+    cta: { label: "Request a Custom Quote", href: "/contact-us" },
   },
   readyToBuild: {
     title: "Ready to Build Your New Website?",
@@ -434,15 +465,31 @@ const PRICING_SECTIONS: Record<string, unknown> = {
     },
   },
   faqs: {
-    title: "Pricing FAQs",
+    title: "Questions About Our Pricing?",
     items: [
       {
         question: "Can I upgrade my plan later?",
-        answer: "Yes, you can upgrade from Starter to Growth or Scale at any time.",
+        answer: "Yes! You can move to a higher-tier plan anytime as your business grows.",
       },
       {
-        question: "What payment methods do you accept?",
-        answer: "We accept major cards, bank transfers, and milestone invoicing.",
+        question: "Are there any hidden fees?",
+        answer:
+          "No, never. Every package comes with clear, upfront pricing and defined deliverables—so you always know exactly what you’re paying for.",
+      },
+      {
+        question: "Do I need to pay extra for SEO?",
+        answer:
+          "No! Built-in SEO is part of every package. Starter covers basic SEO fixes, while Growth and Scale include advanced SEO setup, content guidance, and ongoing strategy.",
+      },
+      {
+        question: "What’s your revision policy?",
+        answer:
+          "We include 1 full revision in Starter, up to 3 revision rounds in Growth, and unlimited revision rounds in Scale so your website launches exactly as envisioned.",
+      },
+      {
+        question: "Will I own my website?",
+        answer:
+          "Yes, 100%. Once launched, you retain full ownership of your website, domain, content, and code with zero lock-in.",
       },
     ],
   },
@@ -479,21 +526,41 @@ const PORTFOLIO_SECTIONS: Record<string, unknown> = {
     {
       slug: "music-festival-landing-page-template",
       title: "Music Festival Landing Page Template",
-      category: "Website Design",
-      description: "High energy event landing page designed for rapid ticket conversions.",
+      category: "Web design",
+      description: "By Iqbal Kabir",
       image: {
         src: "/seed-assets/portfolio/hero-carousel/featured-music-festival.webp",
-        alt: "Music festival landing page showcase",
+        alt: "Music Festival Landing Page Template",
       },
     },
     {
       slug: "space-travel-website-exploration",
       title: "Space Travel Website Exploration",
       category: "Web Development",
-      description: "Interactive storytelling experience built with smooth motion.",
+      description: "By Weezard Studio",
       image: {
         src: "/seed-assets/portfolio/grid/project-2.webp",
-        alt: "Space travel website exploration",
+        alt: "Space Travel Website Exploration",
+      },
+    },
+    {
+      slug: "nft-landing-page",
+      title: "NFT Marketplace Landing Page",
+      category: "Design Branding",
+      description: "By Iqbal Kabir",
+      image: {
+        src: "/seed-assets/portfolio/grid/project-1.webp",
+        alt: "NFT Marketplace Landing Page",
+      },
+    },
+    {
+      slug: "cyber-security-agency-platform",
+      title: "Cyber Security Agency Platform",
+      category: "Website Design",
+      description: "By Weezard Studio",
+      image: {
+        src: "/seed-assets/portfolio/grid/project-8.webp",
+        alt: "Cyber Security Agency Platform",
       },
     },
   ],

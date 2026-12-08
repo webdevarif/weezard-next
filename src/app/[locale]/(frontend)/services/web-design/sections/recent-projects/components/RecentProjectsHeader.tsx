@@ -13,7 +13,13 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
-export const RecentProjectsHeader: React.FC = () => {
+export interface RecentProjectsHeaderProps {
+  title?: string;
+}
+
+export const RecentProjectsHeader: React.FC<RecentProjectsHeaderProps> = ({
+  title = "Our Recent Web Design Projects",
+}) => {
   const descriptionText =
     "We’ve worked with a variety of small businesses, startups and SMEs to build websites. Our work is a reflection of what we can do for the growth of your brand. We design with purpose and clarity to ensure your project delivers lasting results.";
 
@@ -27,7 +33,7 @@ export const RecentProjectsHeader: React.FC = () => {
     >
       {/* Primary Section Title - Larger & bold centered */}
       <h2 className="text-[34px] sm:text-[44px] md:text-[50px] font-bold font-dm-sans text-[#092856] -tracking-[0.025em] leading-[1.12]">
-        Our Recent Web Design Projects
+        {title}
       </h2>
 
       {/* Subtitle Value Proposition with 3-line clamping on mobile */}

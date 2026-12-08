@@ -16,13 +16,24 @@ import { Link } from "@/lib/i18n/routing";
 import { GoArrowUpRight } from "react-icons/go";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
-export const WhyChooseUsContent: React.FC = () => {
-  const points = [
-    "Tailored services, not templates",
-    "Clear communication",
-    "Scalable as you grow",
-    "Fully white-label options",
-  ];
+export interface WhyChooseUsContentProps {
+  title?: string;
+  points?: string[];
+}
+
+export const WhyChooseUsContent: React.FC<WhyChooseUsContentProps> = ({
+  title = "Why Small Businesses Choose Us",
+  points: pointsOverride,
+}) => {
+  const points =
+    pointsOverride && pointsOverride.length > 0
+      ? pointsOverride
+      : [
+          "Tailored services, not templates",
+          "Clear communication",
+          "Scalable as you grow",
+          "Fully white-label options",
+        ];
 
   const descriptionText =
     "Small businesses choose Weezard because we speak their language, respect their budget, and focus on real outcomes. We’re fast, friendly, and flexible—delivering agency-level quality without the stress or big agency price tag.";
@@ -41,7 +52,7 @@ export const WhyChooseUsContent: React.FC = () => {
         variants={fadeInUp}
         className="text-[32px] sm:text-[40px] lg:text-title-2 font-bold text-navy leading-[1.15] sm:leading-[1.2] mb-[16px]"
       >
-        Why Small Businesses Choose Us
+        {title}
       </motion.h2>
 
       {/* Description Paragraph with Mobile Line-Clamping & 'See More' */}

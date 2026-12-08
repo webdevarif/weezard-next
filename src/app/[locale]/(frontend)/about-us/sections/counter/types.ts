@@ -11,6 +11,8 @@ export interface CounterMetric {
   prefix?: string;
   /** Optional suffix placed after the formatted number (e.g., "%", "+", " Weeks") */
   suffix?: string;
+  /** Optional decimal places for formatted number */
+  decimals?: number;
   /** Human-readable metric description label */
   label: string;
 }

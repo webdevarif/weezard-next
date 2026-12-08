@@ -17,6 +17,7 @@ import {
   FolderKanban,
   MessageSquareQuote,
   Inbox,
+  PanelTop,
   ShieldCheck,
   X,
   ExternalLink,
@@ -33,6 +34,7 @@ const ICON_MAP: Record<AdminNavIcon, React.ComponentType<{ className?: string }>
   portfolio: FolderKanban,
   testimonials: MessageSquareQuote,
   leads: Inbox,
+  navigation: PanelTop,
 };
 
 interface AdminSidebarProps {

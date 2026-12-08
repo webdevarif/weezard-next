@@ -22,10 +22,24 @@ import HeroBg from "./assets/hero-bg.svg";
 import { HeroContent } from "./components/HeroContent";
 import { HeroVisual } from "./components/HeroVisual";
 
+export interface ReviewsHeroSectionProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  heroClientImage?: { src: string; alt?: string };
+  avatars?: { src: string; alt?: string }[];
+}
+
 /**
  * Hero section for the Client Reviews page.
  */
-export default function ReviewsHeroSection() {
+export default function ReviewsHeroSection({
+  badge,
+  title,
+  subtitle,
+  heroClientImage,
+  avatars,
+}: ReviewsHeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -147,8 +161,16 @@ export default function ReviewsHeroSection() {
             headingRef={headingRef}
             subtitleRef={subtitleRef}
             ctaRef={ctaRef}
+            badge={badge}
+            title={title}
+            subtitle={subtitle}
           />
-          <HeroVisual visualRef={visualRef} badgeRef={badgeRef} />
+          <HeroVisual
+            visualRef={visualRef}
+            badgeRef={badgeRef}
+            heroClientImage={heroClientImage}
+            avatars={avatars}
+          />
         </div>
       </div>
     </section>

@@ -13,12 +13,24 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import type { StaticImageData } from "next/image";
 import { gsap } from "@/lib/animations/gsap";
+import type { StepItemData } from "./types";
 import StepProcessHeader from "./components/StepProcessHeader";
 import StepProcessSlider from "./components/StepProcessSlider";
 import StepProcessBottomCta from "./components/StepProcessBottomCta";
 
-export const StepProcessSection: React.FC = () => {
+export interface StepProcessSectionProps {
+  data?: {
+    title?: string;
+    hoverBg?: StaticImageData | string;
+    steps?: StepItemData[];
+  };
+}
+
+export const StepProcessSection: React.FC<StepProcessSectionProps> = ({
+  data,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const sliderWrapRef = useRef<HTMLDivElement>(null);
 
@@ -53,11 +65,11 @@ export const StepProcessSection: React.FC = () => {
     >
       <div className="max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
         {/* Section Header */}
-        <StepProcessHeader />
+        <StepProcessHeader title={data?.title} />
 
         {/* 10-Step Process Slider with Timeline & Progress Track */}
         <div ref={sliderWrapRef}>
-          <StepProcessSlider />
+          <StepProcessSlider steps={data?.steps} hoverBg={data?.hoverBg} />
         </div>
 
         {/* Mobile-only full-width bottom CTA */}

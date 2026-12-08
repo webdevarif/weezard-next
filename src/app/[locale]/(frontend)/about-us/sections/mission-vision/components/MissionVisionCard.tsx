@@ -11,6 +11,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { gsap, animateCardTilt } from "@/lib/animations/gsap";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import type { MissionVisionItem } from "../types";
 
 interface MissionVisionCardProps {
@@ -55,11 +56,21 @@ export function MissionVisionCard({ item }: MissionVisionCardProps) {
 
       {/* Bottom-right decorative 3D icon matching Figma 140x140 placement */}
       <div className="pointer-events-none absolute bottom-[14px] right-[16px] flex h-[96px] w-[96px] items-center justify-center sm:h-[120px] sm:w-[120px] lg:bottom-[24px] lg:right-[24px] lg:h-[140px] lg:w-[140px]">
-        <Image
-          src={item.icon}
-          alt={item.iconAlt}
-          className="h-auto max-h-full w-auto max-w-full object-contain select-none"
-        />
+        {typeof item.icon === "string" ? (
+          <SafeMediaImage
+            asset={{ secureUrl: item.icon, altText: item.iconAlt }}
+            alt={item.iconAlt}
+            width={140}
+            height={140}
+            className="h-auto max-h-full w-auto max-w-full object-contain select-none"
+          />
+        ) : (
+          <Image
+            src={item.icon}
+            alt={item.iconAlt}
+            className="h-auto max-h-full w-auto max-w-full object-contain select-none"
+          />
+        )}
       </div>
     </div>
   );

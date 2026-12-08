@@ -16,6 +16,9 @@ export interface HeroContentProps {
   titleRef: React.RefObject<HTMLHeadingElement | null>;
   descRef?: React.RefObject<HTMLParagraphElement | null>;
   ctaRef: React.RefObject<HTMLDivElement | null>;
+  badge?: string;
+  title?: string;
+  description?: string;
 }
 
 /**
@@ -25,26 +28,29 @@ export const HeroContent: React.FC<HeroContentProps> = ({
   titleRef,
   descRef,
   ctaRef,
+  badge,
+  title = "Contact Us to Get Managed IT Services for Small Businesses",
+  description = "We’re more than just an IT service provider, we’re your digital partner. To get managed IT services for your small business, fill out this form and schedule a meeting! From web development to digital marketing, small business owners trust us for affordable, white-label, and fully managed services. Drop us a message, and let’s make something amazing together!",
 }) => {
   return (
     <div className="mx-auto max-w-[691px] space-y-[28px] text-center lg:mx-0 lg:space-y-[45px] lg:text-left">
       <div className="space-y-[8px] lg:space-y-[16px]">
+        {badge && (
+          <span className="inline-flex rounded-full bg-blue/10 px-[14px] py-[4px] font-dm-sans text-[13px] font-semibold uppercase tracking-wide text-blue">
+            {badge}
+          </span>
+        )}
         <h1
           ref={titleRef}
           className="text-[48px] sm:text-[50px] lg:text-[72px] font-bold font-dm-sans leading-[54px] sm:leading-[1.18] tracking-[-0.01em] lg:tracking-[-0.03em] text-navy"
         >
-          Contact Us to Get Managed IT Services for Small Businesses
+          {title}
         </h1>
         <p
           ref={descRef}
           className="text-[16px] sm:text-[19px] lg:text-[24px] font-normal font-manrope leading-[27px] lg:leading-[1.5] text-secondary"
         >
-          We’re more than just an IT service provider, we’re your digital
-          partner. To get managed IT services for your small business, fill out
-          this form and schedule a meeting! From web development to digital
-          marketing, small business owners trust us for affordable, white-label,
-          and fully managed services. Drop us a message, and let’s make
-          something amazing together!
+          {description}
         </p>
       </div>
 

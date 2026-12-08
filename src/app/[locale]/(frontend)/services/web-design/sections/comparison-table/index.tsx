@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import type { StaticImageData } from "next/image";
 import { gsap } from "@/lib/animations/gsap";
 import { ComparisonRowData } from "./data";
 import { ComparisonTableHeader } from "./components/ComparisonTableHeader";
@@ -13,6 +14,7 @@ export interface ComparisonTableSectionProps {
     subtitle?: string;
   };
   rows?: ComparisonRowData[];
+  logo?: StaticImageData | string;
 }
 
 /**
@@ -26,6 +28,7 @@ export interface ComparisonTableSectionProps {
 export const ComparisonTableSection: React.FC<ComparisonTableSectionProps> = ({
   header,
   rows,
+  logo,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const tableWrapRef = useRef<HTMLDivElement>(null);
@@ -82,10 +85,10 @@ export const ComparisonTableSection: React.FC<ComparisonTableSectionProps> = ({
 
         <div ref={tableWrapRef}>
           {/* Desktop 4-Column Table */}
-          <ComparisonTableDesktop rows={rows} />
+          <ComparisonTableDesktop rows={rows} logo={logo} />
 
           {/* Mobile Segmented Cards */}
-          <ComparisonTableMobile rows={rows} />
+          <ComparisonTableMobile rows={rows} logo={logo} />
         </div>
       </div>
     </section>

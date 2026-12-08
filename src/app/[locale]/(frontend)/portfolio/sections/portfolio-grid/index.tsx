@@ -13,30 +13,45 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { animateStagger, gsap } from "@/lib/animations/gsap";
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from "./data";
-import { PortfolioCategory } from "./types";
 import { CategoryFilterBar } from "./components/CategoryFilterBar";
 import { PortfolioCard } from "./components/PortfolioCard";
 import { PortfolioPagination } from "./components/PortfolioPagination";
+import type { PortfolioProject } from "./types";
 
 const ITEMS_PER_PAGE = 8;
+
+export interface PortfolioGridSectionProps {
+  title?: string;
+  categories?: string[];
+  projects?: PortfolioProject[];
+}
 
 /**
  * Renders the filterable, paginated portfolio showcase grid.
  */
-export const PortfolioGridSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>("All");
+export const PortfolioGridSection: React.FC<PortfolioGridSectionProps> = ({
+  title,
+  categories,
+  projects,
+}) => {
+  const resolvedCategories =
+    categories && categories.length > 0 ? categories : PORTFOLIO_CATEGORIES;
+  const resolvedProjects =
+    projects !== undefined ? projects : PORTFOLIO_PROJECTS;
+  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  // Filter projects by active category
+  // Filter projects by active category case-insensitively
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "All") {
-      return PORTFOLIO_PROJECTS;
+    const normalizedActive = activeCategory.trim().toLowerCase();
+    if (!normalizedActive || normalizedActive === "all") {
+      return resolvedProjects;
     }
-    return PORTFOLIO_PROJECTS.filter(
-      (project) => project.category === activeCategory
+    return resolvedProjects.filter(
+      (project) => project.category.trim().toLowerCase() === normalizedActive
     );
-  }, [activeCategory]);
+  }, [activeCategory, resolvedProjects]);
 
   // Compute pagination slice
   const totalPages = Math.max(
@@ -50,7 +65,7 @@ export const PortfolioGridSection: React.FC = () => {
     return filteredProjects.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   }, [filteredProjects, safePage]);
 
-  const handleSelectCategory = (category: PortfolioCategory) => {
+  const handleSelectCategory = (category: string) => {
     setActiveCategory(category);
     setCurrentPage(1);
   };
@@ -85,9 +100,14 @@ export const PortfolioGridSection: React.FC = () => {
       className="w-full pt-12 sm:pt-16 lg:pt-[76px] pb-16 sm:pb-20 lg:pb-[120px] bg-white"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 2xl:px-0">
+        {title && (
+          <h2 className="font-dm-sans font-bold text-[28px] sm:text-[34px] lg:text-[40px] text-navy text-left lg:text-center mb-6 sm:mb-8">
+            {title}
+          </h2>
+        )}
         {/* Category Filter Pills */}
         <CategoryFilterBar
-          categories={PORTFOLIO_CATEGORIES}
+          categories={resolvedCategories}
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
         />
@@ -108,8 +128,9 @@ export const PortfolioGridSection: React.FC = () => {
               No projects found
             </h3>
             <p className="font-manrope text-[15px] text-secondary">
-              There are currently no portfolio items in &ldquo;{activeCategory}
-              &rdquo;.
+              {resolvedProjects.length === 0
+                ? "There are currently no published portfolio items."
+                : `There are currently no portfolio items in \u201C${activeCategory}\u201D.`}
             </p>
           </div>
         )}

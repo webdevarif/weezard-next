@@ -10,6 +10,7 @@ export const MEDIA_FOLDERS = [
   "portfolio",
   "services",
   "pages",
+  "testimonials",
   "seed",
 ] as const;
 

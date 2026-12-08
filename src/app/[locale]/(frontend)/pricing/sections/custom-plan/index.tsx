@@ -19,7 +19,17 @@ import {
 } from "@/lib/animations/gsap";
 import { CUSTOM_PLAN_DATA } from "../../data/pricingData";
 
-export function CustomPlanSection() {
+export interface CustomPlanSectionProps {
+  title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
+}
+
+export function CustomPlanSection({
+  title = CUSTOM_PLAN_DATA.title,
+  description = CUSTOM_PLAN_DATA.description,
+  cta,
+}: CustomPlanSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -83,13 +93,13 @@ export function CustomPlanSection() {
                 ref={titleRef}
                 className="font-dm-sans font-bold text-[28px] sm:text-[36px] lg:text-title-2 leading-[1.2] tracking-[-0.02em] text-white"
               >
-                {CUSTOM_PLAN_DATA.title}
+                {title}
               </h2>
               <p
                 ref={descRef}
                 className="font-manrope font-normal text-[16px] sm:text-[17px] lg:text-heading-2 leading-[1.5] text-white/95 mt-[16px]"
               >
-                {CUSTOM_PLAN_DATA.description}
+                {description}
               </p>
             </div>
 
@@ -101,10 +111,10 @@ export function CustomPlanSection() {
               >
                 <Link
                   ref={btnRef}
-                  href={CUSTOM_PLAN_DATA.buttonHref}
+                  href={cta?.href || CUSTOM_PLAN_DATA.buttonHref}
                   className="inline-flex items-center justify-center gap-[6px]"
                 >
-                  <span>{CUSTOM_PLAN_DATA.buttonLabel}</span>
+                  <span>{cta?.label || CUSTOM_PLAN_DATA.buttonLabel}</span>
                   <GoArrowUpRight className="!w-[20px] !h-[20px]" />
                 </Link>
               </Button>

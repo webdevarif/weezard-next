@@ -14,6 +14,7 @@ import { Link } from "@/lib/i18n/routing";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { Calendar, MessageSquare, Clock } from "lucide-react";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { BlogArticle } from "../data";
 
 interface BlogCardProps {
@@ -22,6 +23,8 @@ interface BlogCardProps {
 }
 
 export const BlogCard: React.FC<BlogCardProps> = ({ article, index }) => {
+  const imageUrl = typeof article.image === "string" ? article.image.trim() : "";
+
   return (
     <motion.article
       variants={fadeInUp}
@@ -32,16 +35,28 @@ export const BlogCard: React.FC<BlogCardProps> = ({ article, index }) => {
       className="group bg-white rounded-[8px] lg:rounded-[16px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_45px_rgba(20,40,90,0.08)] transition-all duration-300 flex flex-col justify-between"
     >
       <div>
-        {/* Thumbnail Image with Floating Category Pill */}
+        {/* Thumbnail Image or Styled Placeholder with Floating Category Pill */}
         <div className="relative w-full aspect-[420/250] rounded-[8px] lg:rounded-[16px] overflow-hidden">
           <Link href={`/blog/${article.slug}`} className="block w-full h-full">
-            <Image
-              src={article.image}
-              alt={article.title}
-              fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
-            />
+            {imageUrl ? (
+              <SafeMediaImage
+                asset={{ secureUrl: imageUrl, altText: article.title }}
+                alt={article.title}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
+              />
+            ) : article.image && typeof article.image !== "string" ? (
+              <Image
+                src={article.image}
+                alt={article.title}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-[#092856] via-[#133B7C] to-[#305CD8] transition-transform duration-700 group-hover:scale-105" />
+            )}
           </Link>
 
           {/* Floating Category Pill at Top Left */}
@@ -55,16 +70,18 @@ export const BlogCard: React.FC<BlogCardProps> = ({ article, index }) => {
         {/* Card Body */}
         <div className="p-[24px] lg:p-[30px]">
           {/* Meta Info Row */}
-          <div className="flex items-center justify-between text-[13px] sm:text-[14px] text-secondary font-manrope">
+          <div className="flex items-center justify-between gap-3 text-[13px] sm:text-[14px] text-secondary font-manrope">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />
               <span>{article.date}</span>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              <MessageSquare className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />
-              <span>{article.comments}</span>
-            </div>
+            {article.comments && (
+              <div className="flex items-center gap-1.5">
+                <MessageSquare className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />
+                <span>{article.comments}</span>
+              </div>
+            )}
 
             <div className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-secondary/70 stroke-[2]" />

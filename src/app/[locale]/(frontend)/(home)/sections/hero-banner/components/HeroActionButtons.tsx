@@ -26,8 +26,12 @@ import { useConsultationModal } from "@/app/[locale]/components/ui/ConsultationM
 export interface HeroActionButtonsProps {
   /** Optional ref attached to the primary CTA wrapper for GSAP magnetic hover choreography */
   primaryCtaRef?: React.RefObject<HTMLDivElement | null>;
+  /** Label for the primary CTA button */
+  primaryLabel?: string;
   /** Destination route for the primary audit button */
   primaryHref?: string;
+  /** Label for the secondary CTA button */
+  secondaryLabel?: string;
   /** Destination route for the secondary consultation button */
   secondaryHref?: string;
 }
@@ -56,7 +60,9 @@ const HeroArrowUpRightIcon: React.FC = () => (
 
 export const HeroActionButtons: React.FC<HeroActionButtonsProps> = ({
   primaryCtaRef,
+  primaryLabel = "Audit Your Website for Free",
   primaryHref = "/contact-us",
+  secondaryLabel = "Book a Free Consultation",
   secondaryHref = "/contact-us",
 }) => {
   const { openConsultationModal } = useConsultationModal();
@@ -79,7 +85,7 @@ export const HeroActionButtons: React.FC<HeroActionButtonsProps> = ({
           href={primaryHref}
           className={`${sharedPillClasses} bg-[#305CD8] text-white border border-solid border-transparent md:shadow-[0_9px_45px_rgba(0,100,210,0.37)] hover:bg-[#903DD1] md:hover:shadow-[0_9px_45px_rgba(144,61,209,0.35)]`}
         >
-          <span>Audit Your Website for Free</span>
+          <span>{primaryLabel}</span>
           <HeroArrowUpRightIcon />
         </Link>
       </div>
@@ -92,7 +98,7 @@ export const HeroActionButtons: React.FC<HeroActionButtonsProps> = ({
             onClick={openConsultationModal}
             className={`${sharedPillClasses} cursor-pointer bg-transparent text-[#092856] border border-solid border-[#092856] shadow-none hover:bg-[#903DD1] hover:border-[#903DD1] hover:text-white md:hover:shadow-[0_9px_45px_rgba(144,61,209,0.28)]`}
           >
-            <span>Book a Free Consultation</span>
+            <span>{secondaryLabel}</span>
             <HeroArrowUpRightIcon />
           </button>
         ) : (
@@ -100,7 +106,7 @@ export const HeroActionButtons: React.FC<HeroActionButtonsProps> = ({
             href={secondaryHref}
             className={`${sharedPillClasses} bg-transparent text-[#092856] border border-solid border-[#092856] shadow-none hover:bg-[#903DD1] hover:border-[#903DD1] hover:text-white md:hover:shadow-[0_9px_45px_rgba(144,61,209,0.28)]`}
           >
-            <span>Book a Free Consultation</span>
+            <span>{secondaryLabel}</span>
             <HeroArrowUpRightIcon />
           </Link>
         )}

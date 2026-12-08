@@ -16,8 +16,17 @@ import FloatTopRight from "../assets/hero-float-top-right.png";
 import HeroTarget from "../assets/hero-target.svg";
 import FloatBottomRight from "../assets/hero-float-bottom-right.png";
 import MobileHeroBg from "../assets/mobile-hero-bg.svg";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
-export function HeroFloatingAssets() {
+export interface HeroFloatingAssetsProps {
+  floatingImages?: { src: string; alt?: string }[];
+}
+
+export function HeroFloatingAssets({ floatingImages }: HeroFloatingAssetsProps) {
+  const topLeft = floatingImages?.[0]?.src;
+  const topRight = floatingImages?.[1]?.src;
+  const bottomLeft = floatingImages?.[2]?.src;
+  const bottomRight = floatingImages?.[3]?.src;
   return (
     <div
       aria-hidden="true"
@@ -28,12 +37,23 @@ export function HeroFloatingAssets() {
         data-parallax-y="-16"
         className="hidden md:block absolute top-[48px] lg:top-[62px] left-[4%] lg:left-[12%] xl:left-[17%] w-[88px] lg:w-[124px] xl:w-[140px] opacity-90"
       >
-        <Image
-          src={FloatTopLeft}
-          alt=""
-          className="w-full h-auto drop-shadow-md"
-          priority
-        />
+        {topLeft ? (
+          <SafeMediaImage
+            asset={{ secureUrl: topLeft, altText: floatingImages?.[0]?.alt || "" }}
+            alt={floatingImages?.[0]?.alt || ""}
+            width={140}
+            height={140}
+            className="w-full h-auto drop-shadow-md"
+            priority
+          />
+        ) : (
+          <Image
+            src={FloatTopLeft}
+            alt=""
+            className="w-full h-auto drop-shadow-md"
+            priority
+          />
+        )}
       </div>
 
       {/* Mid-Left Tilted 3D Floating Element */}
@@ -53,11 +73,21 @@ export function HeroFloatingAssets() {
         data-parallax-y="-12"
         className="hidden md:block absolute bottom-[40px] lg:bottom-[72px] left-[4%] lg:left-[6%] xl:left-[8.5%] w-[74px] lg:w-[104px] xl:w-[117px] opacity-90"
       >
-        <Image
-          src={FloatBottomLeft}
-          alt=""
-          className="w-full h-auto drop-shadow-md"
-        />
+        {bottomLeft ? (
+          <SafeMediaImage
+            asset={{ secureUrl: bottomLeft, altText: floatingImages?.[2]?.alt || "" }}
+            alt={floatingImages?.[2]?.alt || ""}
+            width={117}
+            height={117}
+            className="w-full h-auto drop-shadow-md"
+          />
+        ) : (
+          <Image
+            src={FloatBottomLeft}
+            alt=""
+            className="w-full h-auto drop-shadow-md"
+          />
+        )}
       </div>
 
       {/* Top-Right 3D Floating Element */}
@@ -65,12 +95,23 @@ export function HeroFloatingAssets() {
         data-parallax-y="-14"
         className="hidden md:block absolute top-[72px] lg:top-[110px] right-[4%] lg:right-[8%] xl:right-[10%] w-[86px] lg:w-[118px] xl:w-[134px] opacity-95"
       >
-        <Image
-          src={FloatTopRight}
-          alt=""
-          className="w-full h-auto drop-shadow-md"
-          priority
-        />
+        {topRight ? (
+          <SafeMediaImage
+            asset={{ secureUrl: topRight, altText: floatingImages?.[1]?.alt || "" }}
+            alt={floatingImages?.[1]?.alt || ""}
+            width={134}
+            height={134}
+            className="w-full h-auto drop-shadow-md"
+            priority
+          />
+        ) : (
+          <Image
+            src={FloatTopRight}
+            alt=""
+            className="w-full h-auto drop-shadow-md"
+            priority
+          />
+        )}
       </div>
 
       {/* Mid-Right Vector Target Graphic */}
@@ -86,11 +127,21 @@ export function HeroFloatingAssets() {
         data-parallax-y="-18"
         className="hidden md:block absolute bottom-[36px] lg:bottom-[64px] right-[4%] lg:right-[10%] xl:right-[13.5%] w-[88px] lg:w-[124px] xl:w-[140px] opacity-90"
       >
-        <Image
-          src={FloatBottomRight}
-          alt=""
-          className="w-full h-auto drop-shadow-md"
-        />
+        {bottomRight ? (
+          <SafeMediaImage
+            asset={{ secureUrl: bottomRight, altText: floatingImages?.[3]?.alt || "" }}
+            alt={floatingImages?.[3]?.alt || ""}
+            width={140}
+            height={140}
+            className="w-full h-auto drop-shadow-md"
+          />
+        ) : (
+          <Image
+            src={FloatBottomRight}
+            alt=""
+            className="w-full h-auto drop-shadow-md"
+          />
+        )}
       </div>
     </div>
   );

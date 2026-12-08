@@ -15,6 +15,7 @@ import { Button } from "@/app/[locale]/components/ui/button";
 import { animateMagnetic } from "@/lib/animations/gsap";
 import { PRICING_HERO_DATA } from "../../../data/pricingData";
 import HeroSeoAccent from "../assets/hero-title-accent.png";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 export interface HeroHeadlineProps {
   /** Ref wired to the H1 element for Layer 1 text reveal */
@@ -23,12 +24,20 @@ export interface HeroHeadlineProps {
   subtitleRef: React.RefObject<HTMLParagraphElement | null>;
   /** Ref wired to the CTA wrapper for entrance animation */
   ctaWrapRef: React.RefObject<HTMLDivElement | null>;
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  accentImage?: { src: string; alt?: string };
 }
 
 export function HeroHeadline({
   titleRef,
   subtitleRef,
   ctaWrapRef,
+  badge = PRICING_HERO_DATA.badge,
+  title,
+  subtitle = PRICING_HERO_DATA.description,
+  accentImage,
 }: HeroHeadlineProps) {
   const magneticBtnRef = useRef<HTMLAnchorElement>(null);
 
@@ -47,12 +56,15 @@ export function HeroHeadline({
     }
   };
 
+  const defaultFullTitle = `${PRICING_HERO_DATA.titleStart} ${PRICING_HERO_DATA.titleEnd}`;
+  const isDefaultTitle = !title || title === defaultFullTitle;
+
   return (
     <div className="relative z-10 flex flex-col items-center text-center max-w-[958px] mx-auto">
       {/* Price Highlight Badge (Desktop/Tablet only, hidden on mobile per Figma 65229:6718) */}
       <div className="hidden md:block mb-[32px] lg:mb-[34px]">
         <span className="inline-flex items-center justify-center rounded-[16px] px-[18px] py-[10px] bg-[linear-gradient(90deg,_rgba(48,92,216,0.05)_5.65%,_rgba(48,92,216,0.31)_100%)] text-blue font-dm-sans font-medium text-[22px] lg:text-[24px] leading-[1.33]">
-          {PRICING_HERO_DATA.badge}
+          {badge}
         </span>
       </div>
 
@@ -61,16 +73,36 @@ export function HeroHeadline({
         ref={titleRef}
         className="font-dm-sans font-bold text-[48px] leading-[54px] sm:text-[52px] md:text-[62px] lg:text-title-hero-sm sm:leading-[1.18] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy mb-[10px] sm:mb-[16px]"
       >
-        {PRICING_HERO_DATA.titleStart}{" "}
-        <span className="relative inline-flex items-center justify-center align-middle mx-[4px] sm:mx-[6px] -mt-[4px]">
-          <Image
-            src={HeroSeoAccent}
-            alt="SEO"
-            className="w-[88px] sm:w-[106px] md:w-[126px] lg:w-[140px] h-auto inline-block"
-            priority
-          />
-        </span>{" "}
-        {PRICING_HERO_DATA.titleEnd}
+        {isDefaultTitle ? (
+          <>
+            {PRICING_HERO_DATA.titleStart}{" "}
+            <span className="relative inline-flex items-center justify-center align-middle mx-[4px] sm:mx-[6px] -mt-[4px]">
+              {accentImage?.src ? (
+                <SafeMediaImage
+                  asset={{
+                    secureUrl: accentImage.src,
+                    altText: accentImage.alt || "SEO",
+                  }}
+                  alt={accentImage.alt || "SEO"}
+                  width={140}
+                  height={72}
+                  priority
+                  className="w-[88px] sm:w-[106px] md:w-[126px] lg:w-[140px] h-auto inline-block"
+                />
+              ) : (
+                <Image
+                  src={HeroSeoAccent}
+                  alt="SEO"
+                  className="w-[88px] sm:w-[106px] md:w-[126px] lg:w-[140px] h-auto inline-block"
+                  priority
+                />
+              )}
+            </span>{" "}
+            {PRICING_HERO_DATA.titleEnd}
+          </>
+        ) : (
+          title
+        )}
       </h1>
 
       {/* Hero Subtitle */}
@@ -78,7 +110,7 @@ export function HeroHeadline({
         ref={subtitleRef}
         className="font-manrope font-normal text-[16px] sm:text-[20px] lg:text-[24px] leading-[27px] sm:leading-[1.5] text-secondary max-w-[958px]"
       >
-        {PRICING_HERO_DATA.description}
+        {subtitle}
       </p>
 
       {/* Primary Magnetic CTA */}

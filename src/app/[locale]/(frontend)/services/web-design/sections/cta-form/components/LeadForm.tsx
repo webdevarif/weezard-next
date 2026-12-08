@@ -12,19 +12,67 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { ArrowUpRight, ChevronDown, CheckCircle2 } from "lucide-react";
+import { submitPublicLead } from "@/lib/leads/submit-lead";
+
+const INITIAL_FORM_DATA = {
+  fullName: "",
+  email: "",
+  service: "Web Design",
+  message: "",
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const LeadForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    service: "Web Design",
-    message: "",
-  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    const trimmedName = formData.fullName.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName) {
+      setSubmitError("Please enter your full name.");
+      return;
+    }
+    if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
+      setSubmitError("Please enter a valid email address.");
+      return;
+    }
+    if (!trimmedMessage) {
+      setSubmitError("Please enter a message.");
+      return;
+    }
+
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const result = await submitPublicLead({
+        source: "CONTACT_FORM",
+        name: trimmedName,
+        email: trimmedEmail,
+        serviceInterest: formData.service,
+        message: trimmedMessage,
+        ...(honeypot ? { honeypot } : {}),
+      });
+
+      if (!result.ok) {
+        setSubmitError(result.error);
+        return;
+      }
+
+      setSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -60,7 +108,9 @@ export const LeadForm: React.FC = () => {
               type="button"
               onClick={() => {
                 setSubmitted(false);
-                setFormData({ fullName: "", email: "", service: "Web Design", message: "" });
+                setSubmitError(null);
+                setHoneypot("");
+                setFormData(INITIAL_FORM_DATA);
               }}
               className="mt-4 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-dm-sans transition-colors"
             >
@@ -68,7 +118,19 @@ export const LeadForm: React.FC = () => {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            {/* Autofill-safe honeypot field */}
+            <input
+              type="text"
+              name="honeypot"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              autoComplete="off"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="hidden"
+            />
+
             {/* Field 1: Full Name */}
             <div>
               <label
@@ -81,10 +143,13 @@ export const LeadForm: React.FC = () => {
                 id="cta-fullName"
                 type="text"
                 required
+                maxLength={120}
                 value={formData.fullName}
-                onChange={(e) =>
-                  setFormData({ ...formData, fullName: e.target.value })
-                }
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFormData((prev) => ({ ...prev, fullName: val }));
+                  if (submitError) setSubmitError(null);
+                }}
                 placeholder="Chris Classer"
                 className="w-full h-[54px] rounded-[8px] bg-white/[0.06] border border-[#5073A7] px-4 text-white text-[15px] font-dm-sans placeholder:text-white/50 focus:border-[#305CD8] focus:bg-white/[0.09] focus:outline-none transition-all"
               />
@@ -102,10 +167,13 @@ export const LeadForm: React.FC = () => {
                 id="cta-email"
                 type="email"
                 required
+                maxLength={160}
                 value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFormData((prev) => ({ ...prev, email: val }));
+                  if (submitError) setSubmitError(null);
+                }}
                 placeholder="Weezard@gmail.com"
                 className="w-full h-[54px] rounded-[8px] bg-white/[0.06] border border-[#5073A7] px-4 text-white text-[15px] font-dm-sans placeholder:text-white/50 focus:border-[#305CD8] focus:bg-white/[0.09] focus:outline-none transition-all"
               />
@@ -160,22 +228,35 @@ export const LeadForm: React.FC = () => {
                 id="cta-message"
                 rows={4}
                 required
+                maxLength={4000}
                 value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFormData((prev) => ({ ...prev, message: val }));
+                  if (submitError) setSubmitError(null);
+                }}
                 placeholder="Writing message"
                 className="w-full min-h-[140px] sm:min-h-[154px] rounded-[8px] bg-white/[0.06] border border-[#5073A7] p-4 text-white text-[15px] font-dm-sans placeholder:text-white/50 focus:border-[#305CD8] focus:bg-white/[0.09] focus:outline-none transition-all resize-none"
               />
             </div>
 
+            {submitError && (
+              <div
+                role="alert"
+                className="rounded-[8px] border border-red-400/50 bg-red-500/15 px-4 py-3 text-[14px] font-dm-sans text-red-200"
+              >
+                {submitError}
+              </div>
+            )}
+
             {/* Submit Button */}
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full h-[58px] rounded-full bg-[#EAD53F] hover:bg-[#f2de4a] text-[#092856] font-dm-sans font-bold text-[16px] sm:text-[17px] flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_9px_45px_rgba(0,100,210,0.37)] hover:shadow-[0_12px_50px_rgba(234,213,63,0.35)] active:scale-[0.99] cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full h-[58px] rounded-full bg-[#EAD53F] hover:bg-[#f2de4a] disabled:opacity-60 disabled:cursor-not-allowed text-[#092856] font-dm-sans font-bold text-[16px] sm:text-[17px] flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_9px_45px_rgba(0,100,210,0.37)] hover:shadow-[0_12px_50px_rgba(234,213,63,0.35)] active:scale-[0.99] cursor-pointer"
               >
-                <span>Send Message</span>
+                <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                 <ArrowUpRight className="w-5 h-5 stroke-[2.2]" />
               </button>
             </div>

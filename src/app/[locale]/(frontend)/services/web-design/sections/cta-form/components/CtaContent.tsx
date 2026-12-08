@@ -7,14 +7,27 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Link } from "@/lib/i18n/routing";
 import { ArrowUpRight } from "lucide-react";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 import ctaConsultationImg from "../assets/cta_consultation.webp";
 
-export const CtaContent: React.FC = () => {
+export interface CtaContentProps {
+  title?: string;
+  subtitle?: string;
+  image?: StaticImageData | string;
+  imageAlt?: string;
+}
+
+export const CtaContent: React.FC<CtaContentProps> = ({
+  title = "Ready to Build a Website That Performs?",
+  subtitle = "Let’s create something that not only looks great but drives real business results. Whether you’re just starting out or looking to improve your current website, we’re here to help.",
+  image = ctaConsultationImg,
+  imageAlt = "Weezard Web Design and Strategy Team collaborating on digital products",
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLDivElement>(null);
@@ -80,11 +93,11 @@ export const CtaContent: React.FC = () => {
             ref={titleRef}
             className="text-[32px] leading-[45px] sm:text-[40px] lg:text-[44px] font-bold font-dm-sans lg:leading-[1.18] -tracking-[0.02em] text-white"
           >
-            Ready to Build a Website That Performs?
+            {title}
           </h2>
           <div ref={descRef}>
             <ExpandableParagraph
-              text="Let’s create something that not only looks great but drives real business results. Whether you’re just starting out or looking to improve your current website, we’re here to help."
+              text={subtitle}
               lines={3}
               variant="yellow"
               align="left"
@@ -110,14 +123,25 @@ export const CtaContent: React.FC = () => {
         ref={cardRef}
         className="relative w-full h-[300px] lg:h-auto lg:aspect-[630/337] rounded-[8px] lg:rounded-[16px] overflow-hidden border border-white/10 group"
       >
-        <Image
-          src={ctaConsultationImg}
-          alt="Weezard Web Design and Strategy Team collaborating on digital products"
-          fill
-          priority={false}
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 630px"
-        />
+        {typeof image === "string" ? (
+          <SafeMediaImage
+            asset={{ secureUrl: image, altText: imageAlt }}
+            alt={imageAlt}
+            fill
+            priority={false}
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 630px"
+          />
+        ) : (
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            priority={false}
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 630px"
+          />
+        )}
 
         {/* Desktop floating pill CTA button placed inside image */}
         <div className="hidden lg:block absolute top-6 left-6 z-10">

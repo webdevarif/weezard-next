@@ -7,33 +7,43 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations/framer";
-import { CheckCircle2, ShieldAlert, Sparkles, Layers, Rocket } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/app/[locale]/components/ui/button";
 import { Link } from "@/lib/i18n/routing";
 
-export const BreakdownContent: React.FC = () => {
-  const points = [
-    {
-      title: "Research & Custom Strategy Architecture",
-      desc: "Competitor analysis, user journey mapping, and conversion funnel planning before drawing a single wireframe.",
-    },
-    {
-      title: "Bespoke UI/UX with 100% Figma Source Ownership",
-      desc: "Pixel-perfect desktop and mobile screens, custom interactive design systems, and exportable vector assets.",
-    },
-    {
-      title: "Clean Next.js 15 & Tailwind Engineering",
-      desc: "Lightning-fast page loads, Core Web Vitals optimization, semantic HTML, and accessibility compliance.",
-    },
-    {
-      title: "Technical SEO & Schema Integration",
-      desc: "Structured metadata, OpenGraph social cards, sitemap generation, and search console indexing readiness.",
-    },
-    {
-      title: "Full Month of Post-Launch Warranty Support",
-      desc: "Direct guidance, content updates, and zero-headache technical assistance after going live.",
-    },
-  ];
+export interface BreakdownContentProps {
+  title?: string;
+  items?: Array<{ title: string; desc: string }>;
+}
+
+const DEFAULT_POINTS = [
+  {
+    title: "Research & Custom Strategy Architecture",
+    desc: "Competitor analysis, user journey mapping, and conversion funnel planning before drawing a single wireframe.",
+  },
+  {
+    title: "Bespoke UI/UX with 100% Figma Source Ownership",
+    desc: "Pixel-perfect desktop and mobile screens, custom interactive design systems, and exportable vector assets.",
+  },
+  {
+    title: "Clean Next.js 15 & Tailwind Engineering",
+    desc: "Lightning-fast page loads, Core Web Vitals optimization, semantic HTML, and accessibility compliance.",
+  },
+  {
+    title: "Technical SEO & Schema Integration",
+    desc: "Structured metadata, OpenGraph social cards, sitemap generation, and search console indexing readiness.",
+  },
+  {
+    title: "Full Month of Post-Launch Warranty Support",
+    desc: "Direct guidance, content updates, and zero-headache technical assistance after going live.",
+  },
+];
+
+export const BreakdownContent: React.FC<BreakdownContentProps> = ({
+  title = "Get More In One Simple Package",
+  items,
+}) => {
+  const points = items && items.length > 0 ? items : DEFAULT_POINTS;
 
   return (
     <motion.div
@@ -54,7 +64,7 @@ export const BreakdownContent: React.FC = () => {
           variants={fadeInUp}
           className="text-[32px] sm:text-[44px] lg:text-[48px] font-bold font-dm-sans text-navy leading-[1.18] -tracking-[0.015em]"
         >
-          Get More In One Simple Package
+          {title}
         </motion.h2>
         <motion.p
           variants={fadeInUp}

@@ -77,7 +77,10 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 
 ## Context files
 
+- Design system: build all UI to `design.md` (art direction and the maximalist product bar); token values live in CSS.
 - [src/lib/media/AGENTS.md](src/lib/media/AGENTS.md): Media library validation, Cloudinary upload/deletion, and safe public rendering
-- [src/app/admin/AGENTS.md](src/app/admin/AGENTS.md): Admin authentication pages, protected dashboard shell, and media library UI
+- [src/lib/cms/AGENTS.md](src/lib/cms/AGENTS.md): CMS public readers, template registries, adapters, slug guards, and revalidation
+- [src/app/admin/AGENTS.md](src/app/admin/AGENTS.md): Admin authentication pages, protected dashboard shell, and CMS management UI
+- [src/app/api/AGENTS.md](src/app/api/AGENTS.md): Public lead endpoint, Better Auth handler, and protected admin REST routes
 - [prisma/AGENTS.md](prisma/AGENTS.md): PostgreSQL schema, Prisma 7 migrations, and non destructive content seeding
 

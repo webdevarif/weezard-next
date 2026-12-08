@@ -27,7 +27,30 @@ import BGoalMIcon from "../assets/business-goal-mobile-icon.png";
 import GYourBusinessMIcon from "../assets/growth-your-business-mobile-icon.png";
 import AwardsBanner from "../assets/awards.svg";
 
-export const MobileStatsTree: React.FC = () => {
+export interface MobileStatsTreeProps {
+  floatingMetrics?: { label: string; value: string | number; suffix?: string }[];
+}
+
+export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
+  floatingMetrics,
+}) => {
+  const expValue = floatingMetrics?.[0]
+    ? `${floatingMetrics[0].value}${floatingMetrics[0].suffix ?? ""}`
+    : "12+";
+  const expLabel = floatingMetrics?.[0]?.label || "Year of Experience";
+  const satisfactionValue = floatingMetrics?.[1]
+    ? `${floatingMetrics[1].value}${floatingMetrics[1].suffix ?? ""}`
+    : "95%";
+  const satisfactionLabel =
+    floatingMetrics?.[1]?.label || "Client satisfaction";
+  const projectsValue = floatingMetrics?.[2]
+    ? `${floatingMetrics[2].value}${floatingMetrics[2].suffix ?? ""}`
+    : "700+";
+  const projectsLabel = floatingMetrics?.[2]?.label || "successful project";
+  const teamValue = floatingMetrics?.[3]
+    ? `${floatingMetrics[3].value}${floatingMetrics[3].suffix ?? ""}`
+    : "70+";
+  const teamLabel = floatingMetrics?.[3]?.label || "professional team";
   return (
     <div className="relative flex md:hidden justify-center pt-[30px] pb-[10px] w-full">
       {/* Height wrapper adjusts on narrow screens to match scaled canvas height without extra gap */}
@@ -114,10 +137,10 @@ export const MobileStatsTree: React.FC = () => {
             />
             <div className="flex flex-col gap-[1px] min-w-0">
               <div className="font-dm-sans font-bold text-[18px] leading-[27px] tracking-[-0.02em] text-[#092856]">
-                95%
+                {satisfactionValue}
               </div>
-              <div className="font-manrope font-bold text-[8px] leading-[12px] uppercase text-[#495162] whitespace-nowrap">
-                Client satisfaction
+              <div className="font-manrope font-bold text-[8px] leading-[12px] uppercase text-[#495162] truncate">
+                {satisfactionLabel}
               </div>
             </div>
           </motion.div>
@@ -134,10 +157,10 @@ export const MobileStatsTree: React.FC = () => {
             />
             <div className="flex flex-col gap-[1px] min-w-0">
               <div className="font-dm-sans font-bold text-[18px] leading-[27px] tracking-[-0.02em] text-[#092856]">
-                12+
+                {expValue}
               </div>
-              <div className="font-manrope font-bold text-[8px] leading-[12px] uppercase text-[#495162] whitespace-nowrap">
-                Year of Experience
+              <div className="font-manrope font-bold text-[8px] leading-[12px] uppercase text-[#495162] truncate">
+                {expLabel}
               </div>
             </div>
           </motion.div>
@@ -154,10 +177,10 @@ export const MobileStatsTree: React.FC = () => {
             />
             <div className="flex flex-col gap-[1.07px] min-w-0">
               <div className="font-dm-sans font-bold text-[18px] leading-[29px] tracking-[-0.02em] text-[#092856]">
-                700+
+                {projectsValue}
               </div>
-              <div className="font-manrope font-bold text-[8.53px] leading-[13px] uppercase text-[#495162] whitespace-nowrap">
-                successful project
+              <div className="font-manrope font-bold text-[8.53px] leading-[13px] uppercase text-[#495162] truncate">
+                {projectsLabel}
               </div>
             </div>
           </motion.div>
@@ -174,10 +197,10 @@ export const MobileStatsTree: React.FC = () => {
             />
             <div className="flex flex-col gap-[1.07px] min-w-0">
               <div className="font-dm-sans font-bold text-[18px] leading-[29px] tracking-[-0.02em] text-[#092856]">
-                70+
+                {teamValue}
               </div>
-              <div className="font-manrope font-bold text-[8.53px] leading-[13px] uppercase text-[#495162] whitespace-nowrap">
-                professional team
+              <div className="font-manrope font-bold text-[8.53px] leading-[13px] uppercase text-[#495162] truncate">
+                {teamLabel}
               </div>
             </div>
           </motion.div>

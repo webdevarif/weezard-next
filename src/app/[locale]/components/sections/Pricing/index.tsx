@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '../../ui/button';
 import Link from 'next/link';
 import CardPricing from './CardPricing';
@@ -18,10 +18,15 @@ const Pricing = ({
 }: {
     data: PricingSectionDataProps
 }) => {
+  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
   const sectionRef = useRef<HTMLElement>(null);
   const headerTitleRef = useRef<HTMLHeadingElement>(null);
   const headerDescRef = useRef<HTMLDivElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
+
+  const plans = data?.list ?? [];
+  const hasYearlyPricing = plans.some((card) => Boolean(card.yearlyPrice));
+  const activeBillingPeriod = hasYearlyPricing ? billingPeriod : "monthly";
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -83,16 +88,53 @@ const Pricing = ({
             </div>
           </div>
         )}
-        
-        <div className="container">
-            <div ref={cardsGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] sm:gap-[30px]">
-                {data && data?.list && data.list.map((card, index) => (
-                  <div key={index} className="grid__item h-full">
-                    <CardPricing data={card}/>
-                  </div>
-                ))}
+
+        {hasYearlyPricing && (
+          <div className="container flex justify-center">
+            <div
+              role="group"
+              aria-label="Billing period"
+              className="inline-flex items-center rounded-full bg-[#092856] border border-[#305CD8] p-[4px] gap-[4px]"
+            >
+              <button
+                type="button"
+                aria-pressed={activeBillingPeriod === "monthly"}
+                onClick={() => setBillingPeriod("monthly")}
+                className={`px-[20px] py-[8px] rounded-full text-[13px] sm:text-[14px] font-manrope font-bold transition-colors ${
+                  activeBillingPeriod === "monthly"
+                    ? "bg-yellow text-navy shadow-sm"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                aria-pressed={activeBillingPeriod === "yearly"}
+                onClick={() => setBillingPeriod("yearly")}
+                className={`px-[20px] py-[8px] rounded-full text-[13px] sm:text-[14px] font-manrope font-bold transition-colors ${
+                  activeBillingPeriod === "yearly"
+                    ? "bg-yellow text-navy shadow-sm"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                Yearly
+              </button>
             </div>
-        </div>
+          </div>
+        )}
+        
+        {plans.length > 0 && (
+          <div className="container">
+              <div ref={cardsGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] sm:gap-[30px]">
+                  {plans.map((card, index) => (
+                    <div key={card.slug || index} className="grid__item h-full">
+                      <CardPricing data={card} billingPeriod={activeBillingPeriod}/>
+                    </div>
+                  ))}
+              </div>
+          </div>
+        )}
 
         {data.footer && (
           <div className={`container ${'mobileOnly' in data.footer && data.footer.mobileOnly ? 'lg:hidden' : ''}`}>

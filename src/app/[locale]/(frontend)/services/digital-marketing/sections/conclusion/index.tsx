@@ -1,11 +1,18 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { Link } from "@/lib/i18n/routing";
 import { gsap, animateTextReveal } from "@/lib/animations/gsap";
 
 interface DigitalMarketingConclusionProps {
   data: {
-    text: string;
+    title?: string;
+    text?: string;
+    description?: string;
+    cta?: {
+      label: string;
+      href: string;
+    };
   };
 }
 
@@ -39,7 +46,8 @@ export const DigitalMarketingConclusion: React.FC<DigitalMarketingConclusionProp
     return () => ctx.revert();
   }, []);
 
-  if (!data?.text) return null;
+  const bodyText = data?.text || data?.description;
+  if (!bodyText) return null;
 
   return (
     <section
@@ -54,13 +62,28 @@ export const DigitalMarketingConclusion: React.FC<DigitalMarketingConclusionProp
         />
 
         {/* Conclusion Card (Figma Frame 1686557869) */}
-        <div className="relative rounded-[16px] bg-white px-6 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8 lg:px-[50px] lg:pb-[50px] lg:pt-[30px] shadow-[0_4px_24px_rgba(9,40,86,0.04)] border border-[#EEF2F9] overflow-hidden">
+        <div className="relative rounded-[16px] bg-white px-6 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8 lg:px-[50px] lg:pb-[50px] lg:pt-[30px] shadow-[0_4px_24px_rgba(9,40,86,0.04)] border border-[#EEF2F9] overflow-hidden space-y-4">
+          {data.title && (
+            <h3 className="font-dm-sans font-bold text-2xl sm:text-[28px] text-[#092856]">
+              {data.title}
+            </h3>
+          )}
           <p
             ref={textRef}
             className="font-dm-sans font-normal text-base sm:text-xl lg:text-[24px] leading-relaxed lg:leading-[32px] text-[#495162]"
           >
-            {data.text}
+            {bodyText}
           </p>
+          {data.cta && (
+            <div className="pt-2">
+              <Link
+                href={data.cta.href}
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#305CD8] hover:bg-[#2348B8] text-white font-dm-sans font-semibold text-sm sm:text-base transition-colors"
+              >
+                {data.cta.label}
+              </Link>
+            </div>
+          )}
 
           {/* Bottom Gradient Accent Border (Figma Frame 1686557869 stroke) */}
           <div

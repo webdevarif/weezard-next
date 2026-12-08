@@ -2,22 +2,21 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/animations/gsap";
-import { CASE_STUDIES } from "./data";
+import { CASE_STUDIES, type CaseStudyItem } from "./data";
 import { CaseStudyHeader } from "./components/CaseStudyHeader";
 import { CaseStudyDetails } from "./components/CaseStudyDetails";
 import { CaseStudyImage } from "./components/CaseStudyImage";
 import { CaseStudyMobileSlider } from "./components/CaseStudyMobileSlider";
 
-/**
- * CaseStudySection Component
- * 
- * "Real Results That Created Impact"
- * Positioned directly after the Compare Table section on the Web Design page.
- * - Desktop: 2-column showcase (Left details card + Right photo)
- * - Mobile: Dedicated touch-enabled card slider with dots matching Figma
- */
+export interface CaseStudySectionProps {
+  data?: {
+    title?: string;
+    items?: CaseStudyItem[];
+  };
+}
 
-export const CaseStudySection: React.FC = () => {
+export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ data }) => {
+  const items = data?.items && data.items.length > 0 ? data.items : CASE_STUDIES;
   const [currentIndex, setCurrentIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
@@ -46,14 +45,14 @@ export const CaseStudySection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  const activeCaseStudy = CASE_STUDIES[currentIndex];
+  const activeCaseStudy = items[currentIndex] ?? items[0];
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : CASE_STUDIES.length - 1));
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : items.length - 1));
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev < CASE_STUDIES.length - 1 ? prev + 1 : 0));
+    setCurrentIndex((prev) => (prev < items.length - 1 ? prev + 1 : 0));
   };
 
   return (
@@ -73,7 +72,7 @@ export const CaseStudySection: React.FC = () => {
 
       <div className="relative z-10 container mx-auto px-4 max-w-[1320px]">
         {/* Section Heading & CTA */}
-        <CaseStudyHeader />
+        <CaseStudyHeader title={data?.title} />
 
         <div ref={showcaseRef}>
           {/* Desktop 2-Column Showcase (Left Details Card + Right Photo) */}
@@ -82,18 +81,21 @@ export const CaseStudySection: React.FC = () => {
             <CaseStudyDetails
               caseStudy={activeCaseStudy}
               currentIndex={currentIndex}
-              totalCount={CASE_STUDIES.length}
+              totalCount={items.length}
               onPrev={handlePrev}
               onNext={handleNext}
             />
 
             {/* Right Showcase Image */}
-            <CaseStudyImage imageAlt={activeCaseStudy.imageAlt} />
+            <CaseStudyImage
+              imageSrc={activeCaseStudy.image}
+              imageAlt={activeCaseStudy.imageAlt}
+            />
           </div>
 
           {/* Mobile Responsive Dot Slider */}
           <div className="block lg:hidden">
-            <CaseStudyMobileSlider />
+            <CaseStudyMobileSlider items={items} />
           </div>
         </div>
       </div>

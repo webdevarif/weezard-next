@@ -25,10 +25,28 @@ const CHOOSE_US_FEATURES: ChooseUsFeature[] = [
   { id: "white-label", label: "Fully white-label options" },
 ];
 
-export default function WhyChooseUsSection() {
+export interface AboutWhyChooseUsProps {
+  title?: string;
+  description?: string;
+  features?: { title: string; description?: string }[];
+}
+
+export default function WhyChooseUsSection({
+  title = "Why Small Businesses Choose Us",
+  description = "Small businesses choose Weezard because we speak their language, respect their budget, and focus on real outcomes. We’re fast, friendly, and flexible—delivering agency-level quality without the stress or big agency price tag.",
+  features,
+}: AboutWhyChooseUsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
+
+  const resolvedFeatures: ChooseUsFeature[] =
+    features && features.length > 0
+      ? features.map((item, idx) => ({
+          id: `feature-${idx}`,
+          label: item.title,
+        }))
+      : CHOOSE_US_FEATURES;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -55,12 +73,12 @@ export default function WhyChooseUsSection() {
               ref={titleRef}
               className="mb-[16px] font-dm-sans text-[32px] font-bold leading-[1.2] tracking-[-0.02em] text-navy lg:text-title-2"
             >
-              Why Small Businesses Choose Us
+              {title}
             </h2>
 
             <div ref={descRef} className="mb-[32px] lg:mb-[40px]">
               <ExpandableParagraph
-                text="Small businesses choose Weezard because we speak their language, respect their budget, and focus on real outcomes. We’re fast, friendly, and flexible—delivering agency-level quality without the stress or big agency price tag."
+                text={description}
                 lines={3}
                 variant="blue"
                 align="left"
@@ -68,7 +86,7 @@ export default function WhyChooseUsSection() {
               />
             </div>
 
-            <FeatureChecklist features={CHOOSE_US_FEATURES} />
+            <FeatureChecklist features={resolvedFeatures} />
 
             <Button
               variant="default"

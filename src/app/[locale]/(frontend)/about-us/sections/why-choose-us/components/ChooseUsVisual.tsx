@@ -13,9 +13,21 @@ import SmallBusinessChooseUsBanner1 from "../../../assets/banner-1.jpg";
 import SmallBusinessChooseUsBanner2 from "../../../assets/banner-2.jpg";
 import { gsap, animateParallax } from "@/lib/animations/gsap";
 
-export function ChooseUsVisual() {
+export interface ChooseUsVisualProps {
+  bannerImage?: { src: string; alt?: string };
+}
+
+export function ChooseUsVisual({ bannerImage }: ChooseUsVisualProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const starRef = useRef<SVGGElement>(null);
+  const defaultBanner1Src =
+    typeof SmallBusinessChooseUsBanner1 === "string"
+      ? SmallBusinessChooseUsBanner1
+      : SmallBusinessChooseUsBanner1.src;
+  const defaultBanner2Src =
+    typeof SmallBusinessChooseUsBanner2 === "string"
+      ? SmallBusinessChooseUsBanner2
+      : SmallBusinessChooseUsBanner2.src;
 
   useEffect(() => {
     if (!wrapperRef.current) return;
@@ -195,15 +207,15 @@ export function ChooseUsVisual() {
             id="image0_why_choose_us"
             width="1500"
             height="1000"
-            preserveAspectRatio="slice"
-            xlinkHref={SmallBusinessChooseUsBanner1.src}
+            preserveAspectRatio="xMidYMid slice"
+            xlinkHref={bannerImage?.src || defaultBanner1Src}
           />
           <image
             id="image1_why_choose_us"
             width="4096"
             height="2731"
             preserveAspectRatio="xMaxYMid meet"
-            xlinkHref={SmallBusinessChooseUsBanner2.src}
+            xlinkHref={defaultBanner2Src}
           />
         </defs>
       </svg>

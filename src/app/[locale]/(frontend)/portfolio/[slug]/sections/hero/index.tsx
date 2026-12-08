@@ -12,6 +12,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import {
   gsap,
   animateTextReveal,
@@ -66,17 +67,37 @@ export default function PortfolioSingleHeroSection({
       ref={sectionRef}
       className="relative flex min-h-[509px] flex-col justify-end overflow-hidden bg-navy pb-[60px] pt-[123px] text-navy-foreground lg:min-h-[800px] lg:pb-[160px] lg:pt-[180px]"
     >
-      {/* Background Showcase Image (constrained to upper hero on mobile so all 3 phones stay visible) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[305px] sm:h-[370px] lg:inset-0 lg:h-full">
-        <Image
-          src={data.backgroundImage}
-          alt={data.title}
-          fill
-          priority
-          sizes="100vw"
-          className="select-none object-cover object-[50%_20%] lg:object-center"
-        />
-      </div>
+      {/* Background Showcase Image (solid bg-navy + gradient backdrop when null) */}
+      {(() => {
+        const bg = data.backgroundImage;
+        const bgString = typeof bg === "string" ? bg.trim() : null;
+        if (!bgString && (!bg || typeof bg === "string")) {
+          return null;
+        }
+        return (
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[305px] sm:h-[370px] lg:inset-0 lg:h-full">
+            {bgString ? (
+              <SafeMediaImage
+                asset={{ secureUrl: bgString, altText: data.title }}
+                alt={data.title}
+                fill
+                priority
+                sizes="100vw"
+                className="select-none object-cover object-[50%_20%] lg:object-center"
+              />
+            ) : (
+              <Image
+                src={bg as Exclude<typeof bg, string | null>}
+                alt={data.title}
+                fill
+                priority
+                sizes="100vw"
+                className="select-none object-cover object-[50%_20%] lg:object-center"
+              />
+            )}
+          </div>
+        );
+      })()}
 
       {/* Navy Linear Gradient Overlay matching Figma Rectangle 9041 */}
       <div
@@ -105,7 +126,9 @@ export default function PortfolioSingleHeroSection({
           {data.title}
         </h1>
 
-        <HeroMetadataBar ref={metaBarRef} items={data.metadata} />
+        {data.metadata.length > 0 && (
+          <HeroMetadataBar ref={metaBarRef} items={data.metadata} />
+        )}
       </div>
     </section>
   );

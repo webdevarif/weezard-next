@@ -1,4 +1,5 @@
 import React from "react";
+import type { StaticImageData } from "next/image";
 import { COMPARISON_ROWS, ComparisonRowData, CellValue } from "../data";
 import {
   LightningIcon,
@@ -11,6 +12,7 @@ import {
 
 export interface ComparisonTableDesktopProps {
   rows?: ComparisonRowData[];
+  logo?: StaticImageData | string;
 }
 
 /**
@@ -27,6 +29,7 @@ export interface ComparisonTableDesktopProps {
 
 export const ComparisonTableDesktop: React.FC<ComparisonTableDesktopProps> = ({
   rows = COMPARISON_ROWS,
+  logo,
 }) => {
   // Render status icon and text for Freelancers & Other Agencies
   const renderCellContent = (cell: CellValue) => {
@@ -162,7 +165,10 @@ export const ComparisonTableDesktop: React.FC<ComparisonTableDesktopProps> = ({
           style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.25)" }}
         >
           <div className="flex items-center justify-center max-w-[170px] w-full">
-            <WeezardLogo className="h-9 w-auto object-contain drop-shadow-sm" />
+            <WeezardLogo
+              logoSrc={logo}
+              className="h-9 w-auto object-contain drop-shadow-sm"
+            />
           </div>
         </div>
 

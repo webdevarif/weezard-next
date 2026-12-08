@@ -24,6 +24,7 @@ import {
   animateMagnetic,
 } from "@/lib/animations/gsap";
 import OfferPriceTag from "./assets/offer-price-tag.png";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 const OFFER_ITEMS = [
   "Full Custom Website (up to 5 pages)",
@@ -37,7 +38,21 @@ const OFFER_ITEMS = [
 const MOBILE_DESCRIPTION =
   "Your dream website is just one click away. Now, it costs half as much. For a limited time only, get our best-selling Growth Package at 50% off. That’s everything from custom design to eCommerce setup, SEO, and social media integration. Only for half the price.";
 
-export function LimitedOfferSection() {
+export interface LimitedOfferSectionProps {
+  badge?: string;
+  title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
+  priceTagImage?: { src: string; alt?: string };
+}
+
+export function LimitedOfferSection({
+  badge,
+  title = "50% Off Our Growth Plan – Limited Time Only!",
+  description,
+  cta,
+  priceTagImage,
+}: LimitedOfferSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descDesktopRef = useRef<HTMLParagraphElement>(null);
@@ -117,11 +132,16 @@ export function LimitedOfferSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[538fr_667fr] gap-[30px] lg:gap-[80px] xl:gap-[115px] items-center">
           {/* Left Copy & CTA */}
           <div className="text-center lg:text-left">
+            {badge && (
+              <span className="mb-[12px] inline-flex rounded-full bg-blue/10 px-[14px] py-[4px] font-dm-sans text-[13px] font-semibold uppercase tracking-wide text-blue">
+                {badge}
+              </span>
+            )}
             <h2
               ref={titleRef}
               className="font-dm-sans font-bold text-[32px] sm:text-[38px] lg:text-[45px] leading-[1.2] tracking-[-0.02em] text-navy"
             >
-              50% Off Our Growth Plan – Limited Time Only!
+              {title}
             </h2>
 
             {/* Desktop Paragraph with bold emphasis */}
@@ -129,23 +149,29 @@ export function LimitedOfferSection() {
               ref={descDesktopRef}
               className="hidden md:block mt-[16px] font-manrope font-normal text-[17px] lg:text-[18px] leading-[1.55] text-secondary"
             >
-              Your dream website is just one click away. Now, it costs half as
-              much. For a{" "}
-              <strong className="font-semibold text-navy">
-                limited time only
-              </strong>
-              , get our best-selling{" "}
-              <strong className="font-semibold text-navy">
-                Growth Package at 50% off.
-              </strong>{" "}
-              That’s everything from custom design to eCommerce setup, SEO, and
-              social media integration. Only for half the price.
+              {description ? (
+                description
+              ) : (
+                <>
+                  Your dream website is just one click away. Now, it costs half
+                  as much. For a{" "}
+                  <strong className="font-semibold text-navy">
+                    limited time only
+                  </strong>
+                  , get our best-selling{" "}
+                  <strong className="font-semibold text-navy">
+                    Growth Package at 50% off.
+                  </strong>{" "}
+                  That’s everything from custom design to eCommerce setup, SEO,
+                  and social media integration. Only for half the price.
+                </>
+              )}
             </p>
 
             {/* Mobile Expandable Paragraph */}
             <div ref={descMobileRef} className="block md:hidden mt-[12px]">
               <ExpandableParagraph
-                text={MOBILE_DESCRIPTION}
+                text={description || MOBILE_DESCRIPTION}
                 lines={3}
                 variant="blue"
                 align="center"
@@ -161,10 +187,10 @@ export function LimitedOfferSection() {
               >
                 <Link
                   ref={ctaRef}
-                  href="/contact-us"
+                  href={cta?.href || "/contact-us"}
                   className="inline-flex items-center justify-center gap-[8px]"
                 >
-                  <span>Claim This Offer Now</span>
+                  <span>{cta?.label || "Claim This Offer Now"}</span>
                   <GoArrowUpRight className="!w-[18px] !h-[18px]" />
                 </Link>
               </Button>
@@ -199,11 +225,24 @@ export function LimitedOfferSection() {
               aria-hidden="true"
               className="pointer-events-none select-none absolute -bottom-[28px] -right-[24px] sm:-bottom-[36px] sm:-right-[28px] w-[190px] sm:w-[250px] lg:w-[300px]"
             >
-              <Image
-                src={OfferPriceTag}
-                alt=""
-                className="w-full h-auto object-contain"
-              />
+              {priceTagImage?.src ? (
+                <SafeMediaImage
+                  asset={{
+                    secureUrl: priceTagImage.src,
+                    altText: priceTagImage.alt || "",
+                  }}
+                  alt={priceTagImage.alt || ""}
+                  width={300}
+                  height={300}
+                  className="w-full h-auto object-contain"
+                />
+              ) : (
+                <Image
+                  src={OfferPriceTag}
+                  alt=""
+                  className="w-full h-auto object-contain"
+                />
+              )}
             </div>
           </div>
         </div>

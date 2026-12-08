@@ -18,10 +18,20 @@ import {
 import { HeroContent } from "./components/HeroContent";
 import { HeroIllustration } from "./components/HeroIllustration";
 
+export interface ContactHeroProps {
+  badge?: string;
+  title?: string;
+  description?: string;
+}
+
 /**
  * Contact Us Hero Section
  */
-export default function HeroSection() {
+export default function HeroSection({
+  badge,
+  title,
+  description,
+}: ContactHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -91,7 +101,14 @@ export default function HeroSection() {
 
       <div className="container relative z-[1]">
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-[40px] lg:gap-[48px] items-center">
-          <HeroContent titleRef={titleRef} ctaRef={ctaRef} />
+          <HeroContent
+            titleRef={titleRef}
+            descRef={descRef}
+            ctaRef={ctaRef}
+            badge={badge}
+            title={title}
+            description={description}
+          />
           <HeroIllustration illustrationRef={illustrationRef} />
         </div>
       </div>

@@ -1,7 +1,14 @@
+import type { StaticImageData } from "next/image";
 import { HeroDataType } from "../../content";
 
+export interface HeroSectionData extends HeroDataType {
+  centerImage?: StaticImageData | string;
+  leftImage?: StaticImageData | string;
+  rightImage?: StaticImageData | string;
+}
+
 export interface HeroSectionProps {
-  data?: HeroDataType;
+  data?: HeroSectionData;
   className?: string;
 }
 

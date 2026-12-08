@@ -9,8 +9,9 @@
 
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import React, { useRef, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { FeaturesBackground } from "./components/FeaturesBackground";
 import { FeaturesHeader } from "./components/FeaturesHeader";
 import { FeatureMobileCard } from "./components/FeatureMobileCard";
@@ -20,7 +21,7 @@ export interface FeatureItem {
   id: string;
   title: string;
   description: string;
-  icon: string;
+  icon: StaticImageData | string;
   isHovered?: boolean;
 }
 
@@ -111,13 +112,23 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                 <div className="w-full h-full flex items-center p-6 sm:p-7 rounded-[15px] bg-white text-[#092856] transition-colors duration-300 ease-out group-hover:bg-[#305CD8] group-hover:text-white">
                   {/* Left Illustrated 3D Icon */}
                   <div className="flex-shrink-0 w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] rounded-2xl flex items-center justify-center mr-5 sm:mr-6 transition-transform duration-300 ease-out group-hover:scale-105">
-                    <Image
-                      src={item.icon}
-                      alt={item.title}
-                      width={80}
-                      height={80}
-                      className="object-contain w-full h-full"
-                    />
+                    {typeof item.icon === "string" ? (
+                      <SafeMediaImage
+                        asset={{ secureUrl: item.icon, altText: item.title }}
+                        alt={item.title}
+                        width={80}
+                        height={80}
+                        className="object-contain w-full h-full"
+                      />
+                    ) : (
+                      <Image
+                        src={item.icon}
+                        alt={item.title}
+                        width={80}
+                        height={80}
+                        className="object-contain w-full h-full"
+                      />
+                    )}
                   </div>
 
                   {/* Right Content */}

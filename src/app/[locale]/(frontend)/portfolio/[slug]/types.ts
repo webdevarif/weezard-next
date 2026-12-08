@@ -15,7 +15,7 @@ export interface CaseStudyMetaItem {
  */
 export interface CaseStudyHeroData {
   title: string;
-  backgroundImage: StaticImageData;
+  backgroundImage: StaticImageData | string | null;
   metadata: CaseStudyMetaItem[];
 }
 
@@ -25,6 +25,7 @@ export interface CaseStudyHeroData {
 export interface ProjectOverviewData {
   heading: string;
   paragraphs: string[];
+  deliverables?: string[];
   metadata: CaseStudyMetaItem[];
 }
 
@@ -34,7 +35,7 @@ export interface ProjectOverviewData {
 export interface FeaturesShowcaseData {
   heading: string;
   paragraphs: string[];
-  bannerImage: StaticImageData;
+  bannerImage: StaticImageData | string | null;
   bannerAlt: string;
 }
 
@@ -42,7 +43,7 @@ export interface FeaturesShowcaseData {
  * Individual image item inside the Opportunity stacked gallery.
  */
 export interface OpportunityImage {
-  src: StaticImageData;
+  src: StaticImageData | string;
   alt: string;
 }
 

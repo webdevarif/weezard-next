@@ -16,6 +16,9 @@ export interface HeroContentProps {
   subtitleRef: React.RefObject<HTMLParagraphElement | null>;
   /** Ref forwarded to the CTA wrapper for entrance & magnetic hover. */
   ctaRef: React.RefObject<HTMLDivElement | null>;
+  badge?: string;
+  title?: string;
+  subtitle?: string;
 }
 
 /**
@@ -25,24 +28,30 @@ export function HeroContent({
   headingRef,
   subtitleRef,
   ctaRef,
+  badge,
+  title = "Listen Directly from Our Past Clients",
+  subtitle = "We take pride in building trust through results and transparency. Hear directly from the small business owners who've seen their brand grow with Weezard.",
 }: HeroContentProps) {
   return (
     <div className="mx-auto flex max-w-[600px] flex-col items-start text-left lg:mx-0">
       <div className="flex flex-col gap-[8px] lg:gap-[16px]">
+        {badge && (
+          <span className="inline-flex w-fit rounded-full bg-blue/10 px-[14px] py-[4px] font-dm-sans text-[13px] font-semibold uppercase tracking-wide text-blue">
+            {badge}
+          </span>
+        )}
         <h1
           ref={headingRef}
           className="font-dm-sans font-bold text-navy text-[48px] leading-[54px] sm:text-[52px] lg:text-[64px] xl:text-[72px] sm:leading-[1.15] xl:leading-[85px] tracking-[-0.02em]"
         >
-          Listen Directly from Our Past Clients
+          {title}
         </h1>
 
         <p
           ref={subtitleRef}
           className="font-manrope font-normal text-secondary text-[16px] sm:text-[20px] xl:text-[24px] leading-[1.55] xl:leading-[36px]"
         >
-          We take pride in building trust through results and transparency. Hear
-          directly from the small business owners who&apos;ve seen their brand
-          grow with Weezard.
+          {subtitle}
         </p>
       </div>
 

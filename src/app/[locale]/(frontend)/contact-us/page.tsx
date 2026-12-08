@@ -1,7 +1,14 @@
 import { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/metadata";
+import { notFound } from "next/navigation";
+import { getValidatedPageBySlug } from "@/lib/cms/public-readers";
+import {
+  buildPageMetadata,
+  getTemplateFooterVariant,
+} from "@/lib/cms/page-adapters";
 import { PageContent } from "./PageContent";
 import { BaseLayout } from "@/app/layouts/BaseLayout";
+
+export const dynamic = "force-dynamic";
 
 interface ContactUsPageProps {
   params: Promise<{ locale: string }>;
@@ -14,23 +21,22 @@ export async function generateMetadata({
   params,
 }: ContactUsPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const page = await getValidatedPageBySlug("contact-us");
 
-  return generatePageMetadata(
-    {
-      title: "Contact Us",
-      description:
-        "Contact Weezard to get managed IT services, web design, development, and digital marketing tailored for small businesses.",
-      path: "/contact-us",
-      keywords: [
-        "contact weezard",
-        "managed IT services",
-        "small business web design",
-        "digital marketing",
-        "consultation",
-      ],
-    },
-    locale
-  );
+  return buildPageMetadata(page, {
+    title: "Contact Us",
+    description:
+      "Contact Weezard to get managed IT services, web design, development, and digital marketing tailored for small businesses.",
+    path: "/contact-us",
+    locale,
+    keywords: [
+      "contact weezard",
+      "managed IT services",
+      "small business web design",
+      "digital marketing",
+      "consultation",
+    ],
+  });
 }
 
 /**
@@ -38,10 +44,15 @@ export async function generateMetadata({
  *
  * Route: /[locale]/contact-us
  */
-export default function ContactUsPage() {
+export default async function ContactUsPage() {
+  const page = await getValidatedPageBySlug("contact-us");
+  if (!page) {
+    notFound();
+  }
+
   return (
-    <BaseLayout footerVariant="secondary">
-      <PageContent />
+    <BaseLayout footerVariant={getTemplateFooterVariant(page.templateKey)}>
+      <PageContent sections={page.sections} />
     </BaseLayout>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import type { StaticImageData } from "next/image";
 import { CaseStudyTabItem } from "../data/caseStudiesData";
 import { CaseStudiesTabs } from "./CaseStudiesTabs";
 import { CaseStudiesWires } from "./CaseStudiesWires";
@@ -8,7 +9,7 @@ import { CaseStudiesCardStack } from "./CaseStudiesCardStack";
 
 interface CaseStudiesShowcaseProps {
   tabs: CaseStudyTabItem[];
-  imageSrc: string;
+  imageSrc: StaticImageData | string;
 }
 
 /**
@@ -44,8 +45,11 @@ export const CaseStudiesShowcase: React.FC<CaseStudiesShowcaseProps> = ({
       {/* Right: 3-Layer Stacked Image & Gradient Cards */}
       <div className="relative z-10 w-full lg:w-[719px] flex justify-end">
         <CaseStudiesCardStack
-          imageSrc={imageSrc}
+          imageSrc={activeTab?.image || imageSrc}
           activeBorderColor={activeTab?.borderColor || "#EE3838"}
+          title={activeTab?.title}
+          summary={activeTab?.summary}
+          metrics={activeTab?.metrics}
         />
       </div>
     </div>

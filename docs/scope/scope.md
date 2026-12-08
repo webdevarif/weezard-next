@@ -15,17 +15,19 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | B | Static service pages | Existing | existing |
 | C | Portfolio, pricing, reviews & blog UI | Existing | existing |
 | D | Contact & consultation modal UI | Existing | existing |
-| 1 | Backend stack & core data model | Foundation | in-progress |
-| 11 | Existing website data seeding | Foundation | in-progress |
+| 1 | Backend stack & core data model | Foundation | done |
+| 11 | Existing website data seeding | Foundation | done |
 | 2 | Admin authentication & dashboard shell | Slice 1 | done |
-| 3 | Media library & image upload | Slice 1 | in-progress |
-| 4 | Page templates & custom page builder | Slice 2 | planned |
-| 5 | Service templates & dynamic service pages | Slice 2 | planned |
-| 6 | Blog posts management | Slice 3 | planned |
-| 7 | Pricing plans editor | Slice 3 | planned |
-| 8 | Portfolio management | Slice 3 | planned |
-| 9 | Testimonials & Google live reviews sync | Slice 4 | planned |
-| 10 | Contact & consultation leads inbox | Slice 4 | planned |
+| 3 | Media library & image upload | Slice 1 | done |
+| 4 | Page templates & custom page builder | Slice 2 | done |
+| 5 | Service templates & dynamic service pages | Slice 2 | done |
+| 6 | Blog posts management | Slice 3 | done |
+| 7 | Pricing plans editor | Slice 3 | done |
+| 8 | Portfolio management | Slice 3 | done |
+| 9 | Testimonials & Google live reviews sync | Slice 4 | done |
+| 10 | Contact & consultation leads inbox | Slice 4 | done |
+| 12 | Menu, header & footer management | Slice 5 | done |
+| 13 | Core Services card bullet items | Slice 5 | done |
 
 ## Existing (pre workflow context)
 
@@ -43,7 +45,7 @@ Public contact page and consultation booking modal ready to submit leads to a ba
 
 ## Foundations
 
-### 1. Backend stack & core data model · in-progress
+### 1. Backend stack & core data model · done
 Choose the database, ORM, validation layer, and core schema covering admin users, templates, dynamic pages, services, blogs, pricing, portfolio, testimonials, media, and leads.
 **Done when:** the backend stack is decided in a spec, database migrations run cleanly, and typed queries connect inside Next.js.
 - [x] Design it (spec): `/architect backend stack & core data model`
@@ -52,10 +54,10 @@ Choose the database, ORM, validation layer, and core schema covering admin users
    - [x] Core Prisma schema across all 12 entities and initial migration
    - [x] Shared Zod validation layer and typed Prisma client singleton
 - [x] Verify it: `/check verify backend stack & core data model`
-- [ ] Test it: `/test backend stack & core data model`
-Spec 0001 · code in `prisma/`, `src/lib/db/`, `src/lib/validation/`
+- [x] Test it: `/test backend stack & core data model`
+Spec [0001](../specs/0001-backend-stack-and-data-model/index.md) · code in `prisma/`, `src/lib/db/`, `src/lib/validation/`
 
-### 11. Existing website data seeding · in-progress
+### 11. Existing website data seeding · done
 Extract and seed all existing static website content (pages, service details, pricing plans, portfolio items, testimonials, blog posts, and image references) into the database so switching to dynamic data keeps every layout, animation, and design detail intact.
 **Done when:** running the seed populates every module with the exact current website content, and every public page renders identically with no missing text, broken images, or layout shifts.
 - [x] Design it (spec): `/architect existing website data seeding`
@@ -65,8 +67,8 @@ Extract and seed all existing static website content (pages, service details, pr
    - [x] PricingPlan, PortfolioItem, PortfolioMedia, BlogPost, Testimonial, and MediaAsset seeders
    - [x] Zod validated public read helpers with static fallback and optional Cloudinary sync
 - [x] Verify it: `/check verify existing website data seeding`
-- [ ] Test it: `/test existing website data seeding`
-Spec 0002 · code in `prisma/`, `src/lib/seed-data/`, `src/lib/cms/`, `src/lib/validation/templates/`, `public/seed-assets/`
+- [x] Test it: `/test existing website data seeding`
+Spec [0002](../specs/0002-existing-website-data-seeding.md) · code in `prisma/`, `src/lib/seed-data/`, `src/lib/cms/`, `src/lib/validation/templates/`, `public/seed-assets/`
 
 ## Slice 1: Admin access & media foundation
 
@@ -100,44 +102,127 @@ Spec [0004](../specs/0004-media-library-image-upload.md) · code in `src/lib/med
 
 ## Slice 2: Template & page builder system
 
-### 4. Page templates & custom page builder · needs a decision
+### 4. Page templates & custom page builder · done
 Turn existing static marketing pages into reusable templates so admins can create new pages, pick a pre made template, edit its content blocks, and publish at a chosen URL slug.
 **Done when:** an admin can pick an existing page template, fill in title, slug, SEO metadata, and section content, publish it, and visit the live page.
-- [ ] Design it (spec): `/architect page templates & custom page builder`
+- [x] Design it (spec): `/architect page templates & custom page builder`
+- [x] Build it: `/develop page templates & custom page builder`
+   - [x] Page builder validation, reserved slug guards, locale revalidation, and `/api/admin/pages*` routes (AC-1, AC-3, AC-4, AC-5)
+   - [x] Modular `/admin/pages` list, template picker, and structured section editor UI with `MediaPicker` (AC-1, AC-2, AC-3, AC-4, AC-5)
+   - [x] Page adapters, shared `PageTemplateRenderer`, and live CMS wiring for all 8 core marketing routes (AC-7)
+   - [x] Dynamic custom `/[locale]/[slug]` page renderer with reserved slug guard and SEO metadata (AC-6)
+- [x] Verify it: `/check verify page templates & custom page builder`
+- [x] Test it: `/test page templates & custom page builder`
+Spec [0005](../specs/0005-page-templates-custom-page-builder.md) · code in `src/lib/cms/`, `src/lib/validation/pages.ts`, `src/app/api/admin/pages/`, `src/app/admin/(dashboard)/pages/`, `src/components/cms/`, `src/app/[locale]/(frontend)/`
 
-### 5. Service templates & dynamic service pages · needs a decision
+### 5. Service templates & dynamic service pages · done
 Convert the existing service pages (`web-design`, `web-development`, `digital-marketing`) into 3 selectable service templates so adding a new service automatically creates its details page from the chosen template.
 **Done when:** an admin can add a new service, pick one of the 3 service templates, customize its sections, and view the published service details page.
-- [ ] Design it (spec): `/architect service templates & dynamic service pages`
+- [x] Design it (spec): `/architect service templates & dynamic service pages`
+- [x] Build it: `/develop service templates & dynamic service pages`
+   - [x] Service validation, slug guards, locale revalidation, `getValidatedServices()`, and `/api/admin/services*` routes (AC-1, AC-3, AC-4, AC-5, AC-7)
+   - [x] `service-builder-registry` and modular `/admin/services` UI with `heroImageId` `MediaPicker` and shared section editors (AC-1, AC-2, AC-3, AC-4, AC-5)
+   - [x] Service adapters, `ServiceTemplateRenderer`, and prop-driven updates for all 3 templates + `/services` overview (AC-7)
+   - [x] Unified dynamic `/[locale]/services/[slug]` route replacing static canonical `page.tsx` wrappers while keeping `/services/website-development` redirect (AC-6, AC-7)
+- [x] Verify it: `/check verify service templates & dynamic service pages`
+- [x] Test it: `/test service templates & dynamic service pages`
+Spec [0006](../specs/0006-service-templates-dynamic-service-pages.md) · code in `src/lib/cms/`, `src/lib/validation/services.ts`, `src/app/api/admin/services/`, `src/app/admin/(dashboard)/services/`, `src/components/cms/`, `src/app/[locale]/(frontend)/services/`
 
 ## Slice 3: Core content modules
 
-### 6. Blog posts management · needs a decision
+### 6. Blog posts management · done
 Full admin workflow to write, edit, upload cover images, set SEO fields, and publish blog posts that render dynamically on the public blog pages.
 **Done when:** an admin can create, edit, publish, or unpublish a blog post, and published posts appear on `/blog` and `/blog/[slug]`.
-- [ ] Design it (spec): `/architect blog posts management`
+- [x] Design it (spec): `/architect blog posts management`
+- [x] Build it: `/develop blog posts management`
+   - [x] Blog validation, slug/TOC/read-time helpers, `public-readers.ts` fixes, and `/api/admin/blog*` routes (AC-1, AC-3, AC-4, AC-5, AC-7)
+   - [x] Modular `/admin/blog` list, metadata/cover `MediaPicker`/SEO form, and 5-block content editor (AC-1, AC-2, AC-3, AC-4, AC-5)
+   - [x] Live DB wiring and block/TOC rendering across `/blog`, `/blog/[slug]`, `(home)` teasers, and `PageTemplateRenderer` (AC-6, AC-7)
+- [x] Verify it: `/check verify blog posts management`
+- [x] Test it: `/test blog posts management`
+Spec [0007](../specs/0007-blog-posts-management.md) · code in `src/lib/cms/`, `src/lib/validation/blog.ts`, `src/app/api/admin/blog/`, `src/app/admin/(dashboard)/blog/`, `src/app/[locale]/(frontend)/blog/`
 
-### 7. Pricing plans editor · needs a decision
+### 7. Pricing plans editor · done
 Admin editor to update pricing tiers, prices, billing cycles, feature lists, highlighted badges, and button links without touching code.
 **Done when:** edits saved in the admin pricing editor update the live `/pricing` page and home pricing section immediately.
-- [ ] Design it (spec): `/architect pricing plans editor`
+- [x] Design it (spec): `/architect pricing plans editor`
+- [x] Build it: `/develop pricing plans editor`
+   - [x] Pricing domain helpers, currency formatting, public-readers refinements, and `/api/admin/pricing*` routes (AC-1, AC-3, AC-4, AC-5, AC-6)
+   - [x] Modular `/admin/pricing` list, transactional reorder controls, and plan editor with live `CardPricing` preview (AC-1, AC-2, AC-3, AC-4, AC-5)
+   - [x] `adaptPricingPlans()`, `Pricing`/`CardPricing` badges, billing labels & Monthly/Yearly toggle, and live wiring for `/pricing`, `(home)`, `/services`, and `PageTemplateRenderer` (AC-6, AC-7)
+- [x] Verify it: `/check verify pricing plans editor`
+- [x] Test it: `/test pricing plans editor`
+Spec [0008](../specs/0008-pricing-plans-editor.md) · code in `src/lib/cms/`, `src/lib/validation/pricing.ts`, `src/app/api/admin/pricing/`, `src/app/admin/(dashboard)/pricing/`, `src/app/[locale]/components/sections/Pricing/`, `src/app/[locale]/(frontend)/`
 
-### 8. Portfolio management · needs a decision
+### 8. Portfolio management · done
 Admin module to add, edit, reorder, and publish portfolio case studies with thumbnails, categories, client info, and project links.
 **Done when:** an admin can add or update a portfolio item with uploaded images and see it live on `/portfolio` and the home showcase.
-- [ ] Design it (spec): `/architect portfolio management`
+- [x] Design it (spec): `/architect portfolio management`
+- [x] Build it: `/develop portfolio management`
+   - [x] Portfolio helpers, `validation/portfolio.ts`, `public-readers` fixes, and `/api/admin/portfolio*` routes with transactional `PortfolioMedia` sync (AC-1, AC-3, AC-4, AC-5, AC-6)
+   - [x] Modular `/admin/portfolio` list, unfiltered reorder, and project/`caseStudy`/`MediaPicker` gallery editor (AC-1, AC-2, AC-3, AC-4, AC-5)
+   - [x] Live `PortfolioItem` & `PortfolioMedia` wiring across `/portfolio`, `/portfolio/[slug]`, `(home)` showcase, and `PageTemplateRenderer` (AC-6, AC-7)
+- [x] Verify it: `/check verify portfolio management`
+- [x] Test it: `/test portfolio management`
+Spec [0009](../specs/0009-portfolio-management.md) · code in `src/lib/cms/`, `src/lib/validation/portfolio.ts`, `src/app/api/admin/portfolio/`, `src/app/admin/(dashboard)/portfolio/`, `src/app/[locale]/(frontend)/portfolio/`, `src/app/[locale]/(frontend)/(home)/sections/portfolio/`
 
 ## Slice 4: Social proof & lead capture
 
-### 9. Testimonials & Google live reviews sync · needs a decision
+### 9. Testimonials & Google live reviews sync · done
 Manage client testimonials manually in the admin dashboard and optionally fetch or sync live reviews from Google with moderation before showing them on the site.
 **Done when:** an admin can add manual testimonials, trigger or schedule a live Google reviews fetch, toggle visibility, and display approved reviews on the public site.
-- [ ] Design it (spec): `/architect testimonials & google live reviews sync`
+- [x] Design it (spec): /architect testimonials & google live reviews sync
+- [x] Build it: /develop testimonials & google live reviews sync
+   - [x] Google Places New v1 env/client, `testimonialInputSchema` & `public-readers.ts` fixes, and `/api/admin/testimonials*` routes (AC-1, AC-3, AC-4, AC-5, AC-6, AC-7)
+   - [x] Modular `/admin/testimonials` moderation queue, `MediaPicker` editor, unfiltered reorder, and Google Sync panel (AC-1, AC-2, AC-3, AC-4, AC-5, AC-6)
+   - [x] Live `getValidatedTestimonials()` wiring, `SafeMediaImage` + initials fallback, and half-star/empty-state rendering across `/[locale]/reviews`, `(home)`, and `PageTemplateRenderer` (AC-7, AC-8)
+- [x] Verify it: /check verify testimonials & google live reviews sync
+- [x] Test it: /test testimonials & google live reviews sync
+- [x] Review it (blind): /check review testimonials & google live reviews sync
+- [x] Document it: /document testimonials & google live reviews sync
+Spec [0010](../specs/0010-testimonials-google-reviews-sync.md) · code in `src/lib/cms/`, `src/lib/validation/testimonials.ts`, `src/app/api/admin/testimonials/`, `src/app/admin/(dashboard)/testimonials/`, `src/app/[locale]/(frontend)/reviews/`, `src/app/[locale]/(frontend)/(home)/sections/testimonials/`
 
-### 10. Contact & consultation leads inbox · needs a decision
+### 10. Contact & consultation leads inbox · done
 Backend endpoint and admin inbox to store submissions from the contact page and consultation modal, send email notifications, and track lead status.
 **Done when:** submitting the contact form or consultation modal saves the lead to the database, notifies the team, and displays it in the admin leads inbox.
-- [ ] Design it (spec): `/architect contact & consultation leads inbox`
+- [x] Design it (spec): /architect contact & consultation leads inbox
+- [x] Build it: /develop contact & consultation leads inbox
+   - [x] Validation, bounded IP rate limiter, lazy Resend email alert, and public/admin `/api/leads*` routes (AC-1, AC-2, AC-4, AC-5, AC-6)
+   - [x] Shared `submitPublicLead` helper and all 5 public lead-capture forms wired with honeypot & `role="alert"` validation (AC-3)
+   - [x] Modular `/admin/leads` inbox, status summary tabs, filters, step-back pagination, and `/admin/leads/[id]` triage/notes UI (AC-4, AC-5, AC-6, AC-7, AC-8)
+- [x] Verify it: /check verify contact & consultation leads inbox
+- [x] Test it: /test contact & consultation leads inbox
+- [x] Review it (blind): /check review contact & consultation leads inbox
+- [x] Document it: /document contact & consultation leads inbox
+Spec [0011](../specs/0011-contact-consultation-leads-inbox.md) · code in `src/lib/validation/leads.ts`, `src/lib/leads/`, `src/lib/email/`, `src/lib/cms/lead-revalidate.ts`, `src/app/api/leads/`, `src/app/api/admin/leads/`, `src/app/admin/(dashboard)/leads/`, `src/app/[locale]/`
+
+## Slice 5: Site navigation & chrome
+
+### 12. Menu, header & footer management · done
+Admin dashboard section to manage reusable navigation menus, header links and CTA, and footer columns, links, social links, and copyright text across the public site.
+**Done when:** an admin can edit menu items, header navigation, and footer content in the dashboard and see updates live on the public site.
+- [x] Design it (spec): `/architect menu, header & footer management`
+- [x] Build it: `/develop menu, header & footer management`
+   - [x] Prisma schema (`NavigationMenu`, `NavigationMenuItem`, `SiteChromeConfig`), migration, media delete check, and default seed (AC-1, AC-3, AC-4, AC-8)
+   - [x] Zod validation, `en`/`pt` layout revalidation, and `getValidatedSiteChrome()` with static fallback (AC-1, AC-2, AC-3, AC-6, AC-7)
+   - [x] Protected `/api/admin/menus*` and `/api/admin/site-chrome` route handlers (AC-1, AC-2, AC-3, AC-4, AC-5, AC-6)
+   - [x] Modular `/admin/navigation` UI (Menus, Header, Footer tabs) and sidebar nav item (AC-1, AC-2, AC-3, AC-5)
+   - [x] `SiteChromeProvider` in `[locale]/layout.tsx`, dynamic `Header`/`Footer`, and `/api/leads` proposal form (AC-6, AC-7, AC-8)
+- [x] Verify it: `/check verify menu, header & footer management`
+- [x] Test it: `/test menu, header & footer management`
+Spec [0012](../specs/0012-menu-header-footer-management.md) · code in `prisma/schema.prisma`, `prisma/seeders/navigation.ts`, `src/lib/validation/navigation.ts`, `src/lib/cms/site-chrome.ts`, `src/app/api/admin/menus/`, `src/app/api/admin/site-chrome/`, `src/app/admin/(dashboard)/navigation/`, `src/app/providers/SiteChromeProvider.tsx`, `src/app/[locale]/components/ui/Header.tsx`, `src/app/[locale]/components/ui/Footer.tsx`
+
+### 13. Core Services card bullet items · done
+Allow admins to add, edit, reorder, and remove bullet items inside each Service Card in the Home template `coreServices` section without breaking existing saved pages.
+**Done when:** an admin can manage Service Card bullet items in the Home Page Builder, save with Zod validation, and see the updated bullets on the public Home page.
+- [x] Design it (spec): `/architect core services card bullet items`
+- [x] Build it: `/develop core services card bullet items`
+   - [x] Schema validation and `HOME_TEMPLATE_REGISTRY` plus `StringListField` inline error support (AC-1, AC-2)
+   - [x] Seed defaults and `PageTemplate` reseed sync plus `CoreServices` rendering with fallback (AC-3, AC-4)
+   - [x] Unit and component tests for validation, builder editing, and `CoreServices` fallback (AC-1, AC-2, AC-3, AC-5)
+- [x] Verify it: `/check verify core services card bullet items`
+- [x] Test it: `/test core services card bullet items`
+Spec [0013](../specs/0013-core-services-card-bullet-items/index.md) · code in `src/lib/validation/templates/`, `src/lib/cms/page-builder-registry/`, `src/app/admin/(dashboard)/pages/`, `src/app/[locale]/components/sections/core-services/`, `src/lib/seed-data/`, `prisma/seeders/`
 
 ## Deferred
 Out of scope for the current build pass, kept so the plan stays honest.

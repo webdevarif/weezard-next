@@ -20,6 +20,7 @@ import {
 import WhyChooseBanner from "./assets/why-choose-banner.webp";
 import { BenefitsCard } from "./components/BenefitsCard";
 import { BenefitItem } from "./types";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 const BENEFIT_ITEMS: BenefitItem[] = [
   { id: "website", text: "Build a new website or redesign your current one" },
@@ -29,14 +30,32 @@ const BENEFIT_ITEMS: BenefitItem[] = [
   { id: "consultation", text: "Book a free consultation to discuss your goals" },
 ];
 
+export interface ContactWhyChooseUsProps {
+  title?: string;
+  bannerImage?: { src: string; alt?: string };
+  items?: { title: string; description?: string }[];
+}
+
 /**
  * Why Small Businesses Choose Us Section
  */
-export default function WhyChooseUsSection() {
+export default function WhyChooseUsSection({
+  title = "Why Small Businesses Choose Us",
+  bannerImage,
+  items,
+}: ContactWhyChooseUsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+
+  const resolvedBenefits: BenefitItem[] =
+    items && items.length > 0
+      ? items.map((item, idx) => ({
+          id: `benefit-${idx}`,
+          text: item.description ? `${item.title} — ${item.description}` : item.title,
+        }))
+      : BENEFIT_ITEMS;
 
   useEffect(() => {
     const cleanups: Array<() => void> = [];
@@ -89,7 +108,7 @@ export default function WhyChooseUsSection() {
               ref={titleRef}
               className="text-[32px] sm:text-[38px] lg:text-[45px] font-bold font-dm-sans leading-[45px] lg:leading-[1.2] tracking-[-0.01em] lg:tracking-[-0.02em] text-navy max-w-[536px]"
             >
-              Why Small Businesses Choose Us
+              {title}
             </h2>
           </div>
 
@@ -97,13 +116,26 @@ export default function WhyChooseUsSection() {
             ref={imageRef}
             className="order-3 lg:order-none lg:col-start-6 lg:col-end-13 lg:row-start-1 lg:row-span-2 relative overflow-hidden rounded-[8px] lg:rounded-[16px]"
           >
-            <Image
-              src={WhyChooseBanner}
-              alt="Weezard digital strategists collaborating at a laptop"
-              width={739}
-              height={630}
-              className="w-full h-[320px] sm:h-[400px] lg:h-[630px] object-cover block"
-            />
+            {bannerImage?.src ? (
+              <SafeMediaImage
+                asset={{
+                  secureUrl: bannerImage.src,
+                  altText: bannerImage.alt || "Weezard digital strategists collaborating at a laptop",
+                }}
+                alt={bannerImage.alt || "Weezard digital strategists collaborating at a laptop"}
+                width={739}
+                height={630}
+                className="w-full h-[320px] sm:h-[400px] lg:h-[630px] object-cover block"
+              />
+            ) : (
+              <Image
+                src={WhyChooseBanner}
+                alt="Weezard digital strategists collaborating at a laptop"
+                width={739}
+                height={630}
+                className="w-full h-[320px] sm:h-[400px] lg:h-[630px] object-cover block"
+              />
+            )}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,40,86,0)_60%,rgba(9,40,86,0.25)_100%)]"
@@ -111,7 +143,7 @@ export default function WhyChooseUsSection() {
           </div>
 
           <div className="order-2 lg:order-none lg:col-start-1 lg:col-end-8 lg:row-start-2 relative z-[10] lg:self-end lg:mb-[29px]">
-            <BenefitsCard items={BENEFIT_ITEMS} cardRef={cardRef} />
+            <BenefitsCard items={resolvedBenefits} cardRef={cardRef} />
           </div>
         </div>
       </div>

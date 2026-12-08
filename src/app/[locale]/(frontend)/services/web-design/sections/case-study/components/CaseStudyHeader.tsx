@@ -19,7 +19,13 @@ import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap"
  *   - hover: solid fill #092856 with white text
  */
 
-export const CaseStudyHeader: React.FC = () => {
+export interface CaseStudyHeaderProps {
+  title?: string;
+}
+
+export const CaseStudyHeader: React.FC<CaseStudyHeaderProps> = ({
+  title = "Real Results That Created Impact",
+}) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descDesktopRef = useRef<HTMLParagraphElement>(null);
@@ -74,7 +80,7 @@ export const CaseStudyHeader: React.FC = () => {
           ref={titleRef}
           className="text-[#092856] font-dm-sans font-bold text-[32px] leading-[45px] md:text-4xl lg:text-[42px] lg:leading-[52px] tracking-tight"
         >
-          Real Results That Created Impact
+          {title}
         </h2>
 
         {/* Desktop Subtitle */}

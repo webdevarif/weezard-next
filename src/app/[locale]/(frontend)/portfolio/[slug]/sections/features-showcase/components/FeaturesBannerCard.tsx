@@ -9,19 +9,22 @@
 
 import React, { useEffect, useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { gsap, ScrollTrigger, animateCardTilt } from "@/lib/animations/gsap";
 
 interface FeaturesBannerCardProps {
-  image: StaticImageData;
+  image: StaticImageData | string | null;
   alt: string;
 }
 
 export function FeaturesBannerCard({ image, alt }: FeaturesBannerCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const imageString = typeof image === "string" ? image.trim() : null;
+  const hasImage = Boolean(imageString) || (image !== null && typeof image !== "string");
 
   useEffect(() => {
     const cardEl = cardRef.current;
-    if (!cardEl) return;
+    if (!cardEl || !hasImage) return;
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
@@ -61,19 +64,34 @@ export function FeaturesBannerCard({ image, alt }: FeaturesBannerCardProps) {
       cleanupTilt?.();
       ctx.revert();
     };
-  }, []);
+  }, [hasImage]);
+
+  if (!hasImage) {
+    return null;
+  }
 
   return (
     <div
       ref={cardRef}
       className="overflow-hidden rounded-[8px] shadow-[0_12px_40px_rgba(9,40,86,0.06)] will-change-transform"
     >
-      <Image
-        src={image}
-        alt={alt}
-        sizes="(max-width: 1368px) 100vw, 1320px"
-        className="block h-auto w-full max-w-full"
-      />
+      {imageString ? (
+        <SafeMediaImage
+          asset={{ secureUrl: imageString, altText: alt }}
+          alt={alt}
+          width={1320}
+          height={780}
+          sizes="(max-width: 1368px) 100vw, 1320px"
+          className="block h-auto w-full max-w-full"
+        />
+      ) : (
+        <Image
+          src={image as StaticImageData}
+          alt={alt}
+          sizes="(max-width: 1368px) 100vw, 1320px"
+          className="block h-auto w-full max-w-full"
+        />
+      )}
     </div>
   );
 }

@@ -52,7 +52,9 @@ export async function seedPortfolioItems(ctx: SeedContext): Promise<SeederResult
   let mediaSkipped = 0;
 
   for (const item of SEED_PORTFOLIO_ITEMS) {
-    const thumbnailId = ctx.mediaByUrl.get(item.thumbnailUrl) ?? null;
+    const thumbnailId = item.thumbnailUrl
+      ? (ctx.mediaByUrl.get(item.thumbnailUrl) ?? null)
+      : null;
     const parsed = portfolioItemInputSchema.safeParse({
       slug: item.slug,
       title: item.title,
@@ -89,45 +91,54 @@ export async function seedPortfolioItems(ctx: SeedContext): Promise<SeederResult
       continue;
     }
 
-    const created = await ctx.prisma.portfolioItem.create({
-      data: {
-        slug: parsed.data.slug,
-        title: parsed.data.title,
-        clientName: parsed.data.clientName,
-        category: parsed.data.category,
-        summary: parsed.data.summary,
-        challenge: parsed.data.challenge,
-        solution: parsed.data.solution,
-        projectUrl: parsed.data.projectUrl ?? null,
-        caseStudy: parsed.data.caseStudy
-          ? (parsed.data.caseStudy as Prisma.InputJsonValue)
-          : undefined,
-        tags: parsed.data.tags,
-        isFeatured: parsed.data.isFeatured,
-        sortOrder: parsed.data.sortOrder,
-        status: parsed.data.status,
-        thumbnailId: parsed.data.thumbnailId ?? null,
-      },
-      select: { id: true },
-    });
-    portfolioItemId = created.id;
-    itemInserted++;
-
-    for (const m of item.media) {
+    const resolvedMedia = item.media.map((m) => {
       const mediaAssetId = ctx.mediaByUrl.get(m.url);
-      if (!mediaAssetId) continue;
+      if (!mediaAssetId) {
+        throw new Error(
+          `Missing MediaAsset for PortfolioMedia "${m.url}" on PortfolioItem "${item.slug}".`
+        );
+      }
+      return { ...m, mediaAssetId };
+    });
 
-      await ctx.prisma.portfolioMedia.create({
+    await ctx.prisma.$transaction(async (tx) => {
+      const created = await tx.portfolioItem.create({
         data: {
-          portfolioItemId,
-          mediaAssetId,
-          sortOrder: m.sortOrder,
-          altText: m.altText,
-          caption: m.caption,
+          slug: parsed.data.slug,
+          title: parsed.data.title,
+          clientName: parsed.data.clientName,
+          category: parsed.data.category,
+          summary: parsed.data.summary,
+          challenge: parsed.data.challenge,
+          solution: parsed.data.solution,
+          projectUrl: parsed.data.projectUrl ?? null,
+          caseStudy: parsed.data.caseStudy
+            ? (parsed.data.caseStudy as Prisma.InputJsonValue)
+            : undefined,
+          tags: parsed.data.tags,
+          isFeatured: parsed.data.isFeatured,
+          sortOrder: parsed.data.sortOrder,
+          status: parsed.data.status,
+          thumbnailId: parsed.data.thumbnailId ?? null,
         },
+        select: { id: true },
       });
-      mediaInserted++;
-    }
+
+      for (const m of resolvedMedia) {
+        await tx.portfolioMedia.create({
+          data: {
+            portfolioItemId: created.id,
+            mediaAssetId: m.mediaAssetId,
+            sortOrder: m.sortOrder,
+            altText: m.altText,
+            caption: m.caption,
+          },
+        });
+      }
+    });
+
+    itemInserted++;
+    mediaInserted += resolvedMedia.length;
   }
 
   return [
@@ -141,7 +152,9 @@ export async function seedBlogPosts(ctx: SeedContext): Promise<SeederResult> {
   let skipped = 0;
 
   for (const post of SEED_BLOG_POSTS) {
-    const coverImageId = ctx.mediaByUrl.get(post.coverImageUrl) ?? null;
+    const coverImageId = post.coverImageUrl
+      ? (ctx.mediaByUrl.get(post.coverImageUrl) ?? null)
+      : null;
     const parsed = blogPostInputSchema.safeParse({
       slug: post.slug,
       title: post.title,

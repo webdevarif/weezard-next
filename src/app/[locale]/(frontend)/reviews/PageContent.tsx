@@ -17,6 +17,13 @@ import type { FaqDataProps } from "@/app/[locale]/components/sections/Faq/types"
 import ReviewsHeroSection from "./sections/hero";
 import ReviewsCounterSection from "./sections/counter";
 import ReviewsTestimonialsSection from "./sections/testimonials";
+import { adaptFaqData, adaptReviewsSections } from "@/lib/cms/page-adapters";
+import type { SeedTestimonial } from "@/lib/seed-data";
+
+export interface ReviewsPageContentProps {
+  sections?: Record<string, unknown>;
+  testimonials?: SeedTestimonial[];
+}
 
 const REVIEWS_FAQ_DATA: FaqDataProps = {
   title: "FAQs — About Weezard",
@@ -64,17 +71,30 @@ const REVIEWS_FAQ_DATA: FaqDataProps = {
 /**
  * Client-side page orchestrator for the Reviews route.
  */
-export function PageContent() {
+export function PageContent({ sections, testimonials }: ReviewsPageContentProps) {
+  const cms = adaptReviewsSections(sections);
+  const faqData = adaptFaqData(cms?.faqs, REVIEWS_FAQ_DATA);
+
   return (
     <main className="bg-white">
       {/* 1. Hero Banner */}
-      <ReviewsHeroSection />
+      <ReviewsHeroSection
+        badge={cms?.hero.badge}
+        title={cms?.hero.title}
+        subtitle={cms?.hero.subtitle}
+        heroClientImage={cms?.hero.heroClientImage}
+        avatars={cms?.hero.avatars}
+      />
 
       {/* 2. Key Results Counter */}
-      <ReviewsCounterSection />
+      <ReviewsCounterSection metrics={cms?.counter.metrics} />
 
       {/* 3. Filterable & Paginated Client Testimonials */}
-      <ReviewsTestimonialsSection />
+      <ReviewsTestimonialsSection
+        title={cms?.testimonialsHeader.title}
+        categories={cms?.testimonialsHeader.categories}
+        testimonials={testimonials}
+      />
 
       {/* 4. Shared Promo Banner CTA (27px below Testimonials on Desktop per Figma) */}
       <section className="pt-0 -mt-[16px] lg:-mt-[90px] relative z-10">
@@ -93,7 +113,7 @@ export function PageContent() {
       </section>
 
       {/* 5. Shared FAQ Section */}
-      <Faq data={REVIEWS_FAQ_DATA} />
+      <Faq data={faqData} />
     </main>
   );
 }

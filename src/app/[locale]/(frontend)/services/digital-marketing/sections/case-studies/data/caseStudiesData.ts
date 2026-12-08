@@ -1,8 +1,14 @@
+import type { StaticImageData } from "next/image";
+
 export interface CaseStudyTabItem {
   id: string;
   label: string;
   bgColor: string;
   borderColor: string;
+  title?: string;
+  summary?: string;
+  metrics?: string[];
+  image?: StaticImageData | string;
 }
 
 export interface CaseStudiesSectionData {
@@ -15,5 +21,5 @@ export interface CaseStudiesSectionData {
     };
   };
   tabs: CaseStudyTabItem[];
-  image: string;
+  image: StaticImageData | string;
 }

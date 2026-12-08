@@ -136,6 +136,7 @@ model MediaAsset {
   blogCovers      BlogPost[]
   portfolioThumbs PortfolioItem[]
   portfolioMedia  PortfolioMedia[]
+  siteChromeLogos SiteChromeConfig[] @relation("SiteChromeHeaderLogo")
 
   @@index([uploadedById])
   @@index([folder])
@@ -354,4 +355,79 @@ model Lead {
   updatedAt            DateTime   @updatedAt
 
   @@index([status, createdAt])
+}
+
+// =============================================================================
+// Navigation & Site Chrome (Spec 0012)
+// =============================================================================
+
+model NavigationMenu {
+  id          String               @id @default(cuid())
+  name        String
+  slug        String               @unique
+  description String?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  items          NavigationMenuItem[]
+  headerFor      SiteChromeConfig[]   @relation("HeaderMenu")
+  footerCol1For  SiteChromeConfig[]   @relation("FooterCol1Menu")
+  footerCol2For  SiteChromeConfig[]   @relation("FooterCol2Menu")
+  footerLegalFor SiteChromeConfig[]   @relation("FooterLegalMenu")
+}
+
+model NavigationMenuItem {
+  id           String               @id @default(cuid())
+  menuId       String
+  parentId     String?
+  label        String
+  actionType   String               @default("LINK")
+  href         String?
+  openInNewTab Boolean              @default(false)
+  sortOrder    Int                  @default(0)
+  isPublished  Boolean              @default(true)
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  menu     NavigationMenu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parent   NavigationMenuItem?  @relation("MenuItemHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children NavigationMenuItem[] @relation("MenuItemHierarchy")
+
+  @@index([menuId, parentId, sortOrder])
+}
+
+model SiteChromeConfig {
+  id                          String          @id @default(cuid())
+  key                         String          @unique @default("default")
+  headerLogoId                String?
+  headerLogoAlt               String          @default("Weezard Logo")
+  headerMenuId                String?
+  headerCtaLabel              String
+  headerCtaAction             String          @default("CONSULTATION_MODAL")
+  headerCtaHref               String?
+  footerCol1Title             String
+  footerCol1MenuId            String?
+  footerCol2Title             String
+  footerCol2MenuId            String?
+  footerLegalMenuId           String?
+  footerProposalTitle         String
+  footerProposalPlaceholder   String
+  footerProposalButtonLabel   String
+  footerLetsTalkLabel         String
+  footerLetsTalkHref          String
+  footerContactTitle          String
+  footerAddress               String
+  footerAddressUrl            String
+  footerEmail                 String
+  footerPhone                 String
+  footerWhatsappUrl           String?
+  footerSocialLinks           Json
+  footerCopyright             String
+  updatedAt                   DateTime        @updatedAt
+
+  headerLogo      MediaAsset?     @relation("SiteChromeHeaderLogo", fields: [headerLogoId], references: [id], onDelete: SetNull)
+  headerMenu      NavigationMenu? @relation("HeaderMenu", fields: [headerMenuId], references: [id], onDelete: Restrict)
+  footerCol1Menu  NavigationMenu? @relation("FooterCol1Menu", fields: [footerCol1MenuId], references: [id], onDelete: Restrict)
+  footerCol2Menu  NavigationMenu? @relation("FooterCol2Menu", fields: [footerCol2MenuId], references: [id], onDelete: Restrict)
+  footerLegalMenu NavigationMenu? @relation("FooterLegalMenu", fields: [footerLegalMenuId], references: [id], onDelete: Restrict)
 }

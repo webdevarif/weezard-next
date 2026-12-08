@@ -29,7 +29,7 @@ export interface SeedBlogPost {
   isFeatured: boolean;
   readTimeMinutes: number;
   status: "PUBLISHED";
-  coverImageUrl: string;
+  coverImageUrl: string | null;
   publishedAt: string;
 }
 

@@ -14,6 +14,7 @@ import { animateCardTilt } from "@/lib/animations/gsap";
 import WhatsappIcon from "../assets/whatsapp-icon.svg";
 import { OfficeLocation } from "../types";
 import { cn } from "@/lib/utils";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 export interface LocationPinCardProps {
   location: OfficeLocation;
@@ -86,13 +87,26 @@ export const LocationPinCard: React.FC<LocationPinCardProps> = ({
         >
         <div className="flex items-start gap-[4px] md:gap-[8px]">
           {location.flagImage ? (
-            <Image
-              src={location.flagImage}
-              alt={`${location.country} flag`}
-              width={24}
-              height={24}
-              className="w-[12px] h-[12px] md:w-[24px] md:h-[24px] rounded-full object-cover shrink-0 mt-[1px]"
-            />
+            typeof location.flagImage === "string" ? (
+              <SafeMediaImage
+                asset={{
+                  secureUrl: location.flagImage,
+                  altText: `${location.country} flag`,
+                }}
+                alt={`${location.country} flag`}
+                width={24}
+                height={24}
+                className="w-[12px] h-[12px] md:w-[24px] md:h-[24px] rounded-full object-cover shrink-0 mt-[1px]"
+              />
+            ) : (
+              <Image
+                src={location.flagImage}
+                alt={`${location.country} flag`}
+                width={24}
+                height={24}
+                className="w-[12px] h-[12px] md:w-[24px] md:h-[24px] rounded-full object-cover shrink-0 mt-[1px]"
+              />
+            )
           ) : (
             <span
               aria-label={`${location.country} flag`}

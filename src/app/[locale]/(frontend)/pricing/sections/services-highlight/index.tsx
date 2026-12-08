@@ -16,7 +16,17 @@ import {
 import { SolutionsIntroCard } from "./components/SolutionsIntroCard";
 import { ServicesListCard } from "./components/ServicesListCard";
 
-export function ServicesHighlightSection() {
+export interface ServicesHighlightSectionProps {
+  title?: string;
+  visual?: { src: string; alt?: string };
+  items?: { title: string; description: string }[];
+}
+
+export function ServicesHighlightSection({
+  title,
+  visual,
+  items,
+}: ServicesHighlightSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -72,8 +82,13 @@ export function ServicesHighlightSection() {
     >
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-[629fr_650fr] gap-[28px] lg:gap-[41px] items-stretch">
-          <SolutionsIntroCard titleRef={titleRef} descRef={descRef} />
-          <ServicesListCard listRef={listRef} />
+          <SolutionsIntroCard
+            titleRef={titleRef}
+            descRef={descRef}
+            title={title}
+            visual={visual}
+          />
+          <ServicesListCard listRef={listRef} items={items} />
         </div>
       </div>
     </section>

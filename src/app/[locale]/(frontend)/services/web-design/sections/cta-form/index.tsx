@@ -7,10 +7,20 @@
 "use client";
 
 import React from "react";
+import type { StaticImageData } from "next/image";
 import CtaContent from "./components/CtaContent";
 import LeadForm from "./components/LeadForm";
 
-export const CtaFormSection: React.FC = () => {
+export interface CtaFormSectionProps {
+  data?: {
+    title?: string;
+    subtitle?: string;
+    image?: StaticImageData | string;
+    imageAlt?: string;
+  };
+}
+
+export const CtaFormSection: React.FC<CtaFormSectionProps> = ({ data }) => {
   return (
     <section className="w-full bg-[#092856] py-16 sm:py-20 lg:py-[100px] relative overflow-hidden">
       {/* Subtle ambient lighting effects */}
@@ -19,7 +29,12 @@ export const CtaFormSection: React.FC = () => {
 
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14 xl:gap-[90px]">
-          <CtaContent />
+          <CtaContent
+            title={data?.title}
+            subtitle={data?.subtitle}
+            image={data?.image}
+            imageAlt={data?.imageAlt}
+          />
           <LeadForm />
         </div>
       </div>

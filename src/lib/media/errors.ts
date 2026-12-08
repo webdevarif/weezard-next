@@ -10,6 +10,7 @@ export interface MediaUsageBreakdown {
   blogPosts: number;
   portfolioItems: number;
   portfolioGallery: number;
+  siteChromeHeaderLogos: number;
 }
 
 export class MediaError extends Error {

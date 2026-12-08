@@ -1,9 +1,11 @@
 import React from "react";
+import type { StaticImageData } from "next/image";
 import { COMPARISON_ROWS, ComparisonRowData } from "../../data";
 import { WeezardCheckIcon, WeezardLogo } from "../ComparisonTableIcons";
 
 export interface ComparisonWeezardCardProps {
   rows?: ComparisonRowData[];
+  logo?: StaticImageData | string;
 }
 
 /**
@@ -17,6 +19,7 @@ export interface ComparisonWeezardCardProps {
  */
 export const ComparisonWeezardCard: React.FC<ComparisonWeezardCardProps> = ({
   rows = COMPARISON_ROWS,
+  logo,
 }) => {
   return (
     <div
@@ -35,7 +38,7 @@ export const ComparisonWeezardCard: React.FC<ComparisonWeezardCardProps> = ({
 
       {/* Header with Weezard Logo */}
       <div className="relative z-[1] w-full py-[24px] px-4 flex flex-col items-center justify-center border-b border-solid border-white/25">
-        <WeezardLogo className="h-[50px] w-auto drop-shadow-sm" />
+        <WeezardLogo logoSrc={logo} className="h-[50px] w-auto drop-shadow-sm" />
       </div>
 
       {/* Rows */}

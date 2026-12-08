@@ -9,7 +9,7 @@ export type TestimonialCategory =
 
 export interface SeedTestimonial {
   externalId: string;
-  source: "MANUAL";
+  source: "MANUAL" | "GOOGLE";
   category: TestimonialCategory;
   authorName: string;
   authorRole: string | null;
@@ -242,7 +242,7 @@ const HOME_REVIEWS: SeedTestimonial[] = [
     authorAvatarUrl: "/seed-assets/home/testimonials/author-pic-1.png",
     rating: 2,
     quote:
-      "They built us an ecommerce platform that works cleanly on mobile and desktop.",
+      "Seamlessly evisculate B2B infrastructures for integrated solutions. Energistically deliver error-free methodologies whereas open-source testing procedures. Enthusiastically utilize technically sound interfaces whereas client-focused.",
     status: "APPROVED",
     isFeatured: true,
     sortOrder: 18,
@@ -257,7 +257,7 @@ const HOME_REVIEWS: SeedTestimonial[] = [
     authorAvatarUrl: "/seed-assets/home/testimonials/author-pic-2.png",
     rating: 5,
     quote:
-      "The website Weezard built completely transformed how customers find and book our services.",
+      "Seamlessly evisculate B2B infrastructures for integrated solutions. Energistically deliver error-free methodologies whereas open-source testing procedures. Enthusiastically utilize technically sound interfaces whereas client-focused.",
     status: "APPROVED",
     isFeatured: true,
     sortOrder: 19,
@@ -272,7 +272,7 @@ const HOME_REVIEWS: SeedTestimonial[] = [
     authorAvatarUrl: "/seed-assets/home/testimonials/author-pic-3.png",
     rating: 4.5,
     quote:
-      "Consistent communication, thoughtful strategy, and clear improvements across our organic traffic.",
+      "Seamlessly evisculate B2B infrastructures for integrated solutions. Energistically deliver error-free methodologies whereas open-source testing procedures. Enthusiastically utilize technically sound interfaces whereas client-focused.",
     status: "APPROVED",
     isFeatured: true,
     sortOrder: 20,

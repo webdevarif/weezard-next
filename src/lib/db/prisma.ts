@@ -43,12 +43,36 @@ function createPrismaClient(): PrismaClient {
   });
 }
 
-/**
- * Shared PrismaClient instance for Server Components, Server Actions, and Route Handlers.
- */
-export const prisma: PrismaClient =
-  globalForPrisma.prisma ?? createPrismaClient();
+let prismaInstance: PrismaClient | undefined;
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+function getPrismaClient(): PrismaClient {
+  if (prismaInstance) {
+    return prismaInstance;
+  }
+
+  const client = globalForPrisma.prisma ?? createPrismaClient();
+  prismaInstance = client;
+
+  if (process.env.NODE_ENV !== "production") {
+    globalForPrisma.prisma = client;
+  }
+
+  return client;
 }
+
+/**
+ * Shared lazy PrismaClient Proxy for Server Components, Server Actions, and Route Handlers.
+ * Defers pg.Pool and PrismaClient creation until first real property/method access so
+ * secretless builds (without DATABASE_URL) can safely import this module.
+ */
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(target, prop) {
+    if (prop === "then" || typeof prop === "symbol") {
+      return Reflect.get(target, prop);
+    }
+
+    const client = getPrismaClient();
+    const value = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});

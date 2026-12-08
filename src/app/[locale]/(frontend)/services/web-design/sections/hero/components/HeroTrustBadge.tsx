@@ -28,7 +28,13 @@ const StarIcon: React.FC<{ className?: string }> = ({ className = "w-[15px] h-[1
   </svg>
 );
 
-export const HeroTrustBadge: React.FC = () => {
+export interface HeroTrustBadgeProps {
+  label?: string;
+}
+
+export const HeroTrustBadge: React.FC<HeroTrustBadgeProps> = ({
+  label = "(4,5/5) Trusted by 500+ Businesses",
+}) => {
   return (
     <motion.div
       variants={fadeInUp}
@@ -43,7 +49,7 @@ export const HeroTrustBadge: React.FC = () => {
 
       {/* Trust Rating Text in Figma #495162 */}
       <span className="font-manrope text-[14px] leading-[20px] text-[#495162] font-medium">
-        (4,5/5) Trusted by 500+ Businesses
+        {label}
       </span>
     </motion.div>
   );

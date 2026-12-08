@@ -14,13 +14,14 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
 export interface FeatureMobileCardProps {
   id: string;
   title: string;
   description: string;
-  icon: string;
+  icon: StaticImageData | string;
 }
 
 export const FeatureMobileCard: React.FC<FeatureMobileCardProps> = ({
@@ -36,14 +37,25 @@ export const FeatureMobileCard: React.FC<FeatureMobileCardProps> = ({
         <div className="w-[288px] flex flex-col items-start gap-[12px]">
           {/* 3D Icon: exact 60px height */}
           <div className="relative h-[60px] w-auto flex-none">
-            <Image
-              src={icon}
-              alt={title}
-              width={74}
-              height={60}
-              className="h-[60px] w-auto object-contain"
-              priority={false}
-            />
+            {typeof icon === "string" ? (
+              <SafeMediaImage
+                asset={{ secureUrl: icon, altText: title }}
+                alt={title}
+                width={74}
+                height={60}
+                className="h-[60px] w-auto object-contain"
+                priority={false}
+              />
+            ) : (
+              <Image
+                src={icon}
+                alt={title}
+                width={74}
+                height={60}
+                className="h-[60px] w-auto object-contain"
+                priority={false}
+              />
+            )}
           </div>
 
           {/* Frame 1686557958: Title + Description with 6px gap */}

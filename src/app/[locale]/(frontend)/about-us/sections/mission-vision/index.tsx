@@ -68,12 +68,37 @@ const CORE_VALUES: CoreValueItem[] = [
   },
 ];
 
-export default function MissionVisionSection() {
+export interface MissionVisionSectionProps {
+  mission?: { title: string; description: string; icon?: string };
+  vision?: { title: string; description: string; icon?: string };
+}
+
+export default function MissionVisionSection({
+  mission,
+  vision,
+}: MissionVisionSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const blobLeftRef = useRef<HTMLSpanElement>(null);
   const blobRightRef = useRef<HTMLSpanElement>(null);
+
+  const resolvedItems: MissionVisionItem[] = [
+    {
+      title: vision?.title || MISSION_VISION_ITEMS[0].title,
+      description: vision?.description || MISSION_VISION_ITEMS[0].description,
+      icon: vision?.icon || MISSION_VISION_ITEMS[0].icon,
+      iconAlt: MISSION_VISION_ITEMS[0].iconAlt,
+      elevated: false,
+    },
+    {
+      title: mission?.title || MISSION_VISION_ITEMS[1].title,
+      description: mission?.description || MISSION_VISION_ITEMS[1].description,
+      icon: mission?.icon || MISSION_VISION_ITEMS[1].icon,
+      iconAlt: MISSION_VISION_ITEMS[1].iconAlt,
+      elevated: true,
+    },
+  ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -143,7 +168,7 @@ export default function MissionVisionSection() {
             ref={cardsRef}
             className="grid grid-cols-1 gap-[24px] lg:grid-cols-2 lg:gap-[40px]"
           >
-            {MISSION_VISION_ITEMS.map((item) => (
+            {resolvedItems.map((item) => (
               <MissionVisionCard key={item.title} item={item} />
             ))}
           </div>

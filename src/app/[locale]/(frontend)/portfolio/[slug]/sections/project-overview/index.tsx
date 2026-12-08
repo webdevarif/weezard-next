@@ -118,9 +118,31 @@ export default function ProjectOverviewSection({
                   {paragraph}
                 </p>
               ))}
+              {data.deliverables && data.deliverables.length > 0 && (
+                <div
+                  data-overview-paragraph=""
+                  className="pt-4"
+                >
+                  <p className="mb-3 font-manrope text-[14px] font-bold uppercase tracking-wide text-navy">
+                    Deliverables
+                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {data.deliverables.map((deliverable, idx) => (
+                      <li
+                        key={`${deliverable}-${idx}`}
+                        className="rounded-full border border-[#E5E9F5] bg-[#F5F7FC] px-3.5 py-1.5 font-manrope text-[14px] font-medium text-navy"
+                      >
+                        {deliverable}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
-            <ProjectMetadataTable ref={tableRef} items={data.metadata} />
+            {data.metadata.length > 0 && (
+              <ProjectMetadataTable ref={tableRef} items={data.metadata} />
+            )}
           </div>
         </div>
       </div>

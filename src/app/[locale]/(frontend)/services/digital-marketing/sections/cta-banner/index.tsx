@@ -12,7 +12,7 @@ interface CtaProps {
       label: string;
       href: string;
     };
-    secondaryCta: {
+    secondaryCta?: {
       label: string;
       href: string;
     };
@@ -136,26 +136,28 @@ export const DigitalMarketingCtaBanner: React.FC<CtaProps> = ({ data }) => {
                 </svg>
               </Link>
 
-              <Link
-                href={data.secondaryCta.href}
-                className="w-full sm:w-[280px] h-[60px] px-8 rounded-full bg-transparent hover:bg-white/10 text-white border border-solid border-white font-dm-sans font-semibold text-base flex items-center justify-center gap-2 transition-all"
-              >
-                <span>{data.secondaryCta.label}</span>
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+              {data.secondaryCta && (
+                <Link
+                  href={data.secondaryCta.href}
+                  className="w-full sm:w-[280px] h-[60px] px-8 rounded-full bg-transparent hover:bg-white/10 text-white border border-solid border-white font-dm-sans font-semibold text-base flex items-center justify-center gap-2 transition-all"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
-                  />
-                </svg>
-              </Link>
+                  <span>{data.secondaryCta.label}</span>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                    />
+                  </svg>
+                </Link>
+              )}
             </div>
           </div>
         </div>

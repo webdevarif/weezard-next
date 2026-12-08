@@ -65,7 +65,10 @@ export const ModelName = {
   PortfolioItem: 'PortfolioItem',
   PortfolioMedia: 'PortfolioMedia',
   Testimonial: 'Testimonial',
-  Lead: 'Lead'
+  Lead: 'Lead',
+  NavigationMenu: 'NavigationMenu',
+  NavigationMenuItem: 'NavigationMenuItem',
+  SiteChromeConfig: 'SiteChromeConfig'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -354,6 +357,68 @@ export const LeadScalarFieldEnum = {
 } as const
 
 export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
+
+
+export const NavigationMenuScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NavigationMenuScalarFieldEnum = (typeof NavigationMenuScalarFieldEnum)[keyof typeof NavigationMenuScalarFieldEnum]
+
+
+export const NavigationMenuItemScalarFieldEnum = {
+  id: 'id',
+  menuId: 'menuId',
+  parentId: 'parentId',
+  label: 'label',
+  actionType: 'actionType',
+  href: 'href',
+  openInNewTab: 'openInNewTab',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NavigationMenuItemScalarFieldEnum = (typeof NavigationMenuItemScalarFieldEnum)[keyof typeof NavigationMenuItemScalarFieldEnum]
+
+
+export const SiteChromeConfigScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  headerLogoId: 'headerLogoId',
+  headerLogoAlt: 'headerLogoAlt',
+  headerMenuId: 'headerMenuId',
+  headerCtaLabel: 'headerCtaLabel',
+  headerCtaAction: 'headerCtaAction',
+  headerCtaHref: 'headerCtaHref',
+  footerCol1Title: 'footerCol1Title',
+  footerCol1MenuId: 'footerCol1MenuId',
+  footerCol2Title: 'footerCol2Title',
+  footerCol2MenuId: 'footerCol2MenuId',
+  footerLegalMenuId: 'footerLegalMenuId',
+  footerProposalTitle: 'footerProposalTitle',
+  footerProposalPlaceholder: 'footerProposalPlaceholder',
+  footerProposalButtonLabel: 'footerProposalButtonLabel',
+  footerLetsTalkLabel: 'footerLetsTalkLabel',
+  footerLetsTalkHref: 'footerLetsTalkHref',
+  footerContactTitle: 'footerContactTitle',
+  footerAddress: 'footerAddress',
+  footerAddressUrl: 'footerAddressUrl',
+  footerEmail: 'footerEmail',
+  footerPhone: 'footerPhone',
+  footerWhatsappUrl: 'footerWhatsappUrl',
+  footerSocialLinks: 'footerSocialLinks',
+  footerCopyright: 'footerCopyright',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteChromeConfigScalarFieldEnum = (typeof SiteChromeConfigScalarFieldEnum)[keyof typeof SiteChromeConfigScalarFieldEnum]
 
 
 export const SortOrder = {

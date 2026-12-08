@@ -12,8 +12,9 @@ import Avatar1 from "../assets/avatar-1.png";
 import Avatar2 from "../assets/avatar-2.png";
 import Avatar3 from "../assets/avatar-3.png";
 import Avatar4 from "../assets/avatar-4.png";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 
-const CLIENT_AVATARS: { src: StaticImageData; alt: string }[] = [
+const CLIENT_AVATARS: { src: StaticImageData | string; alt: string }[] = [
   { src: Avatar1, alt: "Weezard client portrait 1" },
   { src: Avatar2, alt: "Weezard client portrait 2" },
   { src: Avatar3, alt: "Weezard client portrait 3" },
@@ -23,12 +24,21 @@ const CLIENT_AVATARS: { src: StaticImageData; alt: string }[] = [
 export interface ClientRatingBadgeProps {
   /** Optional ref for GSAP floating / parallax animation. */
   badgeRef?: React.RefObject<HTMLDivElement | null>;
+  avatars?: { src: string; alt?: string }[];
 }
 
 /**
  * Floating glassmorphism client rating card in the Reviews Hero.
  */
-export function ClientRatingBadge({ badgeRef }: ClientRatingBadgeProps) {
+export function ClientRatingBadge({ badgeRef, avatars }: ClientRatingBadgeProps) {
+  const resolvedAvatars =
+    avatars && avatars.length > 0
+      ? avatars.slice(0, 4).map((a, idx) => ({
+          src: a.src,
+          alt: a.alt || `Weezard client portrait ${idx + 1}`,
+        }))
+      : CLIENT_AVATARS;
+
   return (
     <div
       ref={badgeRef}
@@ -37,19 +47,29 @@ export function ClientRatingBadge({ badgeRef }: ClientRatingBadgeProps) {
       {/* Overlapping Avatar Stack + 2k+ Gradient Circle (Figma 68297:36629) */}
       <div className="flex items-center justify-center">
         <div className="flex items-center -space-x-[15px] sm:-space-x-[25px]">
-          {CLIENT_AVATARS.map((avatar, index) => (
+          {resolvedAvatars.map((avatar, index) => (
             <div
               key={index}
               className="relative w-[38px] h-[38px] sm:w-[64px] sm:h-[64px] rounded-full p-[2.5px] sm:p-[3.5px] bg-white/25 backdrop-blur-[6px] flex-shrink-0"
             >
               <div className="relative w-full h-full rounded-full overflow-hidden">
-                <Image
-                  src={avatar.src}
-                  alt={avatar.alt}
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
+                {typeof avatar.src === "string" ? (
+                  <SafeMediaImage
+                    asset={{ secureUrl: avatar.src, altText: avatar.alt }}
+                    alt={avatar.alt}
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={avatar.src}
+                    alt={avatar.alt}
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                  />
+                )}
               </div>
             </div>
           ))}

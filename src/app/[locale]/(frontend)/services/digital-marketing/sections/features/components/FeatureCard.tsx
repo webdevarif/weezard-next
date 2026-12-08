@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import type { StaticImageData } from "next/image";
 import { FeatureCardIcon } from "./FeatureCardIcon";
-import { gsap, animateCardTilt } from "@/lib/animations/gsap";
+import { animateCardTilt } from "@/lib/animations/gsap";
 
 export interface FeatureCardData {
   id: string;
@@ -10,7 +11,7 @@ export interface FeatureCardData {
   highlightText?: string;
   description: string;
   variant?: "white" | "featured";
-  iconPath?: string;
+  iconPath?: StaticImageData | string;
 }
 
 interface FeatureCardProps {
@@ -35,9 +36,6 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ card }) => {
     return animateCardTilt(cardRef.current, { maxTilt: 5, scale: 1.015 });
   }, []);
 
-  // Prevent unused gsap import warning while keeping gsap tree-shakeable
-  void gsap;
-
   return (
     <div
       ref={cardRef}
@@ -47,7 +45,7 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ card }) => {
       <div className="mb-6">
         <FeatureCardIcon
           iconSrc={card.iconPath}
-          variant="white"
+          variant={card.variant}
         />
       </div>
 

@@ -13,16 +13,38 @@ import {
   animateTextReveal,
   animateStagger,
 } from "@/lib/animations/gsap";
-import { WHY_CHOOSE_DATA } from "../../data/pricingData";
+import {
+  WHY_CHOOSE_DATA,
+  type WhyChooseRowItem,
+} from "../../data/pricingData";
 import { WhyChooseMatrix } from "./components/WhyChooseMatrix";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
-export function WhyChooseSection() {
+export interface WhyChooseSectionProps {
+  title?: string;
+  items?: { title: string; description?: string }[];
+}
+
+export function WhyChooseSection({
+  title = WHY_CHOOSE_DATA.title,
+  items,
+}: WhyChooseSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const descMobileRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
+
+  const resolvedRows: WhyChooseRowItem[] =
+    items && items.length > 0
+      ? items.map((item, idx) => {
+          const fallback = WHY_CHOOSE_DATA.rows[idx % WHY_CHOOSE_DATA.rows.length];
+          return {
+            ...fallback,
+            criteria: item.title,
+          };
+        })
+      : WHY_CHOOSE_DATA.rows;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -87,7 +109,7 @@ export function WhyChooseSection() {
             ref={titleRef}
             className="font-dm-sans font-bold text-[32px] leading-[45px] tracking-normal sm:text-[38px] lg:text-title-2 lg:leading-[1.2] lg:tracking-[-0.02em] text-white"
           >
-            {WHY_CHOOSE_DATA.title}
+            {title}
           </h2>
           {/* Desktop Description */}
           <p
@@ -110,7 +132,7 @@ export function WhyChooseSection() {
         </div>
 
         {/* Comparison Matrix */}
-        <WhyChooseMatrix rowsRef={rowsRef} />
+        <WhyChooseMatrix rowsRef={rowsRef} rows={resolvedRows} />
       </div>
     </section>
   );

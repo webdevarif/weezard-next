@@ -1,5 +1,6 @@
 import type { Prisma } from "../../src/generated/prisma/client";
 import { SEED_PAGES, SEED_PAGE_TEMPLATES } from "../../src/lib/seed-data/pages";
+import { pageInputSchema } from "../../src/lib/validation/cms";
 import { validateTemplateSections } from "../../src/lib/validation/templates";
 import type { SeedContext, SeederResult } from "./types";
 
@@ -25,6 +26,14 @@ export async function seedPages(ctx: SeedContext): Promise<SeederResult[]> {
     });
 
     if (existing) {
+      // Sync template metadata/defaults on reseed so existing DBs pick up new schema fields without overwriting Page rows.
+      await ctx.prisma.pageTemplate.update({
+        where: { id: existing.id },
+        data: {
+          fieldSchema: tpl.fieldSchema as Prisma.InputJsonValue,
+          defaultSections: validation.data as Prisma.InputJsonValue,
+        },
+      });
       templateIdsByKey.set(tpl.key, existing.id);
       tplSkipped++;
       continue;
@@ -55,6 +64,27 @@ export async function seedPages(ctx: SeedContext): Promise<SeederResult[]> {
       );
     }
 
+    const templateId = templateIdsByKey.get(page.templateKey);
+    if (!templateId) {
+      throw new Error(`Missing PageTemplate "${page.templateKey}" for Page "${page.slug}".`);
+    }
+
+    const parsedPage = pageInputSchema.safeParse({
+      slug: page.slug,
+      title: page.title,
+      status: page.status,
+      templateId,
+      sections: validation.data,
+      seoTitle: page.seoTitle,
+      seoDescription: page.seoDescription,
+      ogImageUrl: page.ogImageUrl,
+    });
+    if (!parsedPage.success) {
+      throw new Error(
+        `Invalid Page "${page.slug}": ${parsedPage.error.issues.map((i) => i.message).join("; ")}`
+      );
+    }
+
     const existing = await ctx.prisma.page.findUnique({
       where: { slug: page.slug },
       select: { id: true },
@@ -65,22 +95,17 @@ export async function seedPages(ctx: SeedContext): Promise<SeederResult[]> {
       continue;
     }
 
-    const templateId = templateIdsByKey.get(page.templateKey);
-    if (!templateId) {
-      throw new Error(`Missing PageTemplate "${page.templateKey}" for Page "${page.slug}".`);
-    }
-
     await ctx.prisma.page.create({
       data: {
-        slug: page.slug,
-        title: page.title,
-        status: page.status,
-        sections: validation.data as Prisma.InputJsonValue,
-        seoTitle: page.seoTitle,
-        seoDescription: page.seoDescription,
-        ogImageUrl: page.ogImageUrl,
+        slug: parsedPage.data.slug,
+        title: parsedPage.data.title,
+        status: parsedPage.data.status,
+        sections: parsedPage.data.sections as Prisma.InputJsonValue,
+        seoTitle: parsedPage.data.seoTitle ?? null,
+        seoDescription: parsedPage.data.seoDescription ?? null,
+        ogImageUrl: parsedPage.data.ogImageUrl ?? null,
         publishedAt: new Date(),
-        templateId,
+        templateId: parsedPage.data.templateId,
       },
     });
     pageInserted++;

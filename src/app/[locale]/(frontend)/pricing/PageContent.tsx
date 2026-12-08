@@ -35,51 +35,115 @@ import { SolutionsSection } from "./sections/solutions";
 import { CustomPlanSection } from "./sections/custom-plan";
 import { ReadyToBuildSection } from "./sections/ready-to-build";
 import { LimitedOfferSection } from "./sections/limited-offer";
+import {
+  adaptFaqData,
+  adaptPricingPlans,
+  adaptPricingSections,
+  adaptPromoBanner,
+} from "@/lib/cms/page-adapters";
+import type { SeedPricingPlan } from "@/lib/seed-data";
 
-export function PageContent() {
+export interface PricingPageContentProps {
+  sections?: Record<string, unknown>;
+  pricingPlans?: SeedPricingPlan[];
+}
+
+export function PageContent({ sections, pricingPlans }: PricingPageContentProps) {
+  const cms = adaptPricingSections(sections);
+  const tiersData = adaptPricingPlans(
+    pricingPlans,
+    PRICING_TIERS_DATA,
+    cms?.tiers
+      ? {
+          title: cms.tiers.title,
+          content: cms.tiers.subtitle ?? PRICING_TIERS_DATA.header?.content,
+        }
+      : undefined,
+    cms?.tiers.list
+  );
+  const adaptedRows = cms?.comparisonTable.rows.map((row) => ({
+    feature: row.feature,
+    starter: row.others ?? row.freelancer ?? false,
+    growth: row.agency ?? row.weezard,
+    growthPlus: row.weezard,
+  }));
+  const ctaBannerProps = adaptPromoBanner(cms?.ctaBanner, {
+    variant: "center",
+    showBorder: false,
+    glowVariant: "yellow",
+    showIcon: false,
+    title: CTA_BANNER_DATA.title,
+    description: CTA_BANNER_DATA.description,
+    primaryButton: CTA_BANNER_DATA.primaryButton,
+    secondaryButton: CTA_BANNER_DATA.secondaryButton,
+  });
+  const faqData = adaptFaqData(cms?.faqs, PRICING_FAQ_DATA);
+
   return (
     <main className="overflow-x-hidden">
       {/* 1. Hero Section */}
-      <PricingHeroSection />
+      <PricingHeroSection
+        badge={cms?.hero.badge}
+        title={cms?.hero.title}
+        subtitle={cms?.hero.subtitle}
+        accentImage={cms?.hero.accentImage}
+        floatingImages={cms?.hero.floatingImages}
+      />
 
       {/* 2. Every Plan Comes Fully Loaded */}
-      <EveryPackageSection />
+      <EveryPackageSection
+        title={cms?.everyPackage.title}
+        description={cms?.everyPackage.description}
+        photo={cms?.everyPackage.photo}
+        priceTag={cms?.everyPackage.priceTag}
+        items={cms?.everyPackage.items}
+      />
 
       {/* 3. Pricing Plans (Starter, Growth, Scale) */}
       <div id="pricing-plans" className="scroll-mt-20">
-        <Pricing data={PRICING_TIERS_DATA} />
+        <Pricing data={tiersData} />
       </div>
 
       {/* 4. Side-by-Side Comparison Table */}
-      <ComparisonTableSection />
+      <ComparisonTableSection
+        title={cms?.comparisonTable.title}
+        subtitle={cms?.comparisonTable.subtitle}
+        rows={adaptedRows}
+      />
 
       {/* 5. Consultation CTA Banner */}
       <section className="pb-[60px] sm:pb-[80px] lg:pb-[120px] bg-white">
         <div className="container">
-          <PromoBanner
-            variant="center"
-            showBorder={false}
-            glowVariant="yellow"
-            showIcon={false}
-            title={CTA_BANNER_DATA.title}
-            description={CTA_BANNER_DATA.description}
-            primaryButton={CTA_BANNER_DATA.primaryButton}
-            secondaryButton={CTA_BANNER_DATA.secondaryButton}
-          />
+          <PromoBanner {...ctaBannerProps} />
         </div>
       </section>
 
       {/* 6. Why Choose Weezard Over Others */}
-      <WhyChooseSection />
+      <WhyChooseSection
+        title={cms?.whyChoose.title}
+        items={cms?.whyChoose.items}
+      />
 
       {/* 7. Beyond Websites: Services Highlight */}
-      <ServicesHighlightSection />
+      <ServicesHighlightSection
+        title={cms?.servicesHighlight.title}
+        visual={cms?.servicesHighlight.visual}
+        items={cms?.servicesHighlight.items}
+      />
 
       {/* 8. Solutions: Built to Grow With You */}
-      <SolutionsSection />
+      <SolutionsSection
+        title={cms?.solutions.title}
+        subtitle={cms?.solutions.subtitle}
+        items={cms?.solutions.items}
+      />
 
       {/* 9. Want a Custom Plan? Banner */}
-      <CustomPlanSection />
+      <CustomPlanSection
+        title={cms?.customPlan.title}
+        description={cms?.customPlan.description}
+        cta={cms?.customPlan.cta}
+      />
 
       {/* 10-12. Ready to Build, Limited Offer & FAQ with Figma 65237:7064 Ambient Gradient Orbs */}
       <div className="relative overflow-hidden bg-white">
@@ -93,14 +157,25 @@ export function PageContent() {
 
         <div className="relative z-10">
           {/* 10. Ready to Build Showcase */}
-          <ReadyToBuildSection />
+          <ReadyToBuildSection
+            title={cms?.readyToBuild.title}
+            description={cms?.readyToBuild.description}
+            cta={cms?.readyToBuild.cta}
+            bannerImage={cms?.readyToBuild.bannerImage}
+          />
 
           {/* 11. 50% Off Growth Plan Limited Offer */}
-          <LimitedOfferSection />
+          <LimitedOfferSection
+            badge={cms?.limitedOffer.badge}
+            title={cms?.limitedOffer.title}
+            description={cms?.limitedOffer.description}
+            cta={cms?.limitedOffer.cta}
+            priceTagImage={cms?.limitedOffer.priceTagImage}
+          />
 
           {/* 12. FAQ & Conclusion with 65237:7067 (#903DD1) & 65237:7066 (#EAD53F) anchored directly to FAQ */}
           <Faq
-            data={PRICING_FAQ_DATA}
+            data={faqData}
             className="bg-transparent"
             shapes={
               <>

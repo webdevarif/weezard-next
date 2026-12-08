@@ -14,13 +14,34 @@
 
 import React from "react";
 import HeroSection from "./sections/hero";
-import CoreServices from "../../components/sections/core-services";
+import CoreServices, {
+  type CoreServiceOverrideItem,
+} from "../../components/sections/core-services";
+import type { PublicServiceSummary } from "@/lib/cms/public-readers";
 import Pricing from "../../components/sections/Pricing";
 import WhyChooseUsSection from "./sections/why-choose-us";
 import PromoBanner from "../../components/cards/promo-banner";
 import Faq from "../../components/sections/Faq";
+import {
+  adaptFaqData,
+  adaptPricingPlans,
+  adaptPromoBanner,
+  adaptServicesOverviewSections,
+} from "@/lib/cms/page-adapters";
+import type { SeedPricingPlan } from "@/lib/seed-data";
 
-export function PageContent() {
+export interface ServicesPageContentProps {
+  sections?: Record<string, unknown>;
+  services?: PublicServiceSummary[];
+  pricingPlans?: SeedPricingPlan[];
+}
+
+export function PageContent({
+  sections,
+  services,
+  pricingPlans,
+}: ServicesPageContentProps) {
+  const cms = adaptServicesOverviewSections(sections);
   const data = {
     pricing: {
       header: {
@@ -152,38 +173,82 @@ export function PageContent() {
     },
   };
 
+  const pricingData = adaptPricingPlans(
+    pricingPlans,
+    data.pricing,
+    cms?.pricing
+      ? {
+          caption: data.pricing.header.caption,
+          title: cms.pricing.title,
+          content: cms.pricing.subtitle ?? data.pricing.header.content,
+        }
+      : undefined
+  );
+  const promoProps = adaptPromoBanner(cms?.promoBanner, {
+    variant: "default",
+    title: "Let’s Build Something Great Together",
+    description:
+      "Whether you need a website, marketing help, or a full digital upgrade—we’re ready when you are",
+    primaryButton: { label: "Start a Project", href: "/contact-us" },
+    secondaryButton: { label: "Book a Free Consultation", href: "/contact-us" },
+    showBorder: true,
+  });
+  const faqData = adaptFaqData(cms?.faqs, data.faqs);
+
+  const serviceItems: CoreServiceOverrideItem[] | undefined =
+    services !== undefined
+      ? services.map((service) => ({
+          slug: service.slug,
+          templateKey: service.templateKey,
+          title: service.title,
+          description: service.shortDescription,
+          href: `/services/${service.slug}`,
+          image: service.heroImageUrl
+            ? { src: service.heroImageUrl, alt: service.title }
+            : undefined,
+        }))
+      : undefined;
+
   return (
     <div className="flex flex-col w-full">
       {/* 1. Hero Section */}
-      <HeroSection />
+      <HeroSection
+        badge={cms?.hero.badge}
+        title={cms?.hero.title}
+        subtitle={cms?.hero.subtitle}
+        heroImage={cms?.hero.heroImage}
+        floatingIcons={cms?.hero.floatingIcons}
+      />
 
       {/* 2. Core Services Section */}
-      <CoreServices />
+      <CoreServices
+        title={cms?.coreServices.title}
+        subtitle={cms?.coreServices.subtitle}
+        items={serviceItems}
+        banners={cms?.coreServices.banners}
+      />
 
       {/* 3. Transparent Pricing Packages */}
       <div id="pricing" className="scroll-mt-20">
-        <Pricing data={data.pricing} />
+        <Pricing data={pricingData} />
       </div>
 
       {/* 4. Why Small Businesses Choose Us */}
-      <WhyChooseUsSection />
+      <WhyChooseUsSection
+        title={cms?.whyChooseUs.title}
+        bannerImage={cms?.whyChooseUs.bannerImage}
+        items={cms?.whyChooseUs.items}
+      />
 
       {/* 5. CTA Promo Banner: Let's Build Something Great Together */}
       <section className="py-[40px] sm:py-[60px] lg:py-[80px]">
         <div className="container">
-          <PromoBanner
-            variant="default"
-            title="Let’s Build Something Great Together"
-            description="Whether you need a website, marketing help, or a full digital upgrade—we’re ready when you are"
-            primaryButton={{ label: "Start a Project", href: "/contact-us" }}
-            secondaryButton={{ label: "Book a Free Consultation", href: "/contact-us" }}
-            showBorder={true}
-          />
+          <PromoBanner {...promoProps} />
         </div>
       </section>
 
       {/* 6. Frequently Asked Questions */}
-      <Faq data={data.faqs} className='pb-0 lg:pb-[100px]' />
+      <Faq data={faqData} className='pb-0 lg:pb-[100px]' />
     </div>
   );
 }

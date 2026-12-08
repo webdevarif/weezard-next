@@ -104,3 +104,16 @@ export const SEED_PRICING_PLANS: SeedPricingPlan[] = [
     status: "PUBLISHED",
   },
 ];
+
+export const CANONICAL_PRICING_TIER_SUMMARIES = SEED_PRICING_PLANS.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  badge: p.badge,
+  description: p.description,
+  priceDisplay: p.priceDisplay,
+  billingLabel: p.billingLabel,
+  features: p.features,
+  ctaLabel: p.ctaLabel,
+  ctaHref: p.ctaHref,
+  isHighlighted: p.isHighlighted,
+}));
