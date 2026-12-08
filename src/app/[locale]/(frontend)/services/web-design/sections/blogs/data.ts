@@ -12,7 +12,7 @@ export interface BlogItem {
   title: string;
   date: string;
   commentsCount: number;
-  image: StaticImageData;
+  image: StaticImageData | string;
   isHighlighted?: boolean;
 }
 

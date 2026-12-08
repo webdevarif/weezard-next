@@ -1,0 +1,228 @@
+/**
+ * @fileoverview Structured section descriptors for the `web-design` ServiceTemplate.
+ */
+
+import {
+  serviceBlogItemFields,
+  serviceCaseStudyItemFields,
+  serviceComparisonRowItemFields,
+  serviceConclusionSectionDescriptor,
+  serviceFaqsSectionDescriptor,
+  serviceFeatureCardItemFields,
+  serviceImageRefArrayField,
+  servicePricingTierItemFields,
+  serviceProcessStepItemFields,
+  serviceTestimonialItemFields,
+} from "./shared-fields";
+import type { ServiceTemplateRegistryEntry } from "./types";
+
+export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
+  key: "web-design",
+  defaultOrder: [
+    "hero",
+    "whyChooseUs",
+    "stepProcess",
+    "recentProjects",
+    "packageBreakdown",
+    "pricing",
+    "comparisonTable",
+    "caseStudy",
+    "testimonials",
+    "blogs",
+    "ctaForm",
+    "faqs",
+    "conclusion",
+  ],
+  sections: {
+    hero: {
+      key: "hero",
+      label: "Web Design Hero",
+      description: "Hero headline, CTA button, primary showcase visual, decorative arc, and trust badges.",
+      kind: "object",
+      fields: [
+        { key: "badge", label: "Badge", kind: "text" },
+        { key: "title", label: "Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea", required: true },
+        { key: "cta", label: "Call to Action", kind: "ctaLink", required: true },
+        { key: "heroImage", label: "Hero Showcase Image", kind: "imageRef" },
+        { key: "arcImage", label: "Decorative Arc Image", kind: "imageRef" },
+        serviceImageRefArrayField("badges", "Award & Trust Badges", "Badge"),
+      ],
+    },
+    whyChooseUs: {
+      key: "whyChooseUs",
+      label: "Why Choose Us",
+      description: "Value proposition cards and optional side banner graphic.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "bannerImage", label: "Banner Image", kind: "imageRef" },
+        {
+          key: "items",
+          label: "Feature Cards",
+          kind: "objectArray",
+          itemLabel: "Feature",
+          minItems: 1,
+          itemFields: serviceFeatureCardItemFields,
+        },
+      ],
+    },
+    stepProcess: {
+      key: "stepProcess",
+      label: "4-Step Design Process",
+      description: "Ordered workflow steps with optional hover background visual.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "hoverBg", label: "Hover Background Image", kind: "url", mediaPicker: true },
+        {
+          key: "steps",
+          label: "Process Steps",
+          kind: "objectArray",
+          itemLabel: "Step",
+          minItems: 1,
+          itemFields: serviceProcessStepItemFields,
+        },
+      ],
+    },
+    recentProjects: {
+      key: "recentProjects",
+      label: "Recent Projects",
+      description: "Showcase grid of recent website design deliverables.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        {
+          key: "projects",
+          label: "Projects",
+          kind: "objectArray",
+          itemLabel: "Project",
+          minItems: 1,
+          itemFields: [
+            { key: "title", label: "Project Title", kind: "text", required: true },
+            { key: "category", label: "Category", kind: "text" },
+            { key: "image", label: "Project Image", kind: "imageRef", required: true },
+            { key: "href", label: "Project URL", kind: "url", placeholder: "/portfolio/... or https://..." },
+          ],
+        },
+      ],
+    },
+    packageBreakdown: {
+      key: "packageBreakdown",
+      label: "Package Breakdown",
+      description: "Core deliverables included across web design packages.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        {
+          key: "items",
+          label: "Included Items",
+          kind: "objectArray",
+          itemLabel: "Deliverable",
+          minItems: 1,
+          itemFields: serviceFeatureCardItemFields,
+        },
+      ],
+    },
+    pricing: {
+      key: "pricing",
+      label: "Pricing Packages",
+      description: "Transparent service tiers and included features.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        {
+          key: "tiers",
+          label: "Pricing Tiers",
+          kind: "objectArray",
+          itemLabel: "Tier",
+          minItems: 1,
+          itemFields: servicePricingTierItemFields,
+        },
+      ],
+    },
+    comparisonTable: {
+      key: "comparisonTable",
+      label: "Comparison Table",
+      description: "Feature-by-feature comparison between Weezard, freelancers, and agencies.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "logo", label: "Weezard Column Logo", kind: "url", mediaPicker: true },
+        {
+          key: "rows",
+          label: "Comparison Rows",
+          kind: "objectArray",
+          itemLabel: "Row",
+          minItems: 1,
+          itemFields: serviceComparisonRowItemFields,
+        },
+      ],
+    },
+    caseStudy: {
+      key: "caseStudy",
+      label: "Case Studies",
+      description: "Featured client redesign outcomes and measurable metrics.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        {
+          key: "items",
+          label: "Case Studies",
+          kind: "objectArray",
+          itemLabel: "Case Study",
+          minItems: 1,
+          itemFields: serviceCaseStudyItemFields,
+        },
+      ],
+    },
+    testimonials: {
+      key: "testimonials",
+      label: "Client Testimonials",
+      description: "Client quotes, ratings, and optional trust rating graphic.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "ratingImage", label: "Rating Graphic", kind: "url", mediaPicker: true },
+        {
+          key: "items",
+          label: "Testimonials",
+          kind: "objectArray",
+          itemLabel: "Testimonial",
+          minItems: 1,
+          itemFields: serviceTestimonialItemFields,
+        },
+      ],
+    },
+    blogs: {
+      key: "blogs",
+      label: "Related Resources / Blogs",
+      description: "Curated articles linked from the bottom of the web design page.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        {
+          key: "items",
+          label: "Articles",
+          kind: "objectArray",
+          itemLabel: "Article",
+          itemFields: serviceBlogItemFields,
+        },
+      ],
+    },
+    ctaForm: {
+      key: "ctaForm",
+      label: "Consultation CTA Form",
+      description: "Lead capture section with headline, subtitle, and consultation visual.",
+      kind: "object",
+      fields: [
+        { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "image", label: "Consultation Image", kind: "imageRef" },
+      ],
+    },
+    faqs: serviceFaqsSectionDescriptor(),
+    conclusion: serviceConclusionSectionDescriptor(),
+  },
+};

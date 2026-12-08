@@ -1,111 +1,165 @@
 /**
  * ArticleContent Component
- * 
+ *
  * Renders the main reading article body for the single blog post:
- * - High-resolution PPC hand featured banner (image.png)
- * - Rich typography formatted matching the Figma design
- * - 2-column subsection with developer team photo (team-work.jpeg)
- * - Subheadings: "What Does PPC Stand For?", "Shopping Ads"
- * - Tags row ("alumni", "news", "school", "university")
- * - Social media share buttons (Twitter, Facebook, LinkedIn, Instagram)
+ * - Optional featured cover banner via SafeMediaImage (omitted when coverImageUrl is null)
+ * - Structured 5-block renderer (paragraph, heading h2/h3 with TOC IDs, ordered/unordered list, image, quote)
+ * - Dynamic tags row (omitted when empty)
+ * - Social media share buttons
  */
 
 import React from "react";
-import Image from "next/image";
-import ppcBanner from "../../assets/ppc-banner.png";
-import teamWorkImg from "../../assets/team-work.jpeg";
-
-// Icons for social share
 import { FaTwitter, FaFacebookF, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
+import { extractBlogToc } from "@/lib/cms/blog-toc";
+import type { PublicBlogPostResult } from "@/lib/cms/public-readers";
+import { blogContentBlockSchema } from "@/lib/validation/cms";
 
-export default function ArticleContent() {
-  const tags = ["alumni", "news", "school", "university"];
+interface ArticleContentProps {
+  post: PublicBlogPostResult;
+}
+
+export default function ArticleContent({ post }: ArticleContentProps) {
+  const tocItems = extractBlogToc(post.content.blocks);
+  let headingIndex = 0;
 
   return (
     <article className="w-full">
-      {/* Featured Header Banner */}
-      <div className="relative w-full aspect-[950/460] rounded-[20px] overflow-hidden shadow-[0_12px_40px_rgba(20,40,90,0.06)] border border-[#EEF2F6] mb-8 bg-[#0B1536]">
-        <Image
-          src={ppcBanner}
-          alt="What does PPC stand for in marketing"
-          fill
-          priority
-          className="object-cover object-center"
-        />
-      </div>
-
-      {/* Intro Text Section */}
-      <div id="intro" className="space-y-5 text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope">
-        <p>
-          Digital marketing is based on pay-per-click (PPC) advertising. It is a way of making sure that companies can get to their target audience and send them to their websites. However, what does PPC stand for in marketing?
-        </p>
-        <p>
-          Pay-per-click, also known as PPC, is a marketing term in which advertisers pay for each click on their adverts. This affordable method enables businesses to attract relevant traffic to their sites, thus serving as an imperative way of maximizing online presence with defined promotional goals.
-        </p>
-        <p>
-          In this blog post, we will discuss the basic tenets of PPC advertising, beginning with its definition and relevance in today&apos;s digital world.
-        </p>
-      </div>
-
-      {/* 2-Column Section: Team Image + What Does PPC Stand For? */}
-      <div id="what-does-ppc-stand-for" className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start my-10 pt-4">
-        {/* Left: Team Photo */}
-        <div className="relative w-full h-[280px] sm:h-[340px] rounded-[18px] overflow-hidden border border-[#EEF2F6] shadow-[0_8px_24px_rgba(20,40,90,0.04)]">
-          <Image
-            src={teamWorkImg}
-            alt="Team collaborating on marketing campaign code"
+      {/* Featured Cover Banner (rendered only when coverImageUrl is non-null) */}
+      {post.coverImageUrl && (
+        <div className="relative w-full aspect-[950/460] rounded-[20px] overflow-hidden shadow-[0_12px_40px_rgba(20,40,90,0.06)] border border-[#EEF2F6] mb-8 bg-[#0B1536]">
+          <SafeMediaImage
+            asset={{
+              secureUrl: post.coverImageUrl,
+              altText: post.title,
+            }}
+            alt={post.title}
             fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 900px"
             className="object-cover object-center"
           />
         </div>
+      )}
 
-        {/* Right: Explanatory Content */}
-        <div className="flex flex-col justify-center">
-          <h2 className="text-[22px] sm:text-[26px] font-bold text-navy font-dm-sans mb-4 leading-snug">
-            What Does PPC Stand For?
-          </h2>
-          <div className="space-y-4 text-[#475569] text-[14px] sm:text-[15px] leading-[1.75] font-manrope">
-            <p>
-              One of the most common uses of PPC, which stands for Pay-Per-Click, is in marketing. It is a type of internet advertising where advertisers pay an amount every time their ads are clicked. Instead of acquiring visits organically, firms purchase traffic to their sites. For new companies that have limited funds for marketing purposes, this method works best because it offers the fastest means to drive a targeted audience to the website.
-            </p>
-            <p>
-              In addition, it helps businesses who want to focus on a specific location or use keywords to do so effectively. However, PPC can be expensive and needs consistent checking, thus ensuring a nice ROI only. By being vigilant, campaign performance may be enhanced while spending can be properly controlled.
-            </p>
-          </div>
-        </div>
-      </div>
+      {/* Structured Article Blocks */}
+      <div className="space-y-6">
+        {post.content.blocks.map((rawBlock, index) => {
+          const parsed = blogContentBlockSchema.safeParse(rawBlock);
+          if (!parsed.success) {
+            return null;
+          }
 
-      {/* Additional Sub-sections */}
-      <div id="types-of-ppc-ads" className="my-8 space-y-5">
-        <h2 className="text-[22px] sm:text-[26px] font-bold text-navy font-dm-sans leading-snug">
-          What Does PPC Stand For?
-        </h2>
-        <div className="space-y-4 text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope">
-          <p>
-            One of the most common uses of PPC, which stands for Pay-Per-Click, is in marketing. It is a type of internet advertising where advertisers pay an amount every time their ads are clicked. Instead of acquiring visits organically, firms purchase traffic to their sites. For new companies that have limited funds for marketing purposes, this method works best because it offers the fastest means to drive a targeted audience to the website.
-          </p>
-          <p>
-            Social media advertising involves PPC adverts shown on platforms such as Facebook, Instagram, Twitter, LinkedIn, and Pinterest. These ads can come in various formats, including image ads, video ads, carousel ads, which combine multiple images or videos into a single ad, and sponsored posts.
-          </p>
-          <p>
-            One key advantage of social media advertising is that it allows for highly targeted ads. Advertisers can choose specific audiences using demographic data, interests, behaviors, and more. It allows advertisers to reach out to people who are most likely interested in their products or services, thus resulting in higher engagement and conversion rates.
-          </p>
-        </div>
-      </div>
+          const block = parsed.data;
 
-      {/* Shopping Ads Section */}
-      <div id="shopping-ads" className="my-8 space-y-5">
-        <h2 className="text-[22px] sm:text-[26px] font-bold text-navy font-dm-sans leading-snug">
-          Shopping Ads
-        </h2>
-        <div className="space-y-4 text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope">
-          <p>
-            Shopping Ads (also known as Product Listing Ads/PLAs) are specifically made for e-commerce businesses. These types of ads appear on search engine results pages with a product image, title, price, and sometimes a short description or customer reviews. If someone types &ldquo;blue jeans,&rdquo; for example, different blue jeans from various sellers will be displayed, and they will come with photos, including the prices.
-          </p>
-          <p>
-            These Shopping advertisements are quite effective in driving online sales because they provide complete product details at one glance. Users can easily compare products and prices and make logical purchase decisions quickly. Shopping ads are especially useful for businesses holding large inventory or when they want to promote specific items only.
-          </p>
-        </div>
+          switch (block.type) {
+            case "paragraph":
+              return (
+                <p
+                  key={index}
+                  className="text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope"
+                >
+                  {block.text}
+                </p>
+              );
+
+            case "heading": {
+              const matchedToc = tocItems[headingIndex];
+              headingIndex += 1;
+              const headingId = matchedToc?.id ?? `section-${index}`;
+
+              if (block.level === 3) {
+                return (
+                  <h3
+                    key={index}
+                    id={headingId}
+                    className="scroll-mt-28 pt-2 text-[20px] leading-[28px] lg:text-[24px] lg:leading-[34px] font-bold text-navy font-dm-sans"
+                  >
+                    {block.text}
+                  </h3>
+                );
+              }
+
+              return (
+                <h2
+                  key={index}
+                  id={headingId}
+                  className="scroll-mt-28 pt-3 text-[24px] leading-[32px] lg:text-[32px] lg:leading-[45px] font-bold text-navy font-dm-sans"
+                >
+                  {block.text}
+                </h2>
+              );
+            }
+
+            case "list":
+              if (block.ordered) {
+                return (
+                  <ol
+                    key={index}
+                    className="list-decimal pl-6 space-y-2 text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope"
+                  >
+                    {block.items.map((item, itemIdx) => (
+                      <li key={itemIdx}>{item}</li>
+                    ))}
+                  </ol>
+                );
+              }
+
+              return (
+                <ul
+                  key={index}
+                  className="list-disc pl-6 space-y-2 text-[#475569] text-[15px] sm:text-[16px] leading-[1.8] font-manrope"
+                >
+                  {block.items.map((item, itemIdx) => (
+                    <li key={itemIdx}>{item}</li>
+                  ))}
+                </ul>
+              );
+
+            case "image":
+              return (
+                <figure key={index} className="my-8 space-y-3">
+                  <div className="relative w-full aspect-[16/9] rounded-[18px] overflow-hidden border border-[#EEF2F6] shadow-[0_8px_24px_rgba(20,40,90,0.04)] bg-[#F8FAFC]">
+                    <SafeMediaImage
+                      asset={{
+                        secureUrl: block.src,
+                        altText: block.alt || post.title,
+                      }}
+                      alt={block.alt || post.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 900px"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  {block.caption && (
+                    <figcaption className="text-[13px] sm:text-[14px] text-[#64748B] font-manrope text-center">
+                      {block.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+
+            case "quote":
+              return (
+                <blockquote
+                  key={index}
+                  className="my-8 rounded-r-[16px] border-l-4 border-[#305CD8] bg-[#F4F7FE] px-6 py-5 space-y-2"
+                >
+                  <p className="text-navy text-[16px] sm:text-[18px] leading-[1.7] font-dm-sans font-medium italic">
+                    &ldquo;{block.text}&rdquo;
+                  </p>
+                  {block.author && (
+                    <cite className="block not-italic text-[13px] sm:text-[14px] font-semibold text-[#305CD8] font-manrope">
+                      — {block.author}
+                    </cite>
+                  )}
+                </blockquote>
+              );
+
+            default:
+              return null;
+          }
+        })}
       </div>
 
       {/* Horizontal Divider */}
@@ -113,20 +167,24 @@ export default function ArticleContent() {
 
       {/* Tags and Social Share Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 py-2">
-        {/* Left: Tags */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[14px] font-bold text-navy font-dm-sans mr-1">
-            Tags:
-          </span>
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-3 py-1 rounded-[6px] bg-[#F1F5F9] text-[#64748B] text-[13px] font-medium font-manrope hover:bg-[#E2E8F0] transition-colors cursor-pointer"
-            >
-              {tag}
+        {/* Left: Tags (omitted when empty) */}
+        {post.tags.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[14px] font-bold text-navy font-dm-sans mr-1">
+              Tags:
             </span>
-          ))}
-        </div>
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 rounded-[6px] bg-[#F1F5F9] text-[#64748B] text-[13px] font-medium font-manrope hover:bg-[#E2E8F0] transition-colors"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div />
+        )}
 
         {/* Right: Share Icons */}
         <div className="flex items-center gap-3">

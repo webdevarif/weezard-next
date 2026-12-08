@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/routing";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { BlogItem } from "../data";
 import { BlogClockIcon, BlogCommentIcon } from "./BlogIcons";
 
@@ -38,14 +39,25 @@ export const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
       <Link href={`/blog/${blog.slug}`} className="block focus:outline-none">
         {/* 1. Blog Image Card (Figma: 415x300, rx=15) */}
         <div className="relative w-full h-[280px] sm:h-[300px] rounded-[15px] overflow-hidden bg-slate-100 shadow-sm">
-          <Image
-            src={blog.image}
-            alt={blog.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-            priority={blog.isHighlighted}
-          />
+          {typeof blog.image === "string" ? (
+            <SafeMediaImage
+              asset={{ secureUrl: blog.image, altText: blog.title }}
+              alt={blog.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+              priority={blog.isHighlighted}
+            />
+          ) : (
+            <Image
+              src={blog.image}
+              alt={blog.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+              priority={blog.isHighlighted}
+            />
+          )}
         </div>
 
         {/* 2. Overlapping Floating Info Card (Figma: 370x161, rx=16, 50px overlap) */}

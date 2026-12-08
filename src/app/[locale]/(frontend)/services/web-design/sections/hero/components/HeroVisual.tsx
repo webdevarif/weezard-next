@@ -11,10 +11,21 @@
 "use client";
 
 import React from "react";
+import type { StaticImageData } from "next/image";
 import HeroFloatingPills from "./HeroFloatingPills";
 import HeroCardMockup from "./HeroCardMockup";
 
-export const HeroVisual: React.FC = () => {
+export interface HeroVisualProps {
+  heroImage?: StaticImageData | string;
+  heroImageAlt?: string;
+  badges?: Array<{ src: StaticImageData | string; alt?: string }>;
+}
+
+export const HeroVisual: React.FC<HeroVisualProps> = ({
+  heroImage,
+  heroImageAlt,
+  badges,
+}) => {
   return (
     <div className="relative w-full max-w-[430px] lg:max-w-[620px] mx-auto pt-4 sm:pt-6 lg:pt-[160px] pb-2 sm:pb-4">
       {/* Soft Ambient Radial Glow Behind Card */}
@@ -24,7 +35,11 @@ export const HeroVisual: React.FC = () => {
       <HeroFloatingPills />
 
       {/* Layered Showcase Cards Mockup (includes centered Awards Badge at bottom) */}
-      <HeroCardMockup />
+      <HeroCardMockup
+        heroImage={heroImage}
+        heroImageAlt={heroImageAlt}
+        badges={badges}
+      />
     </div>
   );
 };

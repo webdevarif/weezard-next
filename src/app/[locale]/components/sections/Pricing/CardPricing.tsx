@@ -1,23 +1,70 @@
+"use client";
+
 import { CheckIcon } from '@/lib/icons';
 import { cn } from '@/lib/utils';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from '@/lib/i18n/routing';
 import { Button } from '../../ui/button';
 import { PricingCardDataProps } from './types';
+import { gsap, animateCardTilt } from '@/lib/animations/gsap';
 
 /**
  * CardPricing Component
- * Renders individual pricing tier cards (Starter, Growth, Scale)
- * Matches exact Figma mobile (430px) and desktop specifications
+ * Renders individual pricing tier cards (Starter, Growth, Scale) with subtle 3D tilt hover.
+ * Matches exact Figma mobile (430px) and desktop specifications.
  */
-const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
-  const isGrowth = Boolean(data.isFeatured || data.title?.toLowerCase() === 'growth');
-  const isScale = data.title?.toLowerCase() === 'scale';
-  const buttonLabel = data.actionButton?.label || (isGrowth ? 'Get Growth Package' : isScale ? 'Claim This Package' : 'Talk to us');
+const CardPricing = ({
+  data,
+  billingPeriod = "monthly",
+}: {
+  data: PricingCardDataProps;
+  billingPeriod?: "monthly" | "yearly";
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const variantKey = (data.slug || data.title || "").trim().toLowerCase();
+  const isStarter = variantKey === "starter";
+  const isGrowth =
+    data.isFeatured !== undefined
+      ? data.isFeatured
+      : variantKey === "growth";
+  const isScale = variantKey === "scale";
+  const showStartingLabel = data.isStartingPrice !== false;
+
+  const useYearly = billingPeriod === "yearly" && Boolean(data.yearlyPrice);
+  const displayedPrice = useYearly ? data.yearlyPrice : data.price;
+  const displayedBillingLabel = useYearly
+    ? data.yearlyBillingLabel ?? "/year"
+    : data.billingLabel;
+  const badgeText = data.badge?.trim() ?? "";
+
+  const buttonLabel =
+    data.actionButton?.label ||
+    (isGrowth ? "Get Growth Package" : isScale ? "Claim This Package" : "Talk to us");
+
+  useEffect(() => {
+    if (!cardRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Layer 4: Subtle tactile 3D tilt-reactive hover while preserving featured card styling
+    let cleanupTilt: (() => void) | undefined;
+    const ctx = gsap.context(() => {
+      cleanupTilt = animateCardTilt(cardRef.current!, {
+        maxTilt: 3.5,
+        scale: 1.01,
+      });
+    }, cardRef);
+
+    return () => {
+      cleanupTilt?.();
+      ctx.revert();
+    };
+  }, []);
 
   return (
-    <div className={cn(
-      `rounded-[16px] h-full p-[20px] sm:p-[28px] lg:p-[30px] relative z-[1] border border-solid gap-y-[20px] sm:gap-y-[24px] lg:gap-y-[32px] flex flex-col transition-all duration-300`,
+    <div
+      ref={cardRef}
+      className={cn(
+      `rounded-[16px] h-full p-[20px] sm:p-[28px] lg:p-[30px] relative z-[1] border border-solid gap-y-[20px] sm:gap-y-[24px] lg:gap-y-[32px] flex flex-col transition-shadow duration-300`,
       isGrowth 
         ? 'bg-[#305CD8] border-[#4C75F2] shadow-[0px_20px_50px_rgba(48,92,216,0.35)]' 
         : 'bg-[#092856] bg-[linear-gradient(180deg,_#305CD8_-71.64%,_rgba(48,92,216,0)_37.88%)] border-[#305CD8] shadow-[0px_20px_60px_rgba(37,75,148,0.13)]'
@@ -30,7 +77,7 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
         {/* CARD HEADER */}
         <div className='flex items-center gap-[16px] sm:gap-[20px]'>
             <span className='shrink-0 w-[54px] h-[54px] flex items-center justify-center'>
-                {data.title?.toLowerCase() === 'starter' ? (
+                {isStarter ? (
                     /* Starter Card: 4-Point Star Icon */
                     <svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect x="0.888455" y="0.888455" width="51.5556" height="51.5556" rx="25.7778" stroke="#0F9BFB" strokeOpacity="0.1" strokeWidth="1.77778"/>
@@ -92,11 +139,27 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
                     </svg>
                 )}
             </span>
-            <div className='space-y-[6px] min-w-0'>
-                {data.title && (
-                  <h5 className='text-[18px] lg:text-[20px] leading-[27px] tracking-[0.01em] font-bold text-white font-dm-sans'>
-                    {data.title}
-                  </h5>
+            <div className='space-y-[6px] min-w-0 flex-1'>
+                {(data.title || badgeText) && (
+                  <div className='flex flex-wrap items-center gap-[8px]'>
+                    {data.title && (
+                      <h5 className='text-[18px] lg:text-[20px] leading-[27px] tracking-[0.01em] font-bold text-white font-dm-sans'>
+                        {data.title}
+                      </h5>
+                    )}
+                    {badgeText && (
+                      <span
+                        className={cn(
+                          'inline-flex items-center rounded-full px-[10px] py-[2px] text-[11px] font-bold uppercase tracking-[0.04em] font-manrope shrink-0',
+                          isGrowth
+                            ? 'bg-yellow text-navy'
+                            : 'bg-white/15 text-white border border-white/20'
+                        )}
+                      >
+                        {badgeText}
+                      </span>
+                    )}
+                  </div>
                 )}
                 {data.info && (
                   <p className={cn("text-[13px] sm:text-[14px] leading-[1.5]", isGrowth ? "text-white/85" : "text-navy-foreground/80")}>
@@ -108,19 +171,29 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
         
         {/* CARD PRICE */}
         <div className={cn(
-          'rounded-[16px] py-[16px] px-[20px] sm:py-[20px] flex items-center gap-[8px]',
+          'rounded-[16px] py-[16px] px-[20px] sm:py-[20px] flex items-baseline flex-wrap gap-x-[8px] gap-y-[4px]',
           isGrowth ? 'bg-yellow text-navy shadow-sm' : 'bg-[#092856]'
         )}>
-            <span className={cn('text-[13px] sm:text-[14px] font-medium shrink-0', isGrowth ? 'text-navy/90' : 'text-white/80')}>
-              Starts at/
-            </span>
-            {data.price && (
+            {showStartingLabel && (
+              <span className={cn('text-[13px] sm:text-[14px] font-medium shrink-0 self-center', isGrowth ? 'text-navy/90' : 'text-white/80')}>
+                Starts at/
+              </span>
+            )}
+            {displayedPrice && (
               <strong className={cn(
                 'text-[30px] sm:text-[36px] lg:text-[44px] font-dm-sans leading-[1] font-bold tracking-tight',
                 isGrowth ? 'text-navy' : 'text-white'
               )}>
-                {data.price}
+                {displayedPrice}
               </strong>
+            )}
+            {displayedBillingLabel?.trim() && (
+              <span className={cn(
+                'text-[13px] sm:text-[14px] font-medium shrink-0',
+                isGrowth ? 'text-navy/85' : 'text-white/75'
+              )}>
+                {displayedBillingLabel.trim()}
+              </span>
             )}
         </div>
 
@@ -147,21 +220,28 @@ const CardPricing = ({ data } : { data: PricingCardDataProps }) => {
               asChild
               variant={'default'} 
               className={cn(
-                'text-body-small font-bold w-full h-[48px] rounded-full py-[14px] px-[16px] items-center justify-center gap-[8px] transition-all duration-200',
+                'w-full max-w-[360px] mx-auto h-[48px] rounded-full py-[12px] px-[24px] items-center justify-center gap-[5px] transition-all duration-200 font-manrope text-[14px] leading-[20px] font-bold tracking-[-0.01em]',
                 isGrowth 
                   ? 'bg-yellow hover:bg-yellow/90 text-navy shadow-md' 
                   : isScale
-                    ? 'border border-[#305CD8] bg-transparent hover:bg-[#305CD8]/20 text-white'
+                    ? 'bg-[rgba(15,64,151,0.6)] hover:bg-[rgba(15,64,151,0.8)] text-white shadow-[0px_9px_45px_rgba(0,95,200,0.17)] border-0'
                     : 'bg-[#0F4097] hover:bg-[#2196F3] text-white'
               )}
             >
                 <Link href={data.actionButton?.href || "/contact-us"}>
                   <span>{buttonLabel}</span>
-                  <svg className='w-[20px] h-[20px] shrink-0' width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg 
+                    className={cn(isScale ? 'w-[24px] h-[24px]' : 'w-[20px] h-[20px]', 'shrink-0')} 
+                    width={isScale ? "24" : "20"} 
+                    height={isScale ? "24" : "20"} 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                       <path 
                         d="M6 18L18 6M18 6H10M18 6V14" 
                         stroke={isGrowth ? "#092856" : "#ffffff"} 
-                        strokeWidth="2" 
+                        strokeWidth={isScale ? "1.5" : "2"} 
                         strokeLinecap="round" 
                         strokeLinejoin="round"
                       />

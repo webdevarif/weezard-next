@@ -10,24 +10,45 @@
 "use client";
 
 import React from "react";
+import { StaticImageData } from "next/image";
 import WhyChooseUsBanner from "./components/WhyChooseUsBanner";
 import WhyChooseUsHeader from "./components/WhyChooseUsHeader";
 import FeatureCardsList from "./components/FeatureCardsList";
 
-export const WhyChooseUsSection: React.FC = () => {
+export interface WhyChooseUsSectionProps {
+  bannerImage?: StaticImageData | string;
+  title?: string;
+  items?: Array<{
+    title: string;
+    description: string;
+    icon?: string;
+  }>;
+}
+
+export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
+  bannerImage,
+  title,
+  items,
+}) => {
   return (
-    <section className="py-[60px] sm:py-[75px] lg:py-[105px] bg-white">
-      <div className="max-w-[1360px] 2xl:max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
+    <section className="relative py-[60px] sm:py-[75px] lg:py-[105px] bg-white overflow-x-clip">
+      {/* Desktop Ambient Glows (Figma 64724:8468) */}
+      <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-0 opacity-30 overflow-hidden">
+        <span className="absolute top-[10%] left-[8%] w-[506px] h-[506px] rounded-full bg-[#EAD53F] opacity-80 blur-[250px]" />
+        <span className="absolute top-[35%] left-[42%] w-[454px] h-[454px] rounded-full bg-[#903DD1] blur-[300px]" />
+        <span className="absolute bottom-[5%] right-[5%] w-[702px] h-[702px] rounded-full bg-[#86DDF1] blur-[300px]" />
+      </div>
+      <div className="relative z-10 max-w-[1360px] 2xl:max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-[50px] items-center">
-          {/* Left Column: Photo Banner (6 cols) */}
-          <div className="lg:col-span-6 flex justify-center">
-            <WhyChooseUsBanner />
+          {/* Left Column (Desktop) / Bottom (Mobile): Photo Banner (6 cols) */}
+          <div className="order-2 lg:order-1 lg:col-span-6 flex justify-center">
+            <WhyChooseUsBanner bannerImage={bannerImage} />
           </div>
 
-          {/* Right Column: Title, Narrative & 4 Colored Cards (6 cols) */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <WhyChooseUsHeader />
-            <FeatureCardsList />
+          {/* Right Column (Desktop) / Top (Mobile): Title, Narrative & 4 Colored Cards (6 cols) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col justify-center">
+            <WhyChooseUsHeader title={title} />
+            <FeatureCardsList items={items} />
           </div>
         </div>
       </div>

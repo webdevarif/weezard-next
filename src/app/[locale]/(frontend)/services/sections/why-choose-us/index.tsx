@@ -13,10 +13,23 @@ import { staggerContainer } from "@/lib/animations/framer";
 import { WhyChooseUsContent } from "./components/WhyChooseUsContent";
 import { WhyChooseUsGraphic } from "./components/WhyChooseUsGraphic";
 
-export const WhyChooseUsSection: React.FC = () => {
+export interface ServicesWhyChooseUsProps {
+  title?: string;
+  bannerImage?: { src: string; alt?: string };
+  items?: { title: string; description?: string }[];
+}
+
+export const WhyChooseUsSection: React.FC<ServicesWhyChooseUsProps> = ({
+  title,
+  bannerImage,
+  items,
+}) => {
+  const points =
+    items && items.length > 0 ? items.map((item) => item.title) : undefined;
+
   return (
     <motion.section
-      className="py-[48px] sm:py-[80px] lg:py-[120px] bg-white overflow-hidden"
+      className="py-[48px] sm:py-[80px] lg:pt-[120px] lg:pb-[40px] bg-white overflow-hidden"
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
@@ -26,12 +39,12 @@ export const WhyChooseUsSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-y-[36px] lg:gap-x-[36px] items-center">
           {/* Left Column: Text Content & Points */}
           <div className="w-full">
-            <WhyChooseUsContent />
+            <WhyChooseUsContent title={title} points={points} />
           </div>
 
           {/* Right Column: Collage Graphic */}
           <div className="w-full">
-            <WhyChooseUsGraphic />
+            <WhyChooseUsGraphic bannerImage={bannerImage} />
           </div>
         </div>
       </div>

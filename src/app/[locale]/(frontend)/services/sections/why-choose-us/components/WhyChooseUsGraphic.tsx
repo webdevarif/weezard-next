@@ -1,34 +1,30 @@
 /**
  * WhyChooseUsGraphic Component for Service Page
- * 
+ *
  * Displays the collage banner featuring the team collaboration image,
- * the bullseye target photo, and the decorative geometric star accent.
+ * the bullseye target photo, and the continuously rotating 8-pointed star accent.
  */
 
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
-import WhyChooseUsBanner from "../../../assets/why-business-choose-us-banner.png";
+import { ChooseUsVisual } from "@/app/[locale]/(frontend)/about-us/sections/why-choose-us/components/ChooseUsVisual";
 
-export const WhyChooseUsGraphic: React.FC = () => {
+export interface WhyChooseUsGraphicProps {
+  bannerImage?: { src: string; alt?: string };
+}
+
+export const WhyChooseUsGraphic: React.FC<WhyChooseUsGraphicProps> = ({
+  bannerImage,
+}) => {
   return (
     <motion.div
       variants={fadeInUp}
-      className="relative w-full max-w-[620px] mx-auto lg:mx-0 flex justify-center items-center"
+      className="relative w-full max-w-[620px] mx-auto lg:mx-0"
     >
-      <div className="relative w-full aspect-[760/657]">
-        <Image
-          src={WhyChooseUsBanner}
-          alt="Why Small Businesses Choose Us"
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 620px"
-          className="object-contain"
-          priority
-        />
-      </div>
+      <ChooseUsVisual bannerImage={bannerImage} />
     </motion.div>
   );
 };

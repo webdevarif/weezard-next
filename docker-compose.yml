@@ -17,6 +17,26 @@ services:
   # Hot-reload enabled, source code mounted as volume
   # Use: docker compose up --build
   # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: weezard-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-weezard}
+    volumes:
+      - weezard-pgdata:/var/lib/postgresql/data
+    networks:
+      - weezard-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   dev:
     build:
       context: .
@@ -76,4 +96,7 @@ services:
 networks:
   weezard-network:
     driver: bridge
+
+volumes:
+  weezard-pgdata:
 

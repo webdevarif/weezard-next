@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations/framer";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES = [
+export const DEFAULT_BLOG_CATEGORIES = [
   "Latest Blog",
   "AI",
   "Branding",
@@ -27,14 +27,18 @@ const CATEGORIES = [
 interface CategoryFiltersProps {
   activeCategory?: string;
   onSelectCategory?: (category: string) => void;
+  categories?: string[];
 }
 
 export const CategoryFilters: React.FC<CategoryFiltersProps> = ({
   activeCategory: externalCategory,
   onSelectCategory,
+  categories,
 }) => {
   const [internalCategory, setInternalCategory] = useState<string>("Latest Blog");
   const selected = externalCategory ?? internalCategory;
+  const resolvedCategories =
+    categories && categories.length > 0 ? categories : DEFAULT_BLOG_CATEGORIES;
 
   const handleSelect = (category: string) => {
     setInternalCategory(category);
@@ -51,8 +55,9 @@ export const CategoryFilters: React.FC<CategoryFiltersProps> = ({
       /* Responsive layout: left-aligned (justify-start) on mobile per Figma specification, centered on tablet/desktop */
       className="mt-7 sm:mt-9 flex flex-wrap items-center justify-start sm:justify-center gap-2 sm:gap-2.5 lg:gap-3 w-full max-w-[1014px] mx-auto"
     >
-      {CATEGORIES.map((cat) => {
-        const isActive = selected === cat;
+      {resolvedCategories.map((cat) => {
+        const isActive =
+          selected.trim().toLowerCase() === cat.trim().toLowerCase();
         return (
           <button
             key={cat}

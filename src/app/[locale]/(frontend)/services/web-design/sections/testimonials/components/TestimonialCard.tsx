@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import { TestimonialItem } from "../data";
 import { StarIcon, QuoteBadgeIcon } from "./TestimonialIcons";
 
@@ -51,13 +52,26 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
         <div className="flex items-center gap-3.5">
           {/* Avatar */}
           <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0 border border-[#E2E8F0]">
-            <Image
-              src={testimonial.avatar}
-              alt={testimonial.author}
-              fill
-              sizes="56px"
-              className="object-cover object-center"
-            />
+            {typeof testimonial.avatar === "string" ? (
+              <SafeMediaImage
+                asset={{
+                  secureUrl: testimonial.avatar,
+                  altText: testimonial.author,
+                }}
+                alt={testimonial.author}
+                fill
+                sizes="56px"
+                className="object-cover object-center"
+              />
+            ) : (
+              <Image
+                src={testimonial.avatar}
+                alt={testimonial.author}
+                fill
+                sizes="56px"
+                className="object-cover object-center"
+              />
+            )}
           </div>
 
           {/* Name & Role */}
