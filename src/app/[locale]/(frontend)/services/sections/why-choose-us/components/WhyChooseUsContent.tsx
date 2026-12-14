@@ -16,15 +16,33 @@ import { Link } from "@/lib/i18n/routing";
 import { GoArrowUpRight } from "react-icons/go";
 import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-paragraph";
 
-export const WhyChooseUsContent: React.FC = () => {
-  const points = [
-    "Tailored services, not templates",
-    "Clear communication",
-    "Scalable as you grow",
-    "Fully white-label options",
-  ];
+export interface WhyChooseUsContentProps {
+  badge?: string;
+  title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
+  points?: string[];
+}
+
+export const WhyChooseUsContent: React.FC<WhyChooseUsContentProps> = ({
+  badge = "Why Choose Us",
+  title = "Why Small Businesses Choose Us",
+  description,
+  cta = { label: "Let’s Talk About Your Business", href: "/contact-us" },
+  points: pointsOverride,
+}) => {
+  const points =
+    pointsOverride && pointsOverride.length > 0
+      ? pointsOverride
+      : [
+          "Tailored services, not templates",
+          "Clear communication",
+          "Scalable as you grow",
+          "Fully white-label options",
+        ];
 
   const descriptionText =
+    description ??
     "Small businesses choose Weezard because we speak their language, respect their budget, and focus on real outcomes. We’re fast, friendly, and flexible—delivering agency-level quality without the stress or big agency price tag.";
 
   return (
@@ -32,7 +50,7 @@ export const WhyChooseUsContent: React.FC = () => {
       {/* Category Badge - Hidden on mobile to match Figma mobile specifications */}
       <motion.div variants={fadeInUp} className="hidden sm:block mb-[12px]">
         <span className="text-blue bg-blue/10 text-[13px] sm:text-[14px] inline-flex leading-[1.7] uppercase py-[4px] px-[14px] font-semibold rounded-full">
-          Why Choose Us
+          {badge}
         </span>
       </motion.div>
 
@@ -41,7 +59,7 @@ export const WhyChooseUsContent: React.FC = () => {
         variants={fadeInUp}
         className="text-[32px] sm:text-[40px] lg:text-title-2 font-bold text-navy leading-[1.15] sm:leading-[1.2] mb-[16px]"
       >
-        Why Small Businesses Choose Us
+        {title}
       </motion.h2>
 
       {/* Description Paragraph with Mobile Line-Clamping & 'See More' */}
@@ -61,7 +79,7 @@ export const WhyChooseUsContent: React.FC = () => {
       >
         {points.map((point, index) => (
           <React.Fragment key={index}>
-            <div className="flex items-center gap-[12px] py-[12px] sm:py-[16px] text-[15px] sm:text-heading-1 font-bold text-navy">
+            <div className="flex items-center gap-[12px] py-[12px] sm:py-[16px] font-dm-sans text-[18px] leading-[27px] font-semibold sm:text-heading-1 sm:font-normal text-navy">
               <div className="shrink-0 flex items-center justify-center">
                 <ListStarShapeIcon size={16} className="sm:w-[18px] sm:h-[18px]" />
               </div>
@@ -87,8 +105,8 @@ export const WhyChooseUsContent: React.FC = () => {
           className="w-fit inline-flex items-center gap-[8px] bg-blue hover:bg-blue/90 text-white h-[50px] sm:h-[56px] px-[24px] sm:px-[30px] rounded-full font-semibold text-[15px] sm:text-[16px] shadow-[0px_8px_20px_rgba(48,92,216,0.25)]"
           asChild
         >
-          <Link href="/contact" className="inline-flex items-center gap-[8px]">
-            <span>Let’s Talk About Your Business</span>
+          <Link href={cta.href} className="inline-flex items-center gap-[8px]">
+            <span>{cta.label}</span>
             <GoArrowUpRight className="!w-[18px] !h-[18px] shrink-0" />
           </Link>
         </Button>

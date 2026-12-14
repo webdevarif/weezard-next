@@ -1,41 +1,15 @@
-import { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/metadata";
-import { PageContent } from "./PageContent";
-import { BaseLayout } from "@/app/layouts/BaseLayout";
+import { redirect } from "@/lib/i18n/routing";
 
-interface WebDevelopmentServicePageProps {
+interface WebsiteDevelopmentRedirectProps {
   params: Promise<{ locale: string }>;
 }
 
 /**
- * Generate metadata for the services page
+ * Redirect legacy /services/website-development route to /services/web-development
  */
-export async function generateMetadata({
+export default async function WebsiteDevelopmentRedirectPage({
   params,
-}: WebDevelopmentServicePageProps): Promise<Metadata> {
+}: WebsiteDevelopmentRedirectProps) {
   const { locale } = await params;
-
-  return generatePageMetadata(
-    {
-      title: "Web Development Services",
-      description: "Explore our professional services and solutions",
-      path: "/services",
-      keywords: ["services", "solutions", "professional"],
-    },
-    locale
-  );
+  redirect({ href: "/services/web-development", locale });
 }
-
-/**
- * Services Page
- * 
- * Route: /[locale]/services
- */
-export default function WebDevelopmentSevicesPage() {
-  return (
-      <BaseLayout footerVariant="secondary">
-        <PageContent />
-      </BaseLayout>
-    );
-}
-

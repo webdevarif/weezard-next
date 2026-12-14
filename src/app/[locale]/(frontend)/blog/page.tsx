@@ -1,7 +1,17 @@
 import { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/metadata";
+import { notFound } from "next/navigation";
+import {
+  getValidatedBlogPosts,
+  getValidatedPageBySlug,
+} from "@/lib/cms/public-readers";
+import {
+  buildPageMetadata,
+  getTemplateFooterVariant,
+} from "@/lib/cms/page-adapters";
 import { BlogPageContent } from "./PageContent";
 import { BaseLayout } from "@/app/layouts/BaseLayout";
+
+export const dynamic = "force-dynamic";
 
 interface BlogPageProps {
   params: Promise<{ locale: string }>;
@@ -14,28 +24,34 @@ export async function generateMetadata({
   params,
 }: BlogPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const page = await getValidatedPageBySlug("blog");
 
-  return generatePageMetadata(
-    {
-      title: "Blog & Insights",
-      description: "Read our latest articles, insights, and technological updates",
-      path: "/blog",
-      keywords: ["blog", "articles", "insights", "technology", "weezard"],
-    },
-    locale
-  );
+  return buildPageMetadata(page, {
+    title: "Blog & Insights",
+    description: "Read our latest articles, insights, and technological updates",
+    path: "/blog",
+    locale,
+    keywords: ["blog", "articles", "insights", "technology", "weezard"],
+  });
 }
 
 /**
  * Blog Index Page
- * 
+ *
  * Route: /[locale]/blog
  */
-export default function BlogPage() {
+export default async function BlogPage() {
+  const [page, blogPosts] = await Promise.all([
+    getValidatedPageBySlug("blog"),
+    getValidatedBlogPosts(),
+  ]);
+  if (!page) {
+    notFound();
+  }
+
   return (
-    <BaseLayout footerVariant="secondary">
-      <BlogPageContent />
+    <BaseLayout footerVariant={getTemplateFooterVariant(page.templateKey)}>
+      <BlogPageContent sections={page.sections} blogPosts={blogPosts} />
     </BaseLayout>
   );
 }
-

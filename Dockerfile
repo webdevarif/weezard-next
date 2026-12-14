@@ -17,7 +17,7 @@
 # -----------------------------------------------------------------------------
 # Stage 1: Base image with Node.js
 # -----------------------------------------------------------------------------
-FROM node:20-alpine AS base
+FROM node:22-alpine AS base
 
 # Install dependencies needed for native modules
 RUN apk add --no-cache libc6-compat
@@ -50,7 +50,8 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-# Build the application
+# Generate Prisma Client and build the application
+RUN npx prisma generate
 RUN npm run build
 
 # -----------------------------------------------------------------------------

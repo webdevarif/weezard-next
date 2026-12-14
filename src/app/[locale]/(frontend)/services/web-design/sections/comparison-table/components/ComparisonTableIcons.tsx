@@ -1,5 +1,6 @@
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import SafeMediaImage from "@/components/media/SafeMediaImage";
 import weezardLogoImg from "../../../assets/compare table/weezard-white-logo.png";
 
 /**
@@ -111,14 +112,26 @@ export const WeezardCheckIcon: React.FC<IconProps> = ({ className = "w-4 h-4", s
   </svg>
 );
 
-export const WeezardLogo: React.FC<IconProps> = ({ className = "h-9 w-auto", size }) => (
-  <Image
-    src={weezardLogoImg}
-    alt="Weezard Logo"
-    width={162}
-    height={50}
-    className={`${className} object-contain`}
-    style={size ? { height: size, width: "auto" } : undefined}
-    priority
-  />
-);
+export const WeezardLogo: React.FC<
+  IconProps & { logoSrc?: StaticImageData | string }
+> = ({ className = "h-9 w-auto", size, logoSrc = weezardLogoImg }) =>
+  typeof logoSrc === "string" ? (
+    <SafeMediaImage
+      asset={{ secureUrl: logoSrc, altText: "Weezard Logo" }}
+      alt="Weezard Logo"
+      width={162}
+      height={50}
+      className={`${className} object-contain`}
+      priority
+    />
+  ) : (
+    <Image
+      src={logoSrc}
+      alt="Weezard Logo"
+      width={162}
+      height={50}
+      className={`${className} object-contain`}
+      style={size ? { height: size, width: "auto" } : undefined}
+      priority
+    />
+  );

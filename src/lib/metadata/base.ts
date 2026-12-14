@@ -55,7 +55,7 @@ export function generatePageMetadata(
   });
 
   return {
-    title: fullTitle,
+    title,
     description,
     keywords: keywords?.join(", "),
     authors: author ? [{ name: author }] : undefined,

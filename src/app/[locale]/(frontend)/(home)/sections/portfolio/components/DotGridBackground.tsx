@@ -1,9 +1,9 @@
 /**
  * DotGridBackground Component
  * 
- * Encapsulates the full-section atmospheric background overlay for the Portfolio section:
- * - Exact Figma 1920x1129 SVG Dot Grid (calibrated to opacity: 0.22 for crisp visibility)
- * - Clean white background matching Figma (ambient gradient glow removed)
+ * Encapsulates the full-section background overlay for the Portfolio section:
+ * - Exact Figma 1920x1129 SVG Dot Grid (calibrated to opacity: 0.1 matching Figma 64673:9232)
+ * - Clean pure white background (#FFFFFF) without ambient colored glows
  * 
  * Stacking context: Set to z-0 so it renders on top of the section's white background,
  * but cleanly behind the z-10 content.

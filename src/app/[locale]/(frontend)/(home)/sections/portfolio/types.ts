@@ -8,9 +8,11 @@
 import { StaticImageData } from "next/image";
 
 export interface PortfolioItem {
-  id: number;
+  id: number | string;
+  slug?: string;
+  title?: string;
   category: string;
-  image: StaticImageData;
+  image: StaticImageData | string | null;
 }
 
 export interface DesktopPosition {

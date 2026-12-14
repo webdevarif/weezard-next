@@ -7,6 +7,8 @@
  * - Case Study 3: Professional Healthcare & Consulting
  */
 
+import type { StaticImageData } from "next/image";
+
 export interface CaseStudyItem {
   id: string;
   badgeTitle: string;
@@ -23,7 +25,7 @@ export interface CaseStudyItem {
     title: string;
     description: string;
   };
-  image: string;
+  image: StaticImageData | string;
   imageAlt: string;
 }
 

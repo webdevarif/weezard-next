@@ -7,33 +7,49 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations/framer";
-import { CheckCircle2, ShieldAlert, Sparkles, Layers, Rocket } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/app/[locale]/components/ui/button";
 import { Link } from "@/lib/i18n/routing";
 
-export const BreakdownContent: React.FC = () => {
-  const points = [
-    {
-      title: "Research & Custom Strategy Architecture",
-      desc: "Competitor analysis, user journey mapping, and conversion funnel planning before drawing a single wireframe.",
-    },
-    {
-      title: "Bespoke UI/UX with 100% Figma Source Ownership",
-      desc: "Pixel-perfect desktop and mobile screens, custom interactive design systems, and exportable vector assets.",
-    },
-    {
-      title: "Clean Next.js 15 & Tailwind Engineering",
-      desc: "Lightning-fast page loads, Core Web Vitals optimization, semantic HTML, and accessibility compliance.",
-    },
-    {
-      title: "Technical SEO & Schema Integration",
-      desc: "Structured metadata, OpenGraph social cards, sitemap generation, and search console indexing readiness.",
-    },
-    {
-      title: "Full Month of Post-Launch Warranty Support",
-      desc: "Direct guidance, content updates, and zero-headache technical assistance after going live.",
-    },
-  ];
+export interface BreakdownContentProps {
+  badge?: string;
+  title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
+  items?: Array<{ title: string; desc: string }>;
+}
+
+const DEFAULT_POINTS = [
+  {
+    title: "Research & Custom Strategy Architecture",
+    desc: "Competitor analysis, user journey mapping, and conversion funnel planning before drawing a single wireframe.",
+  },
+  {
+    title: "Bespoke UI/UX with 100% Figma Source Ownership",
+    desc: "Pixel-perfect desktop and mobile screens, custom interactive design systems, and exportable vector assets.",
+  },
+  {
+    title: "Clean Next.js 15 & Tailwind Engineering",
+    desc: "Lightning-fast page loads, Core Web Vitals optimization, semantic HTML, and accessibility compliance.",
+  },
+  {
+    title: "Technical SEO & Schema Integration",
+    desc: "Structured metadata, OpenGraph social cards, sitemap generation, and search console indexing readiness.",
+  },
+  {
+    title: "Full Month of Post-Launch Warranty Support",
+    desc: "Direct guidance, content updates, and zero-headache technical assistance after going live.",
+  },
+];
+
+export const BreakdownContent: React.FC<BreakdownContentProps> = ({
+  badge = "Value Breakdown",
+  title = "Get More In One Simple Package",
+  description = "We bundle everything required to launch an authoritative, client-converting digital presence without nickel-and-diming for basic features.",
+  cta = { label: "Claim Your Web Package Today", href: "/contact-us" },
+  items,
+}) => {
+  const points = items && items.length > 0 ? items : DEFAULT_POINTS;
 
   return (
     <motion.div
@@ -48,19 +64,19 @@ export const BreakdownContent: React.FC = () => {
           variants={fadeInUp}
           className="text-blue bg-blue/10 text-[13px] inline-flex uppercase py-[5px] px-[16px] font-semibold rounded-full"
         >
-          Value Breakdown
+          {badge}
         </motion.span>
         <motion.h2
           variants={fadeInUp}
           className="text-[32px] sm:text-[44px] lg:text-[48px] font-bold font-dm-sans text-navy leading-[1.18] -tracking-[0.015em]"
         >
-          Get More In One Simple Package
+          {title}
         </motion.h2>
         <motion.p
           variants={fadeInUp}
           className="text-secondary text-[16px] lg:text-[18px] leading-[1.65]"
         >
-          We bundle everything required to launch an authoritative, client-converting digital presence without nickel-and-diming for basic features.
+          {description}
         </motion.p>
       </div>
 
@@ -94,8 +110,8 @@ export const BreakdownContent: React.FC = () => {
           className="rounded-full bg-blue hover:bg-blue/90 text-white font-semibold px-8 h-[50px] shadow-md"
           asChild
         >
-          <Link href="/contact-us">
-            Claim Your Web Package Today
+          <Link href={cta.href}>
+            {cta.label}
           </Link>
         </Button>
       </motion.div>
