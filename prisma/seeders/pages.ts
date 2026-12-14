@@ -87,10 +87,48 @@ export async function seedPages(ctx: SeedContext): Promise<SeederResult[]> {
 
     const existing = await ctx.prisma.page.findUnique({
       where: { slug: page.slug },
-      select: { id: true },
+      select: { id: true, sections: true },
     });
 
     if (existing) {
+      if (
+        page.slug === "services" &&
+        existing.sections &&
+        typeof existing.sections === "object" &&
+        !Array.isArray(existing.sections)
+      ) {
+        const sectionsObj = { ...(existing.sections as Record<string, unknown>) };
+        const existingWhy =
+          sectionsObj.whyChooseUs &&
+          typeof sectionsObj.whyChooseUs === "object" &&
+          !Array.isArray(sectionsObj.whyChooseUs)
+            ? { ...(sectionsObj.whyChooseUs as Record<string, unknown>) }
+            : null;
+        const seedWhy = (page.sections as Record<string, unknown>).whyChooseUs as
+          | Record<string, unknown>
+          | undefined;
+
+        if (existingWhy && seedWhy) {
+          let changed = false;
+          for (const fk of ["badge", "description", "cta"]) {
+            const cur = existingWhy[fk];
+            if (
+              (cur === undefined || cur === null || cur === "") &&
+              seedWhy[fk] !== undefined
+            ) {
+              existingWhy[fk] = seedWhy[fk];
+              changed = true;
+            }
+          }
+          if (changed && typeof ctx.prisma.page.update === "function") {
+            sectionsObj.whyChooseUs = existingWhy;
+            await ctx.prisma.page.update({
+              where: { id: existing.id },
+              data: { sections: sectionsObj as Prisma.InputJsonValue },
+            });
+          }
+        }
+      }
       pageSkipped++;
       continue;
     }

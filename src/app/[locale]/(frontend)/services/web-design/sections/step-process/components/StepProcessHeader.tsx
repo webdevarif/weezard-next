@@ -16,9 +16,15 @@ import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap"
 
 export interface StepProcessHeaderProps {
   title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
 }
 
-export const StepProcessHeader: React.FC<StepProcessHeaderProps> = ({ title }) => {
+export const StepProcessHeader: React.FC<StepProcessHeaderProps> = ({
+  title,
+  description = "We follow a clear, step-by-step process to turn your ideas into a professional website. From understanding your business to launching a polished website, we take care of everything.",
+  cta = { label: "Kickstart Your Project", href: "/contact-us" },
+}) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLDivElement>(null);
@@ -53,9 +59,6 @@ export const StepProcessHeader: React.FC<StepProcessHeaderProps> = ({ title }) =
     };
   }, []);
 
-  const descriptionText =
-    "We follow a clear, step-by-step process to turn your ideas into a professional website. From understanding your business to launching a polished website, we take care of everything.";
-
   return (
     <div ref={headerRef} className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 mb-8 sm:mb-12 lg:mb-14">
       {/* Left Column: Heading and Subtitle */}
@@ -76,7 +79,7 @@ export const StepProcessHeader: React.FC<StepProcessHeaderProps> = ({ title }) =
         
         <div ref={descRef} className="mt-4">
           <ExpandableParagraph
-            text={descriptionText}
+            text={description}
             lines={3}
             variant="blue"
             className="text-[15px] sm:text-[16px] text-[#495162] leading-[1.6] max-w-[620px]"
@@ -90,10 +93,10 @@ export const StepProcessHeader: React.FC<StepProcessHeaderProps> = ({ title }) =
       <div className="flex-shrink-0 hidden lg:block">
         <Link
           ref={ctaRef}
-          href="/contact-us"
+          href={cta.href}
           className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border-2 border-solid border-[#092856] text-[#092856] text-[14px] sm:text-[15px] font-semibold transition-all duration-300 hover:bg-[#305CD8] hover:border-[#305CD8] hover:text-white shadow-sm hover:shadow-[0_8px_20px_rgba(48,92,216,0.25)]"
         >
-          <span>Kickstart Your Project</span>
+          <span>{cta.label}</span>
           <svg
             className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
             fill="none"

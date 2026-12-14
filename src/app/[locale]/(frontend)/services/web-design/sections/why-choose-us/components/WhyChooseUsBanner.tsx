@@ -17,10 +17,12 @@ import DefaultWhyChoosePhoto from "../../../assets/why_choose_us/why-choose-bann
 
 interface WhyChooseUsBannerProps {
   bannerImage?: StaticImageData | string;
+  cta?: { label: string; href: string };
 }
 
 export const WhyChooseUsBanner: React.FC<WhyChooseUsBannerProps> = ({
   bannerImage = DefaultWhyChoosePhoto,
+  cta = { label: "Talk to Our Experts", href: "/contact-us" },
 }) => {
   return (
     <motion.div
@@ -60,10 +62,10 @@ export const WhyChooseUsBanner: React.FC<WhyChooseUsBannerProps> = ({
       {/* Floating Action Button (Talk to Our Experts ↗) */}
       <div className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-10">
         <Link
-          href="/contact-us"
+          href={cta.href}
           className="group inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#EAD53F] hover:bg-[#dfc82f] text-[#092856] text-[13.5px] sm:text-[14.5px] font-bold shadow-[0_6px_18px_rgba(234,213,63,0.35)] hover:shadow-[0_8px_24px_rgba(234,213,63,0.45)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
         >
-          <span>Talk to Our Experts</span>
+          <span>{cta.label}</span>
           <svg
             className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
             fill="none"

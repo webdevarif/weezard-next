@@ -182,9 +182,9 @@ export default function Footer({ variant }: { variant: "default" | "secondary" |
 
   return (
     <footer ref={footerRef} className="border-t bg-navy text-navy-foreground pt-[60px] lg:pt-[100px] pb-[15px] relative">
-      {/* WHATSAPP BUTTON */}
+      {/* WHATSAPP BUTTON (desktop only) */}
       {footer.whatsappUrl && (
-        <div className="absolute top-[-30px] lg:top-[-64px] right-[15px] lg:right-[30px] z-[3]">
+        <div className="hidden lg:block absolute top-[-64px] right-[30px] z-[3]">
           <Link href={footer.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="w-[60px] h-[60px] lg:w-[112px] lg:h-[112px] p-[10px] lg:p-[20px] bg-white/50 text-[#289D2C] backdrop-blur-[34px] shadow-[0px_50px_60px_rgba(21,62,122,0.46)] rounded-full flex items-center justify-center hover:scale-105 transition-transform">
             <WhatsappIcon size={72} />
           </Link>
@@ -261,7 +261,7 @@ export default function Footer({ variant }: { variant: "default" | "secondary" |
                         <InputGroupButton
                           type="submit"
                           disabled={isSubmitting}
-                          className="h-[50px] sm:h-[55px] px-[11px] sm:px-4 lg:px-6 text-[16px] leading-[24px] sm:text-heading-2 font-bold bg-yellow text-navy hover:bg-yellow/90 rounded-[8px] sm:rounded-[12px]"
+                          className="h-[50px] sm:h-[55px] px-[10px] sm:px-4 lg:px-6 text-[14px] leading-[20px] sm:text-heading-2 font-bold bg-yellow text-navy hover:bg-yellow/90 rounded-[8px] sm:rounded-[12px]"
                           variant="default"
                         >
                           {isSubmitting ? "Sending..." : footer.proposalButtonLabel}
@@ -409,8 +409,8 @@ export default function Footer({ variant }: { variant: "default" | "secondary" |
           <span aria-hidden="true" className="hidden lg:block absolute -bottom-[30px] right-[12%] w-[55px] h-[139px] bg-[#8C00FF] opacity-60 blur-[40px] rounded-full z-[-1] pointer-events-none"></span>
           </div>
           {variant == 'default' &&
-            <div className="w-full pb-[25px] sm:pb-[150px]">
-              <svg className="absolute bottom-0 sm:bottom-5 start-2/4 -translate-x-2/4 max-w-[90%] h-auto" width="1198" height="391" viewBox="0 0 1198 391" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div className="w-full pt-[24px] pb-[8px] sm:pt-0 sm:pb-[150px]">
+              <svg className="mx-auto max-w-[90%] h-auto sm:absolute sm:bottom-5 sm:start-2/4 sm:-translate-x-2/4" width="1198" height="391" viewBox="0 0 1198 391" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g opacity="0.7" clipPath="url(#clip0_69667_11336)">
                 <path d="M1118.54 127.146H1130.04V160.294H1136.43V127.146H1147.91V121.301H1118.54V127.146Z" fill="#231F20"/>
                 <path d="M1184.59 121.301L1176.76 148.646L1175.48 154.554H1174.59L1173.31 148.646L1165.53 121.301H1153V160.294H1159.39V127.02H1161.08L1170.6 160.294H1179.51L1189.03 127.02H1190.72V160.294H1197.11V121.301H1184.59Z" fill="#231F20"/>

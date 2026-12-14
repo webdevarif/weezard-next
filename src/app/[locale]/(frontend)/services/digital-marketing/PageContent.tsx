@@ -16,6 +16,7 @@ import DigitalMarketingFaq from "./sections/faq";
 import DigitalMarketingConclusion from "./sections/conclusion";
 import { digitalMarketingData } from "./content";
 import { adaptDigitalMarketingSections } from "@/lib/cms/service-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 import type { FaqDataProps } from "@/app/[locale]/components/sections/Faq/types";
 import type { PricingSectionDataProps } from "@/app/[locale]/components/sections/Pricing/types";
 
@@ -54,43 +55,69 @@ export function PageContent({
   return (
     <main className="w-full min-h-screen bg-white">
       {/* 1. Hero Section */}
-      <DigitalMarketingHero data={data.hero} />
+      {!isSectionHidden(sections, "hero") && (
+        <DigitalMarketingHero data={data.hero} />
+      )}
 
       {/* 2. Why Digital Marketing / Features */}
-      <DigitalMarketingFeatures data={data.features} />
+      {!isSectionHidden(sections, "features") && (
+        <DigitalMarketingFeatures data={data.features} />
+      )}
 
       {/* 3. Dark #092856 Marketing Services Section (Figma 64923:5765) */}
-      <DigitalMarketingProcess data={data.process} />
+      {!isSectionHidden(sections, "stepProcess") && (
+        <DigitalMarketingProcess data={data.process} />
+      )}
 
       {/* 4. How We Craft Your Marketing Strategy (5-Step Roadmap) */}
-      <DigitalMarketingRecentProjects data={data.strategy} />
+      {!isSectionHidden(sections, "strategySteps") && (
+        <DigitalMarketingRecentProjects data={data.strategy} />
+      )}
 
       {/* 5. Pricing (Starter Growth, Growth Acceleration, Scale Enterprise) */}
-      <Pricing data={data.pricing as PricingSectionDataProps} />
+      {!isSectionHidden(sections, "pricing") && (
+        <Pricing data={data.pricing as PricingSectionDataProps} />
+      )}
 
       {/* 6. Dynamic Comparison Table (Figma 65283:7483) */}
-      <DigitalMarketingComparisonTable data={data.comparisonTable} />
+      {!isSectionHidden(sections, "comparisonTable") && (
+        <DigitalMarketingComparisonTable data={data.comparisonTable} />
+      )}
 
       {/* 7. Real Case Studies & Impact */}
-      <DigitalMarketingCaseStudies data={data.caseStudies} />
+      {!isSectionHidden(sections, "caseStudies") && (
+        <DigitalMarketingCaseStudies data={data.caseStudies} />
+      )}
 
       {/* 8. Client Testimonials & Feedback */}
-      <DigitalMarketingTestimonials data={data.testimonials} />
+      {!isSectionHidden(sections, "testimonials") && (
+        <DigitalMarketingTestimonials data={data.testimonials} />
+      )}
 
       {/* 9. Resources & Marketing Insights (Blogs) */}
-      <DigitalMarketingBlogs data={data.blogs} />
+      {!isSectionHidden(sections, "blogs") && (
+        <DigitalMarketingBlogs data={data.blogs} />
+      )}
 
       {/* 10. High-Impact Growth CTA Banner */}
-      <DigitalMarketingCtaBanner data={data.ctaBanner} />
+      {!isSectionHidden(sections, "ctaBanner") && (
+        <DigitalMarketingCtaBanner data={data.ctaBanner} />
+      )}
 
       {/* 11. Interactive Free Marketing Audit Form */}
-      <DigitalMarketingCtaForm data={data.ctaForm} />
+      {!isSectionHidden(sections, "ctaForm") && (
+        <DigitalMarketingCtaForm data={data.ctaForm} />
+      )}
 
       {/* 12. FAQ Section with "Still have a questions?" Banner (Figma 64939:5072) */}
-      <DigitalMarketingFaq data={data.faq as FaqDataProps} />
+      {!isSectionHidden(sections, "faqs") && (
+        <DigitalMarketingFaq data={data.faq as FaqDataProps} />
+      )}
 
       {/* 13. Conclusion Summary Card with Gradient Accent Border (Figma 64939:5143) */}
-      <DigitalMarketingConclusion data={data.conclusion} />
+      {!isSectionHidden(sections, "conclusion") && (
+        <DigitalMarketingConclusion data={data.conclusion} />
+      )}
     </main>
   );
 }

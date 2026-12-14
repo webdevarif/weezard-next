@@ -14,6 +14,7 @@ import { HeroCarouselSection } from "./sections/hero-carousel";
 import { PortfolioGridSection } from "./sections/portfolio-grid";
 import { PORTFOLIO_CATEGORIES } from "./sections/portfolio-grid/data";
 import { adaptPortfolioSections } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 import type { SeedPortfolioItem } from "@/lib/seed-data";
 import type { FeaturedSlide } from "./sections/hero-carousel/types";
 import type { PortfolioProject } from "./sections/portfolio-grid/types";
@@ -119,19 +120,23 @@ export function PageContent({
   return (
     <div className="flex flex-col w-full bg-white">
       {/* 1. Hero Heading & Featured Portfolio Carousel */}
-      <HeroCarouselSection
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        subtitle={cms?.hero.subtitle}
-        slides={resolvedSlides}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <HeroCarouselSection
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          subtitle={cms?.hero.subtitle}
+          slides={resolvedSlides}
+        />
+      )}
 
       {/* 2. Category Filter, 2-Column Project Grid & Pagination */}
-      <PortfolioGridSection
-        title={cms?.gridHeader.title}
-        categories={resolvedCategories}
-        projects={resolvedProjects}
-      />
+      {!isSectionHidden(sections, "gridHeader") && (
+        <PortfolioGridSection
+          title={cms?.gridHeader.title}
+          categories={resolvedCategories}
+          projects={resolvedProjects}
+        />
+      )}
     </div>
   );
 }

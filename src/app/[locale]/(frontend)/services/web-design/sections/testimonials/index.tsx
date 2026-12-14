@@ -17,6 +17,7 @@ import TestimonialsBottomCta from "./components/TestimonialsBottomCta";
 export interface TestimonialsSectionProps {
   data?: {
     title?: string;
+    cta?: { label: string; href: string };
     ratingImage?: StaticImageData | string;
     items?: TestimonialItem[];
   };
@@ -85,7 +86,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
       <div className="relative z-10 container mx-auto px-4 max-w-[1360px] 2xl:max-w-[1440px]">
         {/* Section Header */}
-        <TestimonialsHeader title={data?.title} />
+        <TestimonialsHeader title={data?.title} cta={data?.cta} />
 
         {/* Desktop View (3-Card Layout with floating prev/next) */}
         <div
@@ -145,7 +146,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           <TestimonialsMobileCarousel items={items} />
 
           {/* 3. Full-Width Bottom CTA Button */}
-          <TestimonialsBottomCta />
+          <TestimonialsBottomCta cta={data?.cta} />
         </div>
       </div>
     </section>

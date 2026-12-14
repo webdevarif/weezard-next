@@ -14,10 +14,12 @@ import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-par
 
 export interface WhyChooseUsHeaderProps {
   title?: string;
+  description?: string;
 }
 
 export const WhyChooseUsHeader: React.FC<WhyChooseUsHeaderProps> = ({
   title = "Why Choose Our Web Design Packages?",
+  description = "Your website is often the first impression your business makes. We specialize in creating websites that not only look great but also work perfectly. From design to launch, our team ensures your site is fast, responsive, secure, and designed to help your business grow online.",
 }) => {
   return (
     <div className="space-y-3.5 mb-6 sm:mb-7">
@@ -30,7 +32,7 @@ export const WhyChooseUsHeader: React.FC<WhyChooseUsHeaderProps> = ({
 
       <motion.div variants={fadeInUp}>
         <ExpandableParagraph
-          text="Your website is often the first impression your business makes. We specialize in creating websites that not only look great but also work perfectly. From design to launch, our team ensures your site is fast, responsive, secure, and designed to help your business grow online."
+          text={description}
           lines={3}
           variant="blue"
           align="left"

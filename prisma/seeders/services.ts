@@ -182,17 +182,137 @@ export async function seedServices(ctx: SeedContext): Promise<SeederResult[]> {
 
     if (existing) {
       const repaired = repairStaleServicePaths(existing.sections);
+      let sectionsValue = repaired.value;
+      let sectionsChanged = repaired.changed;
+
+      // Non-destructively backfill new web-design hero fields & repair legacy heroImage path
+      if (
+        svc.slug === "web-design" &&
+        sectionsValue !== null &&
+        typeof sectionsValue === "object" &&
+        !Array.isArray(sectionsValue)
+      ) {
+        const sectionsObj = { ...(sectionsValue as Record<string, unknown>) };
+        const heroObj =
+          sectionsObj.hero &&
+          typeof sectionsObj.hero === "object" &&
+          !Array.isArray(sectionsObj.hero)
+            ? { ...(sectionsObj.hero as Record<string, unknown>) }
+            : null;
+        const seedHero = (svc.sections as Record<string, unknown>).hero as
+          | Record<string, unknown>
+          | undefined;
+
+        if (heroObj && seedHero) {
+          if (!heroObj.highlightedTitle && seedHero.highlightedTitle) {
+            heroObj.highlightedTitle = seedHero.highlightedTitle;
+            sectionsChanged = true;
+          }
+          if (!heroObj.floatingPills && seedHero.floatingPills) {
+            heroObj.floatingPills = seedHero.floatingPills;
+            sectionsChanged = true;
+          }
+          if (!heroObj.secondaryImage && seedHero.secondaryImage) {
+            heroObj.secondaryImage = seedHero.secondaryImage;
+            sectionsChanged = true;
+          }
+          const existingHeroImg = heroObj.heroImage as
+            | { src?: string }
+            | undefined;
+          if (
+            existingHeroImg?.src === "/seed-assets/services/web-design/hero/image.png" &&
+            seedHero.heroImage
+          ) {
+            heroObj.heroImage = seedHero.heroImage;
+            sectionsChanged = true;
+          }
+          if (sectionsChanged) {
+            sectionsObj.hero = heroObj;
+            sectionsValue = sectionsObj;
+          }
+        }
+
+        // Non-destructively backfill newly added editable copy/CTA fields across web-design sections
+        const backfillTargets: Record<string, string[]> = {
+          whyChooseUs: ["description", "cta"],
+          stepProcess: ["description", "cta"],
+          recentProjects: ["description"],
+          packageBreakdown: ["badge", "description", "cta"],
+          comparisonTable: ["subtitle"],
+          caseStudy: ["subtitle", "cta"],
+          testimonials: ["cta"],
+          blogs: ["description"],
+          ctaForm: ["cta"],
+        };
+        const seedSections = svc.sections as Record<string, unknown>;
+        for (const [sectionKey, fieldKeys] of Object.entries(backfillTargets)) {
+          const existingSec =
+            sectionsObj[sectionKey] &&
+            typeof sectionsObj[sectionKey] === "object" &&
+            !Array.isArray(sectionsObj[sectionKey])
+              ? { ...(sectionsObj[sectionKey] as Record<string, unknown>) }
+              : null;
+          const seedSec =
+            seedSections[sectionKey] &&
+            typeof seedSections[sectionKey] === "object" &&
+            !Array.isArray(seedSections[sectionKey])
+              ? (seedSections[sectionKey] as Record<string, unknown>)
+              : null;
+
+          if (!existingSec || !seedSec) continue;
+
+          let secChanged = false;
+          for (const fk of fieldKeys) {
+            const cur = existingSec[fk];
+            if (
+              (cur === undefined || cur === null || cur === "") &&
+              seedSec[fk] !== undefined
+            ) {
+              existingSec[fk] = seedSec[fk];
+              secChanged = true;
+            }
+          }
+          if (secChanged) {
+            sectionsObj[sectionKey] = existingSec;
+            sectionsValue = sectionsObj;
+            sectionsChanged = true;
+          }
+        }
+
+        // Repair legacy case_study_photo_0.jpg on web-design stepProcess.hoverBg
+        const existingStep =
+          sectionsObj.stepProcess &&
+          typeof sectionsObj.stepProcess === "object" &&
+          !Array.isArray(sectionsObj.stepProcess)
+            ? { ...(sectionsObj.stepProcess as Record<string, unknown>) }
+            : null;
+        const seedStep = seedSections.stepProcess as
+          | Record<string, unknown>
+          | undefined;
+        if (
+          existingStep &&
+          seedStep?.hoverBg &&
+          existingStep.hoverBg ===
+            "/seed-assets/services/web-design/case-study/case_study_photo_0.jpg"
+        ) {
+          existingStep.hoverBg = seedStep.hoverBg;
+          sectionsObj.stepProcess = existingStep;
+          sectionsValue = sectionsObj;
+          sectionsChanged = true;
+        }
+      }
+
       const shouldLinkHero = existing.heroImageId === null && heroImageId !== null;
 
       if (
-        (repaired.changed || shouldLinkHero) &&
+        (sectionsChanged || shouldLinkHero) &&
         typeof ctx.prisma.service.update === "function"
       ) {
         await ctx.prisma.service.update({
           where: { id: existing.id },
           data: {
-            ...(repaired.changed
-              ? { sections: repaired.value as Prisma.InputJsonValue }
+            ...(sectionsChanged
+              ? { sections: sectionsValue as Prisma.InputJsonValue }
               : {}),
             ...(shouldLinkHero ? { heroImageId } : {}),
           },

@@ -35,6 +35,7 @@ import CtaFormSection from "./sections/cta-form";
 import Faq from "@/app/[locale]/components/sections/Faq";
 import ConclusionSection from "./sections/conclusion";
 import { adaptWebDesignSections } from "@/lib/cms/service-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 
 export interface WebDesignPageContentProps {
   sections?: Record<string, unknown>;
@@ -182,66 +183,90 @@ export function PageContent({
   return (
     <main className="flex flex-col">
       {/* 1. Hero Section */}
-      <HeroSection data={cms?.hero} />
+      {!isSectionHidden(sections, "hero") && <HeroSection data={cms?.hero} />}
 
       {/* 2. Why Choose Our Web Design Packages? */}
-      <WhyChooseUsSection
-        bannerImage={cms?.whyChooseUs.bannerImage ?? whyChooseBannerImg}
-        title={cms?.whyChooseUs.title}
-        items={cms?.whyChooseUs.items}
-      />
+      {!isSectionHidden(sections, "whyChooseUs") && (
+        <WhyChooseUsSection
+          bannerImage={cms?.whyChooseUs.bannerImage ?? whyChooseBannerImg}
+          title={cms?.whyChooseUs.title}
+          description={cms?.whyChooseUs.description}
+          cta={cms?.whyChooseUs.cta}
+          items={cms?.whyChooseUs.items}
+        />
+      )}
 
       {/* 3. Our Step-by-Step Process for Building a Professional Website */}
-      <StepProcessSection data={cms?.stepProcess} />
+      {!isSectionHidden(sections, "stepProcess") && (
+        <StepProcessSection data={cms?.stepProcess} />
+      )}
 
       {/* 4. Our Recent Web Design Projects */}
-      <RecentProjectsSection data={cms?.recentProjects} />
+      {!isSectionHidden(sections, "recentProjects") && (
+        <RecentProjectsSection data={cms?.recentProjects} />
+      )}
 
       {/* 5. Package Deliverables Breakdown */}
-      <PackageBreakdownSection data={cms?.packageBreakdown} />
+      {!isSectionHidden(sections, "packageBreakdown") && (
+        <PackageBreakdownSection data={cms?.packageBreakdown} />
+      )}
 
       {/* 6. Transparent & Affordable Pricing */}
-      <div id="pricing">
-        <Pricing data={cms?.pricing ?? data.pricing} />
-      </div>
+      {!isSectionHidden(sections, "pricing") && (
+        <div id="pricing">
+          <Pricing data={cms?.pricing ?? data.pricing} />
+        </div>
+      )}
 
       {/* 6. Feature Comparison Table Matrix */}
-      <ComparisonTableSection
-        header={cms?.comparisonTable.header}
-        rows={cms?.comparisonTable.rows}
-        logo={cms?.comparisonTable.logo}
-      />
+      {!isSectionHidden(sections, "comparisonTable") && (
+        <ComparisonTableSection
+          header={cms?.comparisonTable.header}
+          rows={cms?.comparisonTable.rows}
+          logo={cms?.comparisonTable.logo}
+        />
+      )}
 
       {/* 7. Real Results That Created Impact (Case Studies) */}
-      <CaseStudySection data={cms?.caseStudy} />
+      {!isSectionHidden(sections, "caseStudy") && (
+        <CaseStudySection data={cms?.caseStudy} />
+      )}
 
       {/* 8. Client Testimonials & 4.9 Rating */}
-      <TestimonialsSection data={cms?.testimonials} />
+      {!isSectionHidden(sections, "testimonials") && (
+        <TestimonialsSection data={cms?.testimonials} />
+      )}
 
       {/* 9. Resources & Blog Section */}
-      <BlogSection data={cms?.blogs} />
+      {!isSectionHidden(sections, "blogs") && <BlogSection data={cms?.blogs} />}
 
       {/* 10. Lead Generation CTA Form */}
-      <CtaFormSection data={cms?.ctaForm} />
+      {!isSectionHidden(sections, "ctaForm") && (
+        <CtaFormSection data={cms?.ctaForm} />
+      )}
 
       {/* 11. FAQ Accordion */}
-      <div className="relative overflow-x-clip">
-        {/* Desktop FAQ Ambient Glows (Figma 64732:10450) */}
-        <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-0 opacity-30 -z-[1] overflow-hidden">
-          <span className="absolute top-[5%] left-[6%] w-[506px] h-[506px] rounded-full bg-[#EAD53F] opacity-80 blur-[250px]" />
-          <span className="absolute top-[30%] left-[42%] w-[454px] h-[454px] rounded-full bg-[#903DD1] blur-[300px]" />
-          <span className="absolute bottom-0 right-[6%] w-[702px] h-[702px] rounded-full bg-[#86DDF1] blur-[300px]" />
+      {!isSectionHidden(sections, "faqs") && (
+        <div className="relative overflow-x-clip">
+          {/* Desktop FAQ Ambient Glows (Figma 64732:10450) */}
+          <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-0 opacity-30 -z-[1] overflow-hidden">
+            <span className="absolute top-[5%] left-[6%] w-[506px] h-[506px] rounded-full bg-[#EAD53F] opacity-80 blur-[250px]" />
+            <span className="absolute top-[30%] left-[42%] w-[454px] h-[454px] rounded-full bg-[#903DD1] blur-[300px]" />
+            <span className="absolute bottom-0 right-[6%] w-[702px] h-[702px] rounded-full bg-[#86DDF1] blur-[300px]" />
+          </div>
+          {/* Mobile ambient orange glow (Figma 64751:3036 "Ellipse 106") across CTA/FAQ seam */}
+          <div
+            className="block md:hidden absolute -top-[70px] -end-[84px] w-[230px] h-[230px] rounded-full bg-[#FF9900]/40 blur-[150px] pointer-events-none -z-[1]"
+            aria-hidden="true"
+          />
+          <Faq data={cms?.faqs ?? data.faqs} className="pb-0 lg:pb-[100px]" />
         </div>
-        {/* Mobile ambient orange glow (Figma 64751:3036 "Ellipse 106") across CTA/FAQ seam */}
-        <div
-          className="block md:hidden absolute -top-[70px] -end-[84px] w-[230px] h-[230px] rounded-full bg-[#FF9900]/40 blur-[150px] pointer-events-none -z-[1]"
-          aria-hidden="true"
-        />
-        <Faq data={cms?.faqs ?? data.faqs} className="pb-0 lg:pb-[100px]" />
-      </div>
+      )}
 
       {/* 12. Conclusion Section */}
-      <ConclusionSection data={cms?.conclusion} />
+      {!isSectionHidden(sections, "conclusion") && (
+        <ConclusionSection data={cms?.conclusion} />
+      )}
     </main>
   );
 }

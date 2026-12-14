@@ -40,12 +40,15 @@ export const PortfolioHeader: React.FC<PortfolioHeaderProps> = ({
   return (
     <div ref={headerRef} className="portfolio-header">
       {/* Category / Section Badge */}
-      <Badge className="px-4 py-2 text-sm font-medium rounded-full bg-blue-50 text-blue-600 border-blue-200 mb-[10px]">
+      <Badge
+        variant="outline"
+        className="px-4 py-2 text-sm font-medium rounded-full bg-blue-50 text-blue-600 border-blue-200 mb-[10px]"
+      >
         {badgeText}
       </Badge>
 
       {/* Main Section Heading */}
-      <h2 ref={titleRef} className="text-4xl font-dm-sans lg:text-title-2 font-bold text-navy leading-tight mb-[20px]">
+      <h2 ref={titleRef} className="text-[28px] sm:text-4xl font-dm-sans lg:text-title-2 font-bold text-navy leading-tight mb-[16px] sm:mb-[20px]">
         {title}
       </h2>
 
@@ -53,7 +56,7 @@ export const PortfolioHeader: React.FC<PortfolioHeaderProps> = ({
       <div ref={descRef} className="max-w-[540px] mb-[32px] lg:mb-[40px]">
         <ExpandableParagraph
           text={description}
-          className="text-lg text-muted-foreground leading-relaxed"
+          className="text-lg text-[#495162] leading-relaxed"
           variant="blue"
           align="left"
         />

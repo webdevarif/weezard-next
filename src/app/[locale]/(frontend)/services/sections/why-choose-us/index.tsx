@@ -14,13 +14,19 @@ import { WhyChooseUsContent } from "./components/WhyChooseUsContent";
 import { WhyChooseUsGraphic } from "./components/WhyChooseUsGraphic";
 
 export interface ServicesWhyChooseUsProps {
+  badge?: string;
   title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
   bannerImage?: { src: string; alt?: string };
   items?: { title: string; description?: string }[];
 }
 
 export const WhyChooseUsSection: React.FC<ServicesWhyChooseUsProps> = ({
+  badge,
   title,
+  description,
+  cta,
   bannerImage,
   items,
 }) => {
@@ -39,7 +45,13 @@ export const WhyChooseUsSection: React.FC<ServicesWhyChooseUsProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-y-[36px] lg:gap-x-[36px] items-center">
           {/* Left Column: Text Content & Points */}
           <div className="w-full">
-            <WhyChooseUsContent title={title} points={points} />
+            <WhyChooseUsContent
+              badge={badge}
+              title={title}
+              description={description}
+              cta={cta}
+              points={points}
+            />
           </div>
 
           {/* Right Column: Collage Graphic */}

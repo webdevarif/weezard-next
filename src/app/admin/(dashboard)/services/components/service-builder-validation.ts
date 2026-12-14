@@ -10,7 +10,10 @@ import {
   type PublishStatusDto,
   type ServiceDetailDto,
 } from "@/lib/validation/services";
-import { templateSectionSchemas } from "@/lib/validation/templates";
+import {
+  preserveHiddenSections,
+  templateSectionSchemas,
+} from "@/lib/validation/templates";
 import {
   clearSectionFieldErrors,
   collectSectionKeysWithErrors,
@@ -66,7 +69,10 @@ export function validateServiceBuilderForm(
         mapZodIssuesToFieldErrors(sectionParse.error, "sections")
       );
     } else {
-      validatedSections = sectionParse.data as Record<string, unknown>;
+      validatedSections = preserveHiddenSections(
+        args.sections,
+        sectionParse.data as Record<string, unknown>
+      );
     }
   }
 

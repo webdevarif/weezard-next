@@ -21,6 +21,7 @@ import HeroCtaButton from "./HeroCtaButton";
 export interface HeroContentProps {
   badge?: string;
   title?: string;
+  highlightedTitle?: string;
   subtitle?: string;
   cta?: { label: string; href: string };
 }
@@ -28,6 +29,7 @@ export interface HeroContentProps {
 export const HeroContent: React.FC<HeroContentProps> = ({
   badge,
   title,
+  highlightedTitle,
   subtitle,
   cta,
 }) => {
@@ -42,7 +44,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
       <HeroTrustBadge label={badge} />
 
       {/* Main Headline */}
-      <HeroHeadline title={title} />
+      <HeroHeadline title={title} highlightedTitle={highlightedTitle} />
 
       {/* Supporting Copy */}
       <HeroDescription description={subtitle} />

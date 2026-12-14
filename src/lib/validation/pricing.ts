@@ -121,8 +121,8 @@ export const pricingPlanCreateSchema = z.object({
   billingLabel: z
     .string()
     .trim()
-    .min(1, "Billing label is required")
-    .max(60, "Billing label must be 60 characters or fewer"),
+    .max(60, "Billing label must be 60 characters or fewer")
+    .default(""),
   features: pricingFeaturesSchema,
   ctaLabel: z
     .string()
@@ -181,7 +181,6 @@ export const pricingPlanUpdateSchema = z
     billingLabel: z
       .string()
       .trim()
-      .min(1, "Billing label is required")
       .max(60, "Billing label must be 60 characters or fewer")
       .optional(),
     features: pricingFeaturesSchema.optional(),

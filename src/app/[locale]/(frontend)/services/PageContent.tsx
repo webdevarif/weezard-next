@@ -29,6 +29,7 @@ import {
   adaptServicesOverviewSections,
 } from "@/lib/cms/page-adapters";
 import type { SeedPricingPlan } from "@/lib/seed-data";
+import { isSectionHidden } from "@/lib/validation/templates";
 
 export interface ServicesPageContentProps {
   sections?: Record<string, unknown>;
@@ -212,43 +213,58 @@ export function PageContent({
   return (
     <div className="flex flex-col w-full">
       {/* 1. Hero Section */}
-      <HeroSection
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        subtitle={cms?.hero.subtitle}
-        heroImage={cms?.hero.heroImage}
-        floatingIcons={cms?.hero.floatingIcons}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <HeroSection
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          subtitle={cms?.hero.subtitle}
+          heroImage={cms?.hero.heroImage}
+          floatingIcons={cms?.hero.floatingIcons}
+        />
+      )}
 
       {/* 2. Core Services Section */}
-      <CoreServices
-        title={cms?.coreServices.title}
-        subtitle={cms?.coreServices.subtitle}
-        items={serviceItems}
-        banners={cms?.coreServices.banners}
-      />
+      {!isSectionHidden(sections, "coreServices") && (
+        <CoreServices
+          title={cms?.coreServices.title}
+          subtitle={cms?.coreServices.subtitle}
+          items={serviceItems}
+          banners={cms?.coreServices.banners}
+        />
+      )}
 
       {/* 3. Transparent Pricing Packages */}
-      <div id="pricing" className="scroll-mt-20">
-        <Pricing data={pricingData} />
-      </div>
+      {!isSectionHidden(sections, "pricing") && (
+        <div id="pricing" className="scroll-mt-20">
+          <Pricing data={pricingData} />
+        </div>
+      )}
 
       {/* 4. Why Small Businesses Choose Us */}
-      <WhyChooseUsSection
-        title={cms?.whyChooseUs.title}
-        bannerImage={cms?.whyChooseUs.bannerImage}
-        items={cms?.whyChooseUs.items}
-      />
+      {!isSectionHidden(sections, "whyChooseUs") && (
+        <WhyChooseUsSection
+          badge={cms?.whyChooseUs.badge}
+          title={cms?.whyChooseUs.title}
+          description={cms?.whyChooseUs.description}
+          cta={cms?.whyChooseUs.cta}
+          bannerImage={cms?.whyChooseUs.bannerImage}
+          items={cms?.whyChooseUs.items}
+        />
+      )}
 
       {/* 5. CTA Promo Banner: Let's Build Something Great Together */}
-      <section className="py-[40px] sm:py-[60px] lg:py-[80px]">
-        <div className="container">
-          <PromoBanner {...promoProps} />
-        </div>
-      </section>
+      {!isSectionHidden(sections, "promoBanner") && (
+        <section className="py-[40px] sm:py-[60px] lg:py-[80px]">
+          <div className="container">
+            <PromoBanner {...promoProps} />
+          </div>
+        </section>
+      )}
 
       {/* 6. Frequently Asked Questions */}
-      <Faq data={faqData} className='pb-0 lg:pb-[100px]' />
+      {!isSectionHidden(sections, "faqs") && (
+        <Faq data={faqData} className='pb-0 lg:pb-[100px]' />
+      )}
     </div>
   );
 }

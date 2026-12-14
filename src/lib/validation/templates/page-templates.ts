@@ -313,7 +313,10 @@ export const servicesOverviewSectionsSchema = z.object({
     banners: z.array(imageRefSchema).default([]),
   }),
   whyChooseUs: z.object({
+    badge: z.string().optional(),
     title: z.string().min(1),
+    description: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     bannerImage: imageRefSchema.optional(),
     items: z.array(featureCardSchema).min(1),
   }),

@@ -192,15 +192,21 @@ export interface AdaptedWebDesignData {
   hero: {
     badge?: string;
     title?: string;
+    highlightedTitle?: string;
     subtitle?: string;
     cta?: { label: string; href: string };
     heroImage?: StaticImageData | string;
     heroImageAlt?: string;
+    secondaryImage?: StaticImageData | string;
+    secondaryImageAlt?: string;
     arcImage?: StaticImageData | string;
+    floatingPills?: string[];
     badges?: Array<{ src: StaticImageData | string; alt?: string }>;
   };
   whyChooseUs: {
     title: string;
+    description?: string;
+    cta?: { label: string; href: string };
     bannerImage?: StaticImageData | string;
     items: Array<{
       title: string;
@@ -210,11 +216,14 @@ export interface AdaptedWebDesignData {
   };
   stepProcess: {
     title: string;
+    description?: string;
+    cta?: { label: string; href: string };
     hoverBg?: StaticImageData | string;
     steps: WebDesignStepItem[];
   };
   recentProjects: {
     title: string;
+    description?: string;
     projects: Array<{
       id: string;
       title: string;
@@ -225,7 +234,10 @@ export interface AdaptedWebDesignData {
     }>;
   };
   packageBreakdown: {
+    badge?: string;
     title: string;
+    description?: string;
+    cta?: { label: string; href: string };
     items: Array<{
       title: string;
       desc: string;
@@ -239,20 +251,25 @@ export interface AdaptedWebDesignData {
   };
   caseStudy: {
     title: string;
+    subtitle?: string;
+    cta?: { label: string; href: string };
     items: WebDesignCaseStudyItem[];
   };
   testimonials: {
     title: string;
+    cta?: { label: string; href: string };
     ratingImage?: StaticImageData | string;
     items: WebDesignTestimonialItem[];
   };
   blogs: {
     title: string;
+    description?: string;
     items: WebDesignBlogItem[];
   };
   ctaForm: {
     title: string;
     subtitle?: string;
+    cta?: { label: string; href: string };
     image?: StaticImageData | string;
     imageAlt?: string;
   };
@@ -365,11 +382,18 @@ export function adaptWebDesignSections(
     hero: {
       badge: cms.hero.badge,
       title: cms.hero.title,
+      highlightedTitle: cms.hero.highlightedTitle,
       subtitle: cms.hero.subtitle,
       cta: cms.hero.cta,
       heroImage: resolvedHeroImage,
       heroImageAlt: cms.hero.heroImage?.alt || cms.hero.title,
+      secondaryImage: cms.hero.secondaryImage?.src,
+      secondaryImageAlt: cms.hero.secondaryImage?.alt,
       arcImage: cms.hero.arcImage?.src,
+      floatingPills:
+        cms.hero.floatingPills && cms.hero.floatingPills.length > 0
+          ? cms.hero.floatingPills
+          : undefined,
       badges:
         cms.hero.badges.length > 0
           ? cms.hero.badges.map((b) => ({ src: b.src, alt: b.alt }))
@@ -377,6 +401,8 @@ export function adaptWebDesignSections(
     },
     whyChooseUs: {
       title: cms.whyChooseUs.title,
+      description: cms.whyChooseUs.description,
+      cta: cms.whyChooseUs.cta,
       bannerImage: cms.whyChooseUs.bannerImage?.src,
       items: cms.whyChooseUs.items.map((i) => ({
         title: i.title,
@@ -386,11 +412,14 @@ export function adaptWebDesignSections(
     },
     stepProcess: {
       title: cms.stepProcess.title,
+      description: cms.stepProcess.description,
+      cta: cms.stepProcess.cta,
       hoverBg: cms.stepProcess.hoverBg,
       steps: stepProcessSteps,
     },
     recentProjects: {
       title: cms.recentProjects.title,
+      description: cms.recentProjects.description,
       projects: cms.recentProjects.projects.map((p, idx) => ({
         id: `project-${idx + 1}`,
         title: p.title,
@@ -401,7 +430,10 @@ export function adaptWebDesignSections(
       })),
     },
     packageBreakdown: {
+      badge: cms.packageBreakdown.badge,
       title: cms.packageBreakdown.title,
+      description: cms.packageBreakdown.description,
+      cta: cms.packageBreakdown.cta,
       items: cms.packageBreakdown.items.map((item) => ({
         title: item.title,
         desc: item.description,
@@ -415,6 +447,7 @@ export function adaptWebDesignSections(
     comparisonTable: {
       header: {
         title: cms.comparisonTable.title,
+        subtitle: cms.comparisonTable.subtitle,
       },
       logo: cms.comparisonTable.logo,
       rows: adaptComparisonRows(
@@ -424,20 +457,25 @@ export function adaptWebDesignSections(
     },
     caseStudy: {
       title: cms.caseStudy.title,
+      subtitle: cms.caseStudy.subtitle,
+      cta: cms.caseStudy.cta,
       items: mappedCaseStudies,
     },
     testimonials: {
       title: cms.testimonials.title,
+      cta: cms.testimonials.cta,
       ratingImage: cms.testimonials.ratingImage,
       items: mappedTestimonials,
     },
     blogs: {
       title: cms.blogs.title,
+      description: cms.blogs.description,
       items: mappedBlogs,
     },
     ctaForm: {
       title: cms.ctaForm.title,
       subtitle: cms.ctaForm.subtitle,
+      cta: cms.ctaForm.cta,
       image: cms.ctaForm.image?.src,
       imageAlt: cms.ctaForm.image?.alt || cms.ctaForm.title,
     },
@@ -639,7 +677,7 @@ export function adaptWebDevelopmentSections(
     features: {
       header: {
         title: cms.features.title,
-        subtitle: defaults.features.header.subtitle,
+        subtitle: cms.features.subtitle || defaults.features.header.subtitle,
       },
       items: cms.features.items.map((item, idx) => {
         const fallbackItem =
@@ -972,8 +1010,8 @@ export function adaptDigitalMarketingSections(
     features: {
       header: {
         title: cms.features.title,
-        subtitle: defaults.features.header.subtitle,
-        cta: defaults.features.header.cta,
+        subtitle: cms.features.subtitle || defaults.features.header.subtitle,
+        cta: cms.features.cta ?? defaults.features.header.cta,
       },
       items: cms.features.items.map((item, idx) => {
         const fallback =
@@ -999,8 +1037,8 @@ export function adaptDigitalMarketingSections(
     process: {
       header: {
         title: cms.stepProcess.title,
-        subtitle: defaults.process.header.subtitle,
-        cta: defaults.process.header.cta,
+        subtitle: cms.stepProcess.subtitle || defaults.process.header.subtitle,
+        cta: cms.stepProcess.cta ?? defaults.process.header.cta,
       },
       steps: cms.stepProcess.steps.map((s, idx) => {
         const fallback = defaults.process.steps[idx];
@@ -1019,8 +1057,8 @@ export function adaptDigitalMarketingSections(
     strategy: {
       header: {
         title: cms.strategySteps.title,
-        subtitle: defaults.strategy.header.subtitle,
-        cta: defaults.strategy.header.cta,
+        subtitle: cms.strategySteps.subtitle || defaults.strategy.header.subtitle,
+        cta: cms.strategySteps.cta ?? defaults.strategy.header.cta,
       },
       steps: cms.strategySteps.steps.map((s, idx) => {
         const color = DM_STRATEGY_COLORS[idx % DM_STRATEGY_COLORS.length];
@@ -1053,8 +1091,8 @@ export function adaptDigitalMarketingSections(
     caseStudies: {
       header: {
         title: cms.caseStudies.title,
-        subtitle: defaults.caseStudies.header.subtitle,
-        cta: defaults.caseStudies.header.cta,
+        subtitle: cms.caseStudies.subtitle || defaults.caseStudies.header.subtitle,
+        cta: cms.caseStudies.cta ?? defaults.caseStudies.header.cta,
       },
       tabs: mappedTabs,
       image: firstTabImage,
@@ -1062,7 +1100,7 @@ export function adaptDigitalMarketingSections(
     testimonials: {
       header: {
         title: cms.testimonials.title,
-        subtitle: defaults.testimonials.header.subtitle,
+        subtitle: cms.testimonials.subtitle || defaults.testimonials.header.subtitle,
       },
       items: cms.testimonials.items.map((item, idx) => ({
         id: `testimonial-${idx + 1}`,

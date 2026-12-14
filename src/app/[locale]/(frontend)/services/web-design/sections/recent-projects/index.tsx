@@ -30,6 +30,7 @@ export interface RecentProjectItem {
 export interface RecentProjectsSectionProps {
   data?: {
     title?: string;
+    description?: string;
     projects?: RecentProjectItem[];
   };
 }
@@ -76,7 +77,10 @@ export const RecentProjectsSection: React.FC<RecentProjectsSectionProps> = ({
       {/* Main Content Container (Max width: 1320px in Figma) */}
       <div className="max-w-[1320px] 2xl:max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-14 relative z-0">
         {/* Centered Section Header */}
-        <RecentProjectsHeader title={data?.title} />
+        <RecentProjectsHeader
+          title={data?.title}
+          description={data?.description}
+        />
 
         <div ref={showcaseRef}>
           {/* Mobile & Tablet Slider (< 1024px) */}

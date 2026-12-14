@@ -49,7 +49,7 @@ const DEFAULT_MENUS: DefaultMenuSeed[] = [
     description: "First link column in the public website footer",
     items: [
       { label: "Home", href: "/" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "pricing", href: "/pricing" },
       { label: "Portfolio", href: "/portfolio" },
       { label: "Blog", href: "/blog" },
       { label: "About Us", href: "/about-us" },
@@ -194,7 +194,7 @@ export async function seedNavigation(
         footerPhone: "+88 01212131415",
         footerWhatsappUrl: "https://wa.me/1234567890",
         footerSocialLinks: DEFAULT_SOCIAL_LINKS,
-        footerCopyright: "© {year} Weezard. All Rights Reserved.",
+        footerCopyright: "© 2025 Weezard. All Rights Reserved.",
       },
     });
     chromeInserted = 1;

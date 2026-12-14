@@ -14,10 +14,12 @@ import { gsap, animateTextReveal } from "@/lib/animations/gsap";
  */
 export interface BlogHeaderProps {
   title?: string;
+  description?: string;
 }
 
 export const BlogHeader: React.FC<BlogHeaderProps> = ({
   title = BLOG_HEADER.title,
+  description = BLOG_HEADER.description,
 }) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -73,13 +75,13 @@ export const BlogHeader: React.FC<BlogHeaderProps> = ({
           ref={descDesktopRef}
           className="hidden md:block text-[#495162] font-dm-sans text-sm sm:text-base lg:text-[16px] leading-relaxed"
         >
-          {BLOG_HEADER.description}
+          {description}
         </p>
 
         {/* Mobile View with 3-line clamp */}
         <div ref={descMobileRef} className="block md:hidden">
           <ExpandableParagraph
-            text={BLOG_HEADER.description}
+            text={description}
             lines={3}
             variant="blue"
             className="text-sm leading-relaxed"

@@ -149,7 +149,7 @@ const ProcessSection: React.FC<ProcessSectionProps> = ({
                 HOW IT WORKS
               </span>
               
-              <h2 ref={headingRef} className="text-[32px] leading-[45px] lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] lg:leading-tight mb-6 max-w-[480px]">
+              <h2 ref={headingRef} className="text-[26px] leading-[1.25] sm:text-[32px] sm:leading-[45px] lg:text-title-2 tracking-[-0.03em] font-dm-sans font-bold text-[#0B1B3A] lg:leading-tight mb-6 max-w-[480px]">
                 {title}
               </h2>
             </div>

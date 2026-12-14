@@ -24,10 +24,12 @@ import caseStudyPhoto from "../../../assets/case_study/case_study_photo_0.jpg";
  */
 export interface CaseStudyMobileSliderProps {
   items?: CaseStudyItem[];
+  cta?: { label: string; href: string };
 }
 
 export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
   items = CASE_STUDIES,
+  cta = { label: "Read More Case Studies", href: "/portfolio" },
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -75,10 +77,10 @@ export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
       >
         {/* Header: Title and Date (Figma 64749:2380) */}
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-[#092856] font-dm-sans font-bold text-[24px] leading-[32px]">
+          <h3 className="min-w-0 flex-1 max-w-[240px] sm:max-w-[280px] truncate text-[#092856] font-dm-sans font-bold text-[24px] leading-[32px]">
             {currentItem.badgeTitle}
           </h3>
-          <div className="flex items-center gap-[8px] text-[#495162] font-manrope text-[16px] leading-[27px] font-normal">
+          <div className="flex shrink-0 items-center gap-[8px] whitespace-nowrap text-[#495162] font-manrope text-[16px] leading-[27px] font-normal">
             <CalendarIcon className="w-[18px] h-[18px] text-[#495162] flex-shrink-0" />
             <span>{currentItem.date}</span>
           </div>
@@ -91,7 +93,7 @@ export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
             <h4 className="text-[#092856] font-dm-sans font-semibold text-[18px] leading-[27px] mb-[4px]">
               {currentItem.problem.title}
             </h4>
-            <p className="text-[#495162] font-manrope text-[16px] leading-[27px] font-normal">
+            <p className="text-[#495162] font-manrope text-[16px] leading-[27px] font-normal line-clamp-3 min-h-[81px]">
               {currentItem.problem.description}
             </p>
           </div>
@@ -101,7 +103,7 @@ export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
             <h4 className="text-[#092856] font-dm-sans font-semibold text-[18px] leading-[27px] mb-[4px]">
               {currentItem.solution.title}
             </h4>
-            <p className="text-[#495162] font-manrope text-[16px] leading-[27px] font-normal">
+            <p className="text-[#495162] font-manrope text-[16px] leading-[27px] font-normal line-clamp-3 min-h-[81px]">
               {currentItem.solution.description}
             </p>
           </div>
@@ -111,7 +113,7 @@ export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
             <h4 className="text-white font-dm-sans font-semibold text-[18px] leading-[27px] mb-[11px]">
               {currentItem.result.title}
             </h4>
-            <p className="text-white font-manrope text-[16px] leading-[27px] font-normal">
+            <p className="text-white font-manrope text-[16px] leading-[27px] font-normal line-clamp-3 min-h-[81px]">
               {currentItem.result.description}
             </p>
           </div>
@@ -163,10 +165,10 @@ export const CaseStudyMobileSlider: React.FC<CaseStudyMobileSliderProps> = ({
       {/* Bottom Pill CTA Button (Figma 64749:2430) */}
       <div className="mt-[24px]">
         <Link
-          href="/portfolio"
+          href={cta.href}
           className="w-full h-[48px] px-[24px] rounded-full bg-[#305CD8] hover:bg-[#2348B8] text-white font-dm-sans font-semibold text-[16px] leading-[20px] inline-flex items-center justify-center gap-[5px] transition-colors duration-300"
         >
-          <span>Read More Case Studies</span>
+          <span>{cta.label}</span>
           <ExternalArrowIcon className="w-[14px] h-[14px] flex-shrink-0" />
         </Link>
       </div>

@@ -143,7 +143,7 @@ const TestimonialsSection = ({
             <div className="container max-w-[1050px]">
                 <div className="space-y-[10px] lg:text-center">
                     <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>Testimonials</span>
-                    <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
+                    <h3 ref={headingRef} className="text-[26px] sm:text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
                     <div ref={descRef}>
                         <ExpandableParagraph 
                             text={subtitle || data.content}

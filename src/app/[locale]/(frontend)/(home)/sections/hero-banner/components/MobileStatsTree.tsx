@@ -31,32 +31,75 @@ export interface MobileStatsTreeProps {
   floatingMetrics?: { label: string; value: string | number; suffix?: string }[];
 }
 
+function findMetric(
+  metrics: { label: string; value: string | number; suffix?: string }[] | undefined,
+  keyword: string,
+  fallbackValue: string,
+  fallbackLabel: string
+) {
+  const match = metrics?.find((m) =>
+    m.label.toLowerCase().includes(keyword.toLowerCase())
+  );
+  if (!match) {
+    return { value: fallbackValue, label: fallbackLabel };
+  }
+  return {
+    value: `${match.value}${match.suffix ?? ""}`,
+    label: match.label || fallbackLabel,
+  };
+}
+
 export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
   floatingMetrics,
 }) => {
-  const expValue = floatingMetrics?.[0]
-    ? `${floatingMetrics[0].value}${floatingMetrics[0].suffix ?? ""}`
-    : "12+";
-  const expLabel = floatingMetrics?.[0]?.label || "Year of Experience";
-  const satisfactionValue = floatingMetrics?.[1]
-    ? `${floatingMetrics[1].value}${floatingMetrics[1].suffix ?? ""}`
-    : "95%";
-  const satisfactionLabel =
-    floatingMetrics?.[1]?.label || "Client satisfaction";
-  const projectsValue = floatingMetrics?.[2]
-    ? `${floatingMetrics[2].value}${floatingMetrics[2].suffix ?? ""}`
-    : "700+";
-  const projectsLabel = floatingMetrics?.[2]?.label || "successful project";
-  const teamValue = floatingMetrics?.[3]
-    ? `${floatingMetrics[3].value}${floatingMetrics[3].suffix ?? ""}`
-    : "70+";
-  const teamLabel = floatingMetrics?.[3]?.label || "professional team";
+  const { value: satisfactionValue, label: satisfactionLabel } = findMetric(
+    floatingMetrics,
+    "satisfaction",
+    "95%",
+    "Client satisfaction"
+  );
+  const { value: expValue, label: expLabel } = findMetric(
+    floatingMetrics,
+    "experience",
+    "12+",
+    "Year of Experience"
+  );
+  const { value: projectsValue, label: projectsLabel } = findMetric(
+    floatingMetrics,
+    "project",
+    "700+",
+    "successful project"
+  );
+  const { value: teamValue, label: teamLabel } = findMetric(
+    floatingMetrics,
+    "team",
+    "70+",
+    "professional team"
+  );
+  const { label: goalLabel } = findMetric(
+    floatingMetrics,
+    "goal",
+    "Business goal",
+    "Business goal"
+  );
+  const { value: growthValue, label: growthLabel } = findMetric(
+    floatingMetrics,
+    "growth",
+    "Growth your Business",
+    "Growth your Business"
+  );
+  const { value: awardValue, label: awardLabel } = findMetric(
+    floatingMetrics,
+    "award",
+    "10+",
+    "Award"
+  );
   return (
     <div className="relative flex md:hidden justify-center pt-[30px] pb-[10px] w-full">
       {/* Height wrapper adjusts on narrow screens to match scaled canvas height without extra gap */}
-      <div className="relative w-[389.23px] h-[255px] min-[360px]:h-[280px] min-[415px]:h-[318px] flex justify-center">
+      <div className="relative w-full max-w-[389.23px] h-[255px] min-[360px]:h-[280px] min-[415px]:h-[318px] flex justify-center">
         {/* Exact 389.23px x 318px Figma Frame (64673:9486) */}
-        <div className="relative w-[389.23px] h-[318px] shrink-0 select-none origin-top scale-[0.78] min-[360px]:scale-[0.87] min-[415px]:scale-100">
+        <div className="relative w-[389.23px] h-[318px] shrink-0 select-none origin-top scale-[0.76] min-[360px]:scale-[0.87] min-[415px]:scale-100">
           {/* ── Central 6-Branch Connector Tree (Figma 64673:9474..9485, r=20, strokeWidth=2) ── */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none"
@@ -176,7 +219,7 @@ export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
               className="w-[37.31px] h-[34.24px] object-contain shrink-0"
             />
             <div className="flex flex-col gap-[1.07px] min-w-0">
-              <div className="font-dm-sans font-bold text-[18px] leading-[29px] tracking-[-0.02em] text-[#092856]">
+              <div className="font-dm-sans font-bold text-[18px] leading-[29px] tracking-[-0.02em] text-[#092856] truncate">
                 {projectsValue}
               </div>
               <div className="font-manrope font-bold text-[8.53px] leading-[13px] uppercase text-[#495162] truncate">
@@ -193,10 +236,13 @@ export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
             <Image
               src={ProfessionalTeamMIcon}
               alt="professional team"
+              width={30}
+              height={32}
+              priority
               className="w-[29.42px] h-[31.69px] object-contain shrink-0"
             />
             <div className="flex flex-col gap-[1.07px] min-w-0">
-              <div className="font-dm-sans font-bold text-[18px] leading-[29px] tracking-[-0.02em] text-[#092856]">
+              <div className="font-dm-sans font-bold text-[18px] leading-[29px] tracking-[-0.02em] text-[#092856] truncate">
                 {teamValue}
               </div>
               <div className="font-manrope font-bold text-[8.53px] leading-[13px] uppercase text-[#495162] truncate">
@@ -215,8 +261,8 @@ export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
               alt="Business goal"
               className="w-[39.79px] h-[31.96px] object-contain shrink-0"
             />
-            <div className="font-manrope font-bold text-[10.23px] leading-[15px] uppercase text-[#495162] whitespace-nowrap">
-              Business goal
+            <div className="font-manrope font-bold text-[10.23px] leading-[15px] uppercase text-[#495162] whitespace-nowrap truncate">
+              {goalLabel}
             </div>
           </motion.div>
 
@@ -228,10 +274,11 @@ export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
             <Image
               src={GYourBusinessMIcon}
               alt="Growth your Business"
+              priority
               className="w-[44.77px] h-[27.14px] object-contain shrink-0"
             />
-            <div className="font-manrope font-bold text-[8.4px] leading-[14px] uppercase text-[#495162]">
-              Growth your Business
+            <div className="font-manrope font-bold text-[8.4px] leading-[14px] uppercase text-[#495162] line-clamp-2">
+              {growthLabel || growthValue}
             </div>
           </motion.div>
 
@@ -247,9 +294,9 @@ export const MobileStatsTree: React.FC<MobileStatsTreeProps> = ({
                 alt="10+ Awards"
               />
               <div className="font-manrope font-bold text-[14px] leading-[1.15] tracking-[-0.01em] text-[#092856] shrink-0">
-                10+
+                {awardValue}
                 <br />
-                Award
+                {awardLabel}
               </div>
             </motion.div>
           </div>

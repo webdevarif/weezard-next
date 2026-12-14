@@ -44,7 +44,7 @@ const Faq = ({
     
     return (
     <section className={cn('pt-[60px] pb-[60px] lg:pt-[100px] lg:pb-[100px] relative space-y-[20px] lg:space-y-[50px] z-[1] overflow-hidden', className)}>
-        <div className={cn('container', data.variant === 'center' && 'max-w-[920px]')}>
+        <div className={cn('container !max-w-[1368px]', data.variant === 'center' && '!max-w-[920px]')}>
             <div className={`${data.variant === 'center' || data.variant === 'double' ? 'space-y-[32px] lg:space-y-[40px]' : 'grid grid-cols-1 gap-[20px] lg:grid-cols-[390px_1fr] lg:gap-[60px]'}`}>
                 <div className="space-y-[16px]">
                     <div className={cn('', data.variant === 'center' || data.variant === 'double' ? 'text-left lg:text-center' : '')}>
@@ -52,8 +52,8 @@ const Faq = ({
                         <h3 className={cn(
                             'font-bold font-dm-sans tracking-[-0.02em] text-navy',
                             data.variant === 'center' 
-                                ? 'text-[32px] leading-[45px] sm:text-[40px] lg:text-[46px] lg:leading-[1.18]' 
-                                : 'text-subtitle-2 lg:text-title-2'
+                                ? 'text-[26px] leading-[1.25] sm:text-[40px] lg:text-[46px] lg:leading-[1.18]' 
+                                : 'text-[26px] leading-[1.25] sm:text-subtitle-2 lg:text-[45px] lg:leading-[54px]'
                         )}>
                             {data.title}
                         </h3>
@@ -107,7 +107,7 @@ const Faq = ({
                             )}
                             >
                             <AccordionTrigger 
-                                className="hover:no-underline font-dm-sans text-[16px] sm:text-[18px] lg:text-[19px] p-0 font-bold tracking-tight text-navy group-data-[state=open]:text-white"
+                                className="hover:no-underline font-dm-sans text-[15px] sm:text-[18px] lg:text-[19px] p-0 font-bold tracking-tight text-navy group-data-[state=open]:text-white"
                                 customIcon={ <> 
                                     {data.variant === 'center' || data.variant === 'double' ? 
                                         <>
@@ -136,7 +136,7 @@ const Faq = ({
                             >
                                 <div className="flex items-center gap-3">
                                 {data.variant !== "center" && data.variant !== "double" && (
-                                    <strong className="w-[30px] lg:w-[40px] min-w-[30px] lg:min-w-[40px] text-heading-1 font-bold text-secondary/50 group-data-[state=open]:text-white">
+                                    <strong className="w-[30px] lg:w-[40px] min-w-[30px] lg:min-w-[40px] text-heading-1 font-bold text-[#969696] group-data-[state=open]:text-white">
                                         {String(index + 1).padStart(2, "0")}.
                                     </strong>
                                 )}
@@ -144,7 +144,7 @@ const Faq = ({
                                 </div>
                             </AccordionTrigger>
                             <AccordionContent className={cn("pe-[25px] sm:pe-[35px] pt-[14px] pb-[4px]", data.variant !== "center" && data.variant !== "double" && "ps-[42px] lg:ps-[52px]")}>
-                                <p className="text-[14px] sm:text-[15px] lg:text-[18px] font-normal font-manrope leading-[1.65] text-secondary group-data-[state=open]:text-white/90">
+                                <p className="text-[14px] sm:text-[15px] lg:text-[18px] font-normal font-manrope leading-[27px] text-[#495162] group-data-[state=open]:text-white/90">
                                     {item.content}
                                 </p>
                             </AccordionContent>
@@ -185,11 +185,13 @@ const Faq = ({
         </div>
 
         {data.description && (
-            <div className="container">
-                <div className="relative pt-[30px] border-t-[2px] border-dashed border-[#BEC8E5]">
-                    <div className="p-[1px] rounded-[16px] bg-[linear-gradient(90deg,#305CD8_0%,#903DD1_50%,#EAD53F_100%)]">
-                        <div className="p-[20px] lg:p-[50px] !pt-0 rounded-[15px] bg-white text-secondary text-heading-2 lg:text-heading-1 font-manrope lg:font-dm-sans">
-                            {data.description}
+            <div className="container !max-w-[1368px]">
+                <div className="relative pt-[30px] border-t border-dashed border-[#BEC8E5]">
+                    <div className="relative p-[1px] rounded-[16px] bg-[#305CD8] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-[1] before:h-[82%] before:rounded-t-[16px] before:bg-gradient-to-b before:from-white before:via-white/90 before:to-transparent">
+                        <div className="pt-[10px] px-[20px] pb-[24px] lg:pt-0 lg:px-[50px] lg:pb-[50px] rounded-[15px] bg-white">
+                            <p className="relative z-[2] text-[#495162] text-[16px] leading-[26px] lg:text-[24px] lg:leading-[32px] font-dm-sans font-normal">
+                                {data.description}
+                            </p>
                         </div>
                     </div>
                 </div>

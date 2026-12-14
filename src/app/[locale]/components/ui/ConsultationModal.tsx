@@ -336,7 +336,7 @@ export function ConsultationModalProvider({
                       htmlFor="consult-message"
                       className="block font-manrope font-semibold text-[16px] leading-[27px] text-[#092856]"
                     >
-                      Message *
+                      Message
                     </label>
                     <textarea
                       id="consult-message"

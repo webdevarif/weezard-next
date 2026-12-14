@@ -130,7 +130,7 @@ const ResultsNumber: React.FC<ResultsNumberProps> = ({
                               ref={(el) => {
                                 metricRefs.current[index] = el;
                               }}
-                              className="text-[36px] leading-[45px] lg:text-[48px] lg:leading-[54px] font-bold text-yellow font-dm-sans"
+                              className="text-[28px] leading-[36px] sm:text-[36px] sm:leading-[45px] lg:text-[48px] lg:leading-[54px] font-bold text-yellow font-dm-sans"
                             >
                               {metric.parsed.display}
                             </div>

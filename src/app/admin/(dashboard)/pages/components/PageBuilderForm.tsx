@@ -270,6 +270,22 @@ export default function PageBuilderForm({
         onToggleSection={(key) =>
           setExpandedMap((prev) => ({ ...prev, [key]: !prev[key] }))
         }
+        onToggleVisibilitySection={(key) =>
+          setSections((prev) => {
+            const current = Array.isArray(prev.hiddenSections)
+              ? prev.hiddenSections.filter((item): item is string => typeof item === "string")
+              : [];
+            const nextHidden = current.includes(key)
+              ? current.filter((item) => item !== key)
+              : [...current, key];
+            if (nextHidden.length === 0) {
+              const rest = { ...prev };
+              delete rest.hiddenSections;
+              return rest;
+            }
+            return { ...prev, hiddenSections: nextHidden };
+          })
+        }
         onResetSection={handleResetSection}
         onChangeSection={(key, nextVal) =>
           setSections((prev) => ({ ...prev, [key]: nextVal }))

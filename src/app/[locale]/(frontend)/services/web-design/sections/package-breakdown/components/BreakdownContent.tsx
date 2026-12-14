@@ -12,7 +12,10 @@ import { Button } from "@/app/[locale]/components/ui/button";
 import { Link } from "@/lib/i18n/routing";
 
 export interface BreakdownContentProps {
+  badge?: string;
   title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
   items?: Array<{ title: string; desc: string }>;
 }
 
@@ -40,7 +43,10 @@ const DEFAULT_POINTS = [
 ];
 
 export const BreakdownContent: React.FC<BreakdownContentProps> = ({
+  badge = "Value Breakdown",
   title = "Get More In One Simple Package",
+  description = "We bundle everything required to launch an authoritative, client-converting digital presence without nickel-and-diming for basic features.",
+  cta = { label: "Claim Your Web Package Today", href: "/contact-us" },
   items,
 }) => {
   const points = items && items.length > 0 ? items : DEFAULT_POINTS;
@@ -58,7 +64,7 @@ export const BreakdownContent: React.FC<BreakdownContentProps> = ({
           variants={fadeInUp}
           className="text-blue bg-blue/10 text-[13px] inline-flex uppercase py-[5px] px-[16px] font-semibold rounded-full"
         >
-          Value Breakdown
+          {badge}
         </motion.span>
         <motion.h2
           variants={fadeInUp}
@@ -70,7 +76,7 @@ export const BreakdownContent: React.FC<BreakdownContentProps> = ({
           variants={fadeInUp}
           className="text-secondary text-[16px] lg:text-[18px] leading-[1.65]"
         >
-          We bundle everything required to launch an authoritative, client-converting digital presence without nickel-and-diming for basic features.
+          {description}
         </motion.p>
       </div>
 
@@ -104,8 +110,8 @@ export const BreakdownContent: React.FC<BreakdownContentProps> = ({
           className="rounded-full bg-blue hover:bg-blue/90 text-white font-semibold px-8 h-[50px] shadow-md"
           asChild
         >
-          <Link href="/contact-us">
-            Claim Your Web Package Today
+          <Link href={cta.href}>
+            {cta.label}
           </Link>
         </Button>
       </motion.div>

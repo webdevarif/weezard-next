@@ -10,6 +10,7 @@ import BlogMobileSlider from "./components/BlogMobileSlider";
 export interface BlogSectionProps {
   data?: {
     title?: string;
+    description?: string;
     items?: BlogItem[];
   };
 }
@@ -48,7 +49,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ data }) => {
     <section ref={sectionRef} className="py-14 md:py-24 lg:py-28 bg-white relative">
       <div className="container mx-auto px-4 max-w-[1320px]">
         {/* Section Header */}
-        <BlogHeader title={data?.title} />
+        <BlogHeader title={data?.title} description={data?.description} />
 
         {/* Desktop 3-Card Grid */}
         <div

@@ -17,6 +17,7 @@ export interface ServiceSectionsListProps {
   onExpandAll: () => void;
   onCollapseAll: () => void;
   onToggleSection: (sectionKey: string) => void;
+  onToggleVisibilitySection?: (sectionKey: string) => void;
   onResetSection: (sectionKey: string) => void;
   onChangeSection: (sectionKey: string, nextValue: unknown) => void;
   onOpenMediaPicker: (onPicked: MediaPickerCallback) => void;
@@ -31,10 +32,16 @@ export default function ServiceSectionsList({
   onExpandAll,
   onCollapseAll,
   onToggleSection,
+  onToggleVisibilitySection,
   onResetSection,
   onChangeSection,
   onOpenMediaPicker,
 }: ServiceSectionsListProps) {
+  const hiddenSet = new Set(
+    Array.isArray(sections.hiddenSections)
+      ? sections.hiddenSections.filter((item): item is string => typeof item === "string")
+      : []
+  );
   return (
     <section aria-label="Service content sections" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -71,6 +78,12 @@ export default function ServiceSectionsList({
           value={sections[section.key]}
           isExpanded={Boolean(expandedMap[section.key])}
           onToggleExpand={() => onToggleSection(section.key)}
+          isHidden={hiddenSet.has(section.key)}
+          onToggleVisibility={
+            onToggleVisibilitySection
+              ? () => onToggleVisibilitySection(section.key)
+              : undefined
+          }
           hasDefault={Object.hasOwn(defaultSections, section.key)}
           onResetToDefault={() => onResetSection(section.key)}
           onChange={(nextSectionVal) => onChangeSection(section.key, nextSectionVal)}

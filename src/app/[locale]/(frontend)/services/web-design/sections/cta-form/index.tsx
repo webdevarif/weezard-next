@@ -15,6 +15,7 @@ export interface CtaFormSectionProps {
   data?: {
     title?: string;
     subtitle?: string;
+    cta?: { label: string; href: string };
     image?: StaticImageData | string;
     imageAlt?: string;
   };
@@ -32,6 +33,7 @@ export const CtaFormSection: React.FC<CtaFormSectionProps> = ({ data }) => {
           <CtaContent
             title={data?.title}
             subtitle={data?.subtitle}
+            cta={data?.cta}
             image={data?.image}
             imageAlt={data?.imageAlt}
           />

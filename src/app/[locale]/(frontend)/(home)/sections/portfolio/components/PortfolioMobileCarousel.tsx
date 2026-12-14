@@ -55,7 +55,10 @@ function renderMobileCardContent(item: PortfolioItem) {
 
   const inner = (
     <>
-      <Badge className="absolute top-[16px] left-[18px] z-10 bg-black/68 backdrop-blur-[40px] rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]">
+      <Badge
+        variant="outline"
+        className="absolute top-[16px] left-[18px] z-10 bg-black/68 backdrop-blur-[40px] rounded-[6px] text-white uppercase text-[14px] border-none px-[6px] py-[4px]"
+      >
         {item.category}
       </Badge>
       {media}
@@ -118,7 +121,10 @@ export const PortfolioMobileCarousel: React.FC<PortfolioMobileCarouselProps> = (
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselDots className="mt-6 [&_.carousel-bullet]:bg-[#D9D9D9] [&_.carousel-bullet-active]:!bg-[#305CD8]" />
+        <CarouselDots
+          maxDots={7}
+          className="mt-6 [&_.carousel-bullet]:bg-[#D9D9D9] [&_.carousel-bullet-active]:!bg-[#305CD8]"
+        />
       </Carousel>
     </div>
   );

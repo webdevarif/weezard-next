@@ -129,7 +129,7 @@ export const pricingPlanInputSchema = z.object({
     .trim()
     .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter uppercase ISO code")
     .default("USD"),
-  billingLabel: z.string().trim().min(1).max(60),
+  billingLabel: z.string().trim().max(60).default(""),
   features: z
     .array(z.string().trim().min(1))
     .min(1, "At least one feature is required")

@@ -226,20 +226,32 @@ CarouselItem.displayName = "CarouselItem"
  */
 const CarouselDots = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+  React.HTMLAttributes<HTMLDivElement> & { maxDots?: number }
+>(({ className, maxDots, ...props }, ref) => {
   const { api, selectedIndex, scrollTo } = useCarousel()
 
   if (!api) return null
+
+  const snaps = api.scrollSnapList()
+  let start = 0
+  let end = snaps.length
+  if (maxDots && snaps.length > maxDots) {
+    const half = Math.floor(maxDots / 2)
+    start = Math.max(0, Math.min(selectedIndex - half, snaps.length - maxDots))
+    end = start + maxDots
+  }
+  const visibleIndices = snaps
+    .map((_, index) => index)
+    .slice(start, end)
 
   return (
     <div
       ref={ref}
       role="tablist"
-      className={cn("flex justify-center gap-2 py-4", className)}
+      className={cn("flex flex-wrap justify-center gap-2 py-4", className)}
       {...props}
     >
-      {api.scrollSnapList().map((_, index) => (
+      {visibleIndices.map((index) => (
         <Button
           key={index}
           variant={'default'}
@@ -248,7 +260,7 @@ const CarouselDots = React.forwardRef<
           aria-selected={index === selectedIndex}
           onClick={() => scrollTo(index)}
           className={cn(
-            "carousel-bullet p-0 shadow-none size-2.5 rounded-full border border-ring cursor-pointer transition-all duration-300",
+            "carousel-bullet shrink-0 p-0 shadow-none size-2.5 rounded-full border border-ring cursor-pointer transition-all duration-300",
             index === selectedIndex
               ? "bg-ring carousel-bullet-active"
               : "bg-transparent hover:bg-ring/20"

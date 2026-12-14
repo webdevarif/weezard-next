@@ -23,6 +23,8 @@ import StepProcessBottomCta from "./components/StepProcessBottomCta";
 export interface StepProcessSectionProps {
   data?: {
     title?: string;
+    description?: string;
+    cta?: { label: string; href: string };
     hoverBg?: StaticImageData | string;
     steps?: StepItemData[];
   };
@@ -65,7 +67,11 @@ export const StepProcessSection: React.FC<StepProcessSectionProps> = ({
     >
       <div className="max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
         {/* Section Header */}
-        <StepProcessHeader title={data?.title} />
+        <StepProcessHeader
+          title={data?.title}
+          description={data?.description}
+          cta={data?.cta}
+        />
 
         {/* 10-Step Process Slider with Timeline & Progress Track */}
         <div ref={sliderWrapRef}>
@@ -73,7 +79,7 @@ export const StepProcessSection: React.FC<StepProcessSectionProps> = ({
         </div>
 
         {/* Mobile-only full-width bottom CTA */}
-        <StepProcessBottomCta />
+        <StepProcessBottomCta cta={data?.cta} />
       </div>
     </section>
   );

@@ -49,6 +49,7 @@ export const WEB_DEVELOPMENT_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
         {
           key: "items",
           label: "Feature Cards",

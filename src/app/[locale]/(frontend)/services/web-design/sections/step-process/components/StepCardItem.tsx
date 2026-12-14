@@ -47,8 +47,14 @@ export const StepCardItem: React.FC<StepCardItemProps> = ({
             className="object-cover object-center"
           />
         )}
-        {/* Subtle white veil to keep text high-contrast & legible */}
-        <div className="absolute inset-0 bg-white/10" />
+        {/* Smooth bottom-to-white gradient fade matching Figma node 65217-6412 */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.42) 55%, rgba(255,255,255,0.96) 100%)",
+          }}
+        />
       </div>
 
       {/* Card Text Content */}
@@ -61,8 +67,19 @@ export const StepCardItem: React.FC<StepCardItemProps> = ({
         </p>
       </div>
 
-      {/* Hover border glow outline */}
-      <div className="absolute inset-0 rounded-[14px] border-2 border-transparent group-hover:border-[#8B5CF6]/40 pointer-events-none transition-colors duration-300" />
+      {/* Hover gradient border accent (purple top-right fading to soft slate bottom-left) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 rounded-[14px] p-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(225deg, rgba(144,61,209,0.75) 0%, rgba(139,92,246,0.28) 42%, rgba(226,232,240,0.4) 100%)",
+          WebkitMask:
+            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          WebkitMaskComposite: "xor",
+          maskComposite: "exclude",
+        }}
+      />
     </div>
   );
 };

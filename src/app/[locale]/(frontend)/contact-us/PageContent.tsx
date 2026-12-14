@@ -27,6 +27,7 @@ import {
   adaptFaqData,
   adaptPromoBanner,
 } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 
 export interface ContactPageContentProps {
   sections?: Record<string, unknown>;
@@ -99,45 +100,59 @@ export function PageContent({ sections }: ContactPageContentProps) {
 
   return (
     <>
-      <HeroSection
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        description={cms?.hero.description}
-      />
-      <ContactFormSection
-        title={cms?.contactForm.title}
-        subtitle={cms?.contactForm.subtitle}
-        bannerImage={cms?.contactForm.bannerImage}
-        email={cms?.contactForm.email}
-        phone={cms?.contactForm.phone}
-        address={cms?.contactForm.address}
-      />
-      <WhyChooseUsSection
-        title={cms?.whyChooseUs.title}
-        bannerImage={cms?.whyChooseUs.bannerImage}
-        items={cms?.whyChooseUs.items}
-      />
-      <GlobalReachSection
-        title={cms?.globalReach.title}
-        description={cms?.globalReach.description}
-        mapImage={cms?.globalReach.mapImage}
-        locations={cms?.globalReach.locations}
-      />
-      <TeamConnectSection
-        title={cms?.teamConnect.title}
-        description={cms?.teamConnect.description}
-        bannerImage={cms?.teamConnect.bannerImage}
-        cta={cms?.teamConnect.cta}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <HeroSection
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          description={cms?.hero.description}
+        />
+      )}
+      {!isSectionHidden(sections, "contactForm") && (
+        <ContactFormSection
+          title={cms?.contactForm.title}
+          subtitle={cms?.contactForm.subtitle}
+          bannerImage={cms?.contactForm.bannerImage}
+          email={cms?.contactForm.email}
+          phone={cms?.contactForm.phone}
+          address={cms?.contactForm.address}
+        />
+      )}
+      {!isSectionHidden(sections, "whyChooseUs") && (
+        <WhyChooseUsSection
+          title={cms?.whyChooseUs.title}
+          bannerImage={cms?.whyChooseUs.bannerImage}
+          items={cms?.whyChooseUs.items}
+        />
+      )}
+      {!isSectionHidden(sections, "globalReach") && (
+        <GlobalReachSection
+          title={cms?.globalReach.title}
+          description={cms?.globalReach.description}
+          mapImage={cms?.globalReach.mapImage}
+          locations={cms?.globalReach.locations}
+        />
+      )}
+      {!isSectionHidden(sections, "teamConnect") && (
+        <TeamConnectSection
+          title={cms?.teamConnect.title}
+          description={cms?.teamConnect.description}
+          bannerImage={cms?.teamConnect.bannerImage}
+          cta={cms?.teamConnect.cta}
+        />
+      )}
 
       {/* CTA Banner Section (Figma 65065:12354) */}
-      <section className="pt-[10px] pb-[20px] lg:pt-[20px] lg:pb-[30px]">
-        <div className="container">
-          <PromoBanner {...promoProps} />
-        </div>
-      </section>
+      {!isSectionHidden(sections, "promoBanner") && (
+        <section className="pt-[10px] pb-[20px] lg:pt-[20px] lg:pb-[30px]">
+          <div className="container">
+            <PromoBanner {...promoProps} />
+          </div>
+        </section>
+      )}
 
-      <Faq data={faqData} className="!pb-0 lg:!pb-[100px]" />
+      {!isSectionHidden(sections, "faqs") && (
+        <Faq data={faqData} className="!pb-0 lg:!pb-[100px]" />
+      )}
     </>
   );
 }

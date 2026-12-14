@@ -12,9 +12,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { GoArrowUpRight } from "react-icons/go";
-import { Link } from "@/lib/i18n/routing";
-import { Button } from "@/app/[locale]/components/ui/button";
 import { DotGridBackground } from "./components/DotGridBackground";
 import { PortfolioHeader } from "./components/PortfolioHeader";
 import { PortfolioCategoryFilter } from "./components/PortfolioCategoryFilter";
@@ -103,7 +100,6 @@ const PORTFOLIO_ITEMS: PortfolioItem[] = [
 export interface HomePortfolioProps {
   title?: string;
   subtitle?: string;
-  cta?: { label: string; href: string };
   banners?: { src: string; alt?: string }[];
   portfolioItems?: SeedPortfolioItem[];
 }
@@ -111,7 +107,6 @@ export interface HomePortfolioProps {
 const Portfolio: React.FC<HomePortfolioProps> = ({
   title,
   subtitle,
-  cta,
   banners,
   portfolioItems,
 }) => {
@@ -157,7 +152,7 @@ const Portfolio: React.FC<HomePortfolioProps> = ({
   }, [activeCategory, resolvedItems]);
 
   return (
-    <section className="relative w-full py-20 lg:py-28 overflow-hidden bg-white">
+    <section className="relative w-full py-[48px] sm:py-20 lg:py-28 overflow-hidden bg-white">
       {/* 
         ========================================================================
         Full Section Background Overlay (Dot Grid + Ambient Glow)
@@ -177,23 +172,6 @@ const Portfolio: React.FC<HomePortfolioProps> = ({
               activeCategory={activeCategory}
               onSelectCategory={setActiveCategory}
             />
-            {cta?.label && cta?.href && (
-              <div className="mt-[24px] lg:mt-[32px]">
-                <Button
-                  variant="outline"
-                  className="rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]"
-                  asChild
-                >
-                  <Link
-                    href={cta.href}
-                    className="inline-flex items-center gap-[8px]"
-                  >
-                    <span>{cta.label}</span>
-                    <GoArrowUpRight className="!h-[18px] !w-[18px]" />
-                  </Link>
-                </Button>
-              </div>
-            )}
           </div>
 
           {/* Right Column: Dynamic Project Showcase (Vertical Ticker on Desktop, Carousel on Mobile) */}

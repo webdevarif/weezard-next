@@ -18,6 +18,7 @@ import ctaConsultationImg from "../assets/cta_consultation.webp";
 export interface CtaContentProps {
   title?: string;
   subtitle?: string;
+  cta?: { label: string; href: string };
   image?: StaticImageData | string;
   imageAlt?: string;
 }
@@ -25,6 +26,7 @@ export interface CtaContentProps {
 export const CtaContent: React.FC<CtaContentProps> = ({
   title = "Ready to Build a Website That Performs?",
   subtitle = "Let’s create something that not only looks great but drives real business results. Whether you’re just starting out or looking to improve your current website, we’re here to help.",
+  cta = { label: "Book Your Free Consultation", href: "/contact-us" },
   image = ctaConsultationImg,
   imageAlt = "Weezard Web Design and Strategy Team collaborating on digital products",
 }) => {
@@ -109,10 +111,10 @@ export const CtaContent: React.FC<CtaContentProps> = ({
         {/* Mobile full-width CTA button placed below description (Figma 64749:2650) */}
         <div className="block lg:hidden">
           <Link
-            href="/contact-us"
+            href={cta.href}
             className="w-full h-[48px] px-[24px] rounded-full bg-[#305CD8] hover:bg-[#254cb8] text-white font-dm-sans font-semibold text-[16px] leading-[20px] inline-flex items-center justify-center gap-[5px] transition-colors duration-300"
           >
-            <span>Book Your Free Consultation</span>
+            <span>{cta.label}</span>
             <ArrowUpRight className="w-[18px] h-[18px] stroke-[2]" />
           </Link>
         </div>
@@ -147,10 +149,10 @@ export const CtaContent: React.FC<CtaContentProps> = ({
         <div className="hidden lg:block absolute top-6 left-6 z-10">
           <Link
             ref={ctaBtnRef}
-            href="/contact-us"
+            href={cta.href}
             className="inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-[#305CD8] hover:bg-[#254cb8] text-white font-dm-sans font-semibold text-[14px] sm:text-[15px] shadow-[0_9px_45px_rgba(0,100,210,0.37)] transition-all duration-300 hover:shadow-[0_12px_50px_rgba(0,100,210,0.55)] active:scale-95"
           >
-            <span>Book Your Free Consultation</span>
+            <span>{cta.label}</span>
             <ArrowUpRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[2.2]" />
           </Link>
         </div>

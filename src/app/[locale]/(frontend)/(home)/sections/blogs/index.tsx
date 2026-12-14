@@ -11,17 +11,14 @@ import BlogBanner1 from './assets/blog-banner-1.png';
 import BlogBanner2 from './assets/blog-banner-2.png';
 import BlogBanner3 from './assets/blog-banner-3.png';
 import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/app/[locale]/components/ui/carousel";
-import { Button } from '@/app/[locale]/components/ui/button';
 import { ExpandableParagraph } from '@/app/[locale]/components/ui/expandable-paragraph';
 import SafeMediaImage from '@/components/media/SafeMediaImage';
 import type { PublicBlogPostResult } from '@/lib/cms/public-readers';
 import { SEED_BLOG_POSTS } from '@/lib/seed-data/blog';
-import { GoArrowUpRight } from 'react-icons/go';
 
 export interface HomeBlogSectionProps {
   title?: string;
   subtitle?: string;
-  cta?: { label: string; href: string };
   teaserSlugs?: string[];
   posts?: PublicBlogPostResult[];
 }
@@ -42,7 +39,6 @@ function formatUtcTeaserDate(isoDate: string): string {
 const BlogSection: React.FC<HomeBlogSectionProps> = ({
   title = "Dive into Our Resources for Greater Insights",
   subtitle = "At Weezard, we believe in empowering our partners with the tools and insights they need to succeed. We offer a range of tools, including expert blog posts and downloadable guides, to help you navigate the world of design, development, and digital marketing. Unlock your next big idea with the magic of Weezard.",
-  cta,
   teaserSlugs,
   posts,
 }) => {
@@ -170,12 +166,12 @@ const BlogSection: React.FC<HomeBlogSectionProps> = ({
                 <div className="grid grid-cols-1 gap-[20px] lg:grid-cols-[6fr_5fr] text-start">
                     <div className="grid_item space-y-[10px]">
                         <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>Blog</span>
-                        <h3 ref={headingRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
+                        <h3 ref={headingRef} className="text-[26px] sm:text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
                     </div>
                     <div ref={descRef} className="grid_item">
                         <ExpandableParagraph 
                             text={subtitle}
-                            className="text-heading-2 font-normal"
+                            className="text-[18px] leading-[27px] font-normal text-[#495162]"
                             variant="blue"
                             align="left"
                         />
@@ -207,21 +203,6 @@ const BlogSection: React.FC<HomeBlogSectionProps> = ({
                         <BlogCard key={index} card={card} />
                     ))}
                 </div>
-
-                {cta?.label && cta?.href && (
-                    <div className="flex justify-center pt-[10px]">
-                        <Button
-                            variant={'outline'}
-                            className='rounded-full h-[44px] lg:h-[52px] bg-transparent hover:bg-navy hover:text-navy-foreground border-solid border-[#B4ABEE] text-navy font-dm-sans font-semibold text-[16px] px-[25px]'
-                            asChild
-                        >
-                            <Link href={cta.href} className="inline-flex items-center gap-[8px]">
-                                <span>{cta.label}</span>
-                                <GoArrowUpRight className="!h-[18px] !w-[18px]" />
-                            </Link>
-                        </Button>
-                    </div>
-                )}
             </div>
         </motion.section>
     )

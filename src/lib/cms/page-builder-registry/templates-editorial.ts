@@ -162,7 +162,10 @@ export const SERVICES_TEMPLATE_REGISTRY: PageTemplateRegistryEntry = {
       label: "Why Choose Us",
       kind: "object",
       fields: [
+        { key: "badge", label: "Badge", kind: "text" },
         { key: "title", label: "Title", kind: "text", required: true },
+        { key: "description", label: "Description", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         { key: "bannerImage", label: "Banner Image", kind: "imageRef" },
         {
           key: "items",

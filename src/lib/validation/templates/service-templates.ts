@@ -39,24 +39,32 @@ export const webDesignSectionsSchema = z.object({
   hero: z.object({
     badge: z.string().optional(),
     title: z.string().min(1),
+    highlightedTitle: z.string().optional(),
     subtitle: z.string().min(1),
     cta: ctaLinkSchema,
     heroImage: imageRefSchema.optional(),
+    secondaryImage: imageRefSchema.optional(),
     arcImage: imageRefSchema.optional(),
+    floatingPills: z.array(z.string().min(1)).optional(),
     badges: z.array(imageRefSchema).default([]),
   }),
   whyChooseUs: z.object({
     title: z.string().min(1),
+    description: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     bannerImage: imageRefSchema.optional(),
     items: z.array(featureCardSchema).min(1),
   }),
   stepProcess: z.object({
     title: z.string().min(1),
+    description: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     hoverBg: safeAssetUrlSchema.optional(),
     steps: z.array(processStepSchema).min(1),
   }),
   recentProjects: z.object({
     title: z.string().min(1),
+    description: z.string().optional(),
     projects: z
       .array(
         z.object({
@@ -69,7 +77,10 @@ export const webDesignSectionsSchema = z.object({
       .min(1),
   }),
   packageBreakdown: z.object({
+    badge: z.string().optional(),
     title: z.string().min(1),
+    description: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     items: z.array(featureCardSchema).min(1),
   }),
   pricing: z.object({
@@ -79,20 +90,25 @@ export const webDesignSectionsSchema = z.object({
   }),
   comparisonTable: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
     logo: safeAssetUrlSchema.optional(),
     rows: z.array(comparisonRowSchema).min(1),
   }),
   caseStudy: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     items: z.array(serviceCaseStudyItemSchema).min(1),
   }),
   testimonials: z.object({
     title: z.string().min(1),
+    cta: ctaLinkSchema.optional(),
     ratingImage: safeAssetUrlSchema.optional(),
     items: z.array(serviceTestimonialItemSchema).min(1),
   }),
   blogs: z.object({
     title: z.string().min(1),
+    description: z.string().optional(),
     items: z
       .array(
         z.object({
@@ -107,6 +123,7 @@ export const webDesignSectionsSchema = z.object({
   ctaForm: z.object({
     title: z.string().min(1),
     subtitle: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     image: imageRefSchema.optional(),
   }),
   faqs: z.object({
@@ -130,6 +147,7 @@ export const webDevelopmentSectionsSchema = z.object({
   }),
   features: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
     items: z.array(featureCardSchema).min(1),
   }),
   stepProcess: z.object({
@@ -171,14 +189,20 @@ export const digitalMarketingSectionsSchema = z.object({
   }),
   features: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     items: z.array(featureCardSchema).min(1),
   }),
   stepProcess: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     steps: z.array(processStepSchema).min(1),
   }),
   strategySteps: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     steps: z.array(processStepSchema).min(1),
   }),
   pricing: z.object({
@@ -192,6 +216,8 @@ export const digitalMarketingSectionsSchema = z.object({
   }),
   caseStudies: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
+    cta: ctaLinkSchema.optional(),
     tabs: z
       .array(
         z.object({
@@ -203,6 +229,7 @@ export const digitalMarketingSectionsSchema = z.object({
   }),
   testimonials: z.object({
     title: z.string().min(1),
+    subtitle: z.string().optional(),
     items: z.array(serviceTestimonialItemSchema).min(1),
   }),
   blogs: z.object({

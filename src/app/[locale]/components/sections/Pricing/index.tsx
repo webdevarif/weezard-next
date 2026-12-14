@@ -66,20 +66,21 @@ const Pricing = ({
             <div className="grid md:grid-cols-[5fr_6fr] gap-[16px] md:gap-[40px] lg:gap-[60px]">
                 <div>
                     {data?.header.caption && (
-                      <span className='hidden lg:inline-block lg:font-semibold text-body-small !leading-[1.7] mb-[10px] px-[14px] py-[5px] bg-white/10 rounded-full uppercase'>
+                      <span className='inline-block font-semibold text-body-small !leading-[1.7] mb-[10px] px-[14px] py-[5px] bg-white/10 rounded-full uppercase'>
                         {data?.header.caption}
                       </span>
                     )}
                     {data.header.title && (
-                      <h2 ref={headerTitleRef} className='font-dm-sans text-subtitle-2 sm:text-title-2 font-bold'>
+                      <h2 ref={headerTitleRef} className='font-dm-sans text-[26px] leading-[1.25] sm:text-subtitle-2 md:text-title-2 font-bold'>
                         {data.header.title}
                       </h2>
                     )}
                 </div>
                 {data.header.content && (
-                    <div ref={headerDescRef} className='text-heading-2'>
+                    <div ref={headerDescRef}>
                         <ExpandableParagraph 
                             text={data.header.content}
+                            className="text-[14px] leading-[21px] lg:text-heading-2"
                             variant="yellow"
                             align="left"
                         />

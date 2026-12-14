@@ -16,10 +16,12 @@ import { gsap, animateTextReveal, animateMagnetic } from "@/lib/animations/gsap"
 
 export interface TestimonialsHeaderProps {
   title?: string;
+  cta?: { label: string; href: string };
 }
 
 export const TestimonialsHeader: React.FC<TestimonialsHeaderProps> = ({
   title,
+  cta = { label: "See More Reviews", href: "/reviews" },
 }) => {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -69,11 +71,11 @@ export const TestimonialsHeader: React.FC<TestimonialsHeaderProps> = ({
       <div className="hidden lg:block flex-shrink-0">
         <Link
           ref={ctaRef}
-          href="/reviews"
+          href={cta.href}
           className="inline-flex items-center justify-center gap-2.5 h-[56px] px-8 rounded-full text-[#092856] font-dm-sans font-bold text-[16px] transition-all duration-300 hover:bg-[#092856] hover:text-white group flex-shrink-0"
           style={{ border: "1.5px solid #092856" }}
         >
-          <span>See More Reviews</span>
+          <span>{cta.label}</span>
           <ExternalArrowIcon className="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>

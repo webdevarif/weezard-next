@@ -339,35 +339,21 @@ describe("Core marketing routes & CMS wiring (Spec 0005 AC-7)", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders optional CMS cta links in home Portfolio and BlogSection", () => {
-    const { rerender } = render(
-      <HomePortfolio
-        title="Selected Work"
-        cta={{ label: "View All Work", href: "/portfolio" }}
-      />
-    );
+  it("renders home Portfolio and BlogSection headings without extra section CTA buttons", () => {
+    render(<HomePortfolio title="Selected Work" />);
     expect(
-      screen.getByRole("link", { name: /view all work/i })
-    ).toHaveAttribute("href", "/portfolio");
-
-    rerender(<HomePortfolio title="Selected Work" />);
+      screen.getByRole("heading", { name: /selected work/i })
+    ).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: /view all work/i })
+      screen.queryByRole("link", { name: /explore all projects/i })
     ).not.toBeInTheDocument();
 
-    const { rerender: rerenderBlogs } = render(
-      <HomeBlogSection
-        title="Our Resources"
-        cta={{ label: "Read All Articles", href: "/blog" }}
-      />
-    );
+    render(<HomeBlogSection title="Our Resources" />);
     expect(
-      screen.getByRole("link", { name: /read all articles/i })
-    ).toHaveAttribute("href", "/blog");
-
-    rerenderBlogs(<HomeBlogSection title="Our Resources" />);
+      screen.getByRole("heading", { name: /our resources/i })
+    ).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: /read all articles/i })
+      screen.queryByRole("link", { name: /view all articles/i })
     ).not.toBeInTheDocument();
   });
 

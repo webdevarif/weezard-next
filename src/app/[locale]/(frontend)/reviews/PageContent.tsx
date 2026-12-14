@@ -18,6 +18,7 @@ import ReviewsHeroSection from "./sections/hero";
 import ReviewsCounterSection from "./sections/counter";
 import ReviewsTestimonialsSection from "./sections/testimonials";
 import { adaptFaqData, adaptReviewsSections } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 import type { SeedTestimonial } from "@/lib/seed-data";
 
 export interface ReviewsPageContentProps {
@@ -78,23 +79,29 @@ export function PageContent({ sections, testimonials }: ReviewsPageContentProps)
   return (
     <main className="bg-white">
       {/* 1. Hero Banner */}
-      <ReviewsHeroSection
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        subtitle={cms?.hero.subtitle}
-        heroClientImage={cms?.hero.heroClientImage}
-        avatars={cms?.hero.avatars}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <ReviewsHeroSection
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          subtitle={cms?.hero.subtitle}
+          heroClientImage={cms?.hero.heroClientImage}
+          avatars={cms?.hero.avatars}
+        />
+      )}
 
       {/* 2. Key Results Counter */}
-      <ReviewsCounterSection metrics={cms?.counter.metrics} />
+      {!isSectionHidden(sections, "counter") && (
+        <ReviewsCounterSection metrics={cms?.counter.metrics} />
+      )}
 
       {/* 3. Filterable & Paginated Client Testimonials */}
-      <ReviewsTestimonialsSection
-        title={cms?.testimonialsHeader.title}
-        categories={cms?.testimonialsHeader.categories}
-        testimonials={testimonials}
-      />
+      {!isSectionHidden(sections, "testimonialsHeader") && (
+        <ReviewsTestimonialsSection
+          title={cms?.testimonialsHeader.title}
+          categories={cms?.testimonialsHeader.categories}
+          testimonials={testimonials}
+        />
+      )}
 
       {/* 4. Shared Promo Banner CTA (27px below Testimonials on Desktop per Figma) */}
       <section className="pt-0 -mt-[16px] lg:-mt-[90px] relative z-10">
@@ -113,7 +120,9 @@ export function PageContent({ sections, testimonials }: ReviewsPageContentProps)
       </section>
 
       {/* 5. Shared FAQ Section */}
-      <Faq data={faqData} />
+      {!isSectionHidden(sections, "faqs") && (
+        <Faq data={faqData} />
+      )}
     </main>
   );
 }

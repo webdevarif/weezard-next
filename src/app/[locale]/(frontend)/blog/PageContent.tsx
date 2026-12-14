@@ -6,6 +6,7 @@ import BlogFeedSection from "./sections/blog-feed";
 import Faq from "@/app/[locale]/components/sections/Faq";
 import { FaqDataProps } from "@/app/[locale]/components/sections/Faq/types";
 import { adaptBlogSections, adaptFaqData } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 import type { PublicBlogPostResult } from "@/lib/cms/public-readers";
 import { DEFAULT_BLOG_CATEGORIES } from "./sections/hero/components/CategoryFilters";
 
@@ -118,16 +119,18 @@ export function BlogPageContent({ sections, blogPosts }: BlogPageContentProps) {
   return (
     <main className="flex flex-col w-full">
       {/* 1. Hero Section with Search & Category Pills */}
-      <BlogHeroSection
-        activeCategory={activeCategory}
-        onSelectCategory={handleSelectCategory}
-        onSearch={handleSearch}
-        categories={categories}
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        subtitle={cms?.hero.subtitle}
-        backgroundImage={cms?.hero.backgroundImage}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <BlogHeroSection
+          activeCategory={activeCategory}
+          onSelectCategory={handleSelectCategory}
+          onSearch={handleSearch}
+          categories={categories}
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          subtitle={cms?.hero.subtitle}
+          backgroundImage={cms?.hero.backgroundImage}
+        />
+      )}
 
       {/* 2. Blog Cards Feed Section with Dynamic Pagination */}
       <BlogFeedSection
@@ -139,7 +142,9 @@ export function BlogPageContent({ sections, blogPosts }: BlogPageContentProps) {
       />
 
       {/* 3. FAQs — About Weezard Section */}
-      <Faq data={faqData} className="pb-0 lg:pb-[100px]" />
+      {!isSectionHidden(sections, "faqs") && (
+        <Faq data={faqData} className="pb-0 lg:pb-[100px]" />
+      )}
     </main>
   );
 }

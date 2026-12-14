@@ -52,7 +52,7 @@ export default function PortfolioEditorHeader({
 
   return (
     <>
-      <div className="flex flex-col gap-4 rounded-xl border border-solid border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+      <div className="sticky top-[4.75rem] z-20 flex flex-col gap-4 rounded-xl border border-solid border-slate-200 bg-white/95 p-5 shadow-md backdrop-blur-sm lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
           <Link
             href="/admin/portfolio"

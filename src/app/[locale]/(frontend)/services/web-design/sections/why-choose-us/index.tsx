@@ -18,6 +18,8 @@ import FeatureCardsList from "./components/FeatureCardsList";
 export interface WhyChooseUsSectionProps {
   bannerImage?: StaticImageData | string;
   title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
   items?: Array<{
     title: string;
     description: string;
@@ -28,6 +30,8 @@ export interface WhyChooseUsSectionProps {
 export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
   bannerImage,
   title,
+  description,
+  cta,
   items,
 }) => {
   return (
@@ -42,12 +46,12 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-[50px] items-center">
           {/* Left Column (Desktop) / Bottom (Mobile): Photo Banner (6 cols) */}
           <div className="order-2 lg:order-1 lg:col-span-6 flex justify-center">
-            <WhyChooseUsBanner bannerImage={bannerImage} />
+            <WhyChooseUsBanner bannerImage={bannerImage} cta={cta} />
           </div>
 
           {/* Right Column (Desktop) / Top (Mobile): Title, Narrative & 4 Colored Cards (6 cols) */}
           <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col justify-center">
-            <WhyChooseUsHeader title={title} />
+            <WhyChooseUsHeader title={title} description={description} />
             <FeatureCardsList items={items} />
           </div>
         </div>

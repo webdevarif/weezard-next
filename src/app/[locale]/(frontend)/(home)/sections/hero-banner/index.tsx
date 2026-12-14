@@ -122,7 +122,7 @@ const HeroBanner: React.FC<HeroBannerProps> = ({
   }, []);
 
   return (
-    <motion.section ref={sectionRef} className='py-[60px] lg:py-[100px] overflow-hidden relative z-0 bg-[#f5f7fa]'
+    <motion.section ref={sectionRef} className='py-[40px] sm:py-[60px] lg:py-[100px] overflow-hidden relative z-0 bg-[#f5f7fa]'
         variants={staggerContainer}
         initial="hidden"
         animate="visible">            
@@ -138,15 +138,15 @@ const HeroBanner: React.FC<HeroBannerProps> = ({
         </div>
         <div className="container">
             <div className="grid lg:grid-cols-[6fr_7fr] gap-x-[20px] items-center">
-                <div className="grid__item">
-                    <motion.div variants={fadeInUp} className='flex justify-center md:justify-start gap-[8px] md:gap-[10px] mb-[8px] md:mb-[15px] items-center font-manrope font-medium text-[14px] leading-[20px] text-[#495162]'>
+                <div className="grid__item min-w-0">
+                    <motion.div variants={fadeInUp} className='flex flex-wrap justify-center md:justify-start gap-[8px] md:gap-[10px] mb-[8px] md:mb-[15px] items-center font-manrope font-medium text-[14px] leading-[20px] text-[#495162] text-center md:text-left'>
                         <Image src={Stars} className='max-w-full' alt='Stars' />
                         <span>{badge}</span>
                     </motion.div>
-                    <h1 ref={headlineRef} className="text-[48px] leading-[54px] lg:text-[72px] lg:leading-[1.2] mb-[6px] sm:mb-[24px] text-[#092856] font-bold font-dm-sans tracking-[-0.01em] lg:-tracking-[0.03em] text-center md:text-left">
+                    <h1 ref={headlineRef} className="text-[36px] leading-[42px] sm:text-[48px] sm:leading-[54px] lg:text-[72px] lg:leading-[1.2] mb-[6px] sm:mb-[24px] text-[#092856] font-bold font-dm-sans tracking-[-0.01em] lg:-tracking-[0.03em] text-center md:text-left">
                         {renderHighlightedHeadline(headline, highlightedWord)}
                     </h1>
-                    <div ref={descRef} className="font-manrope text-[16px] leading-[27px] sm:text-heading-2 font-normal text-[#495162] mb-[24px] sm:mb-[36px] text-center md:text-left">
+                    <div ref={descRef} className="font-manrope text-[14px] leading-[22px] sm:text-[16px] sm:leading-[27px] font-normal text-[#495162] mb-[24px] sm:mb-[36px] text-center md:text-left">
                         <p>{subheadline}</p>
                     </div>
                     <HeroActionButtons
@@ -256,7 +256,7 @@ const HeroBanner: React.FC<HeroBannerProps> = ({
                                 ? `${floatingMetrics[1].value}${floatingMetrics[1].suffix ?? ""}`
                                 : "95%"}
                             </div>
-                            <div>{floatingMetrics?.[1]?.label || "Client Satisfaction"}</div>
+                            <div>{floatingMetrics?.[1]?.label || "Client satisfaction"}</div>
                         </motion.div>
 
                         {/* Years of Experience */}

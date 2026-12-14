@@ -151,9 +151,9 @@ describe("Spec 0002 static seed data & asset integrity (AC-1, AC-4)", () => {
       tiers: Array<{ priceDisplay: string }>;
     };
     expect(dmPricing.tiers.map((t) => t.priceDisplay)).toEqual([
-      "$199",
-      "$499+",
-      "$899+",
+      "$99",
+      "$150+",
+      "$300+",
     ]);
   });
 
@@ -168,7 +168,7 @@ describe("Spec 0002 static seed data & asset integrity (AC-1, AC-4)", () => {
       9900, 15000, 30000,
     ]);
     expect(SEED_PRICING_PLANS.map((p) => p.isStartingPrice)).toEqual([
-      false,
+      true,
       true,
       true,
     ]);

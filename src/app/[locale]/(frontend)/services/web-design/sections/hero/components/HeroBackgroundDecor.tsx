@@ -25,10 +25,10 @@ export const HeroBackgroundDecor: React.FC<HeroBackgroundDecorProps> = ({
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
       {/* Top-left soft ambient light glow (from Figma SVG paint1_linear) */}
-      <div className="absolute -top-[15%] left-[5%] w-[680px] h-[680px] rounded-full bg-gradient-to-br from-[#78BDF6]/25 via-[#9578FE]/12 to-transparent blur-[100px]" />
+      <div className="absolute -top-[18%] -left-[6%] w-[720px] h-[720px] rounded-full bg-gradient-to-br from-[#9ECBFF]/30 via-[#B7A6FF]/15 to-transparent blur-[110px]" />
 
-      {/* Top-right soft ambient light glow (from Figma SVG paint2_linear) */}
-      <div className="absolute top-[5%] right-[5%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,_rgba(0,104,255,0.12)_0%,_rgba(120,189,246,0.06)_50%,_transparent_70%)] blur-[90px]" />
+      {/* Top-right soft ambient lavender-blue glow behind pills & showcase card */}
+      <div className="absolute -top-[10%] -right-[4%] w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle,_rgba(134,158,255,0.26)_0%,_rgba(167,139,250,0.14)_45%,_transparent_72%)] blur-[100px]" />
 
       {/* Decorative Curved Arc from Figma - positioned at right bottom behind right section on desktop only */}
       <div className="hidden lg:block absolute right-0 bottom-0 w-[60vw] min-w-[700px] max-w-[1021px] aspect-[1021/468] opacity-90 pointer-events-none select-none">

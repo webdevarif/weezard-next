@@ -27,6 +27,7 @@ import {
   adaptFaqData,
   adaptPromoBanner,
 } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 
 export interface AboutPageContentProps {
   sections?: Record<string, unknown>;
@@ -92,30 +93,40 @@ export function PageContent({ sections }: AboutPageContentProps) {
 
   return (
     <>
-      <AboutHero
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        description={cms?.hero.description}
-        ctaLabel={cms?.hero.cta?.label}
-        ctaHref={cms?.hero.cta?.href}
-        imageSrc={cms?.hero.images?.[0]?.src}
-        imageAlt={cms?.hero.images?.[0]?.alt}
-      />
-      <AboutCounter metrics={cms?.counter.metrics} />
-      <MissionVisionSection
-        mission={cms?.missionVision.mission}
-        vision={cms?.missionVision.vision}
-      />
-      <WhyChooseUsSection
-        title={cms?.whyChooseUs.title}
-        description={cms?.whyChooseUs.subtitle}
-        features={cms?.whyChooseUs.items}
-      />
-      <OurApproachSection
-        title={cms?.ourApproach.title}
-        description={cms?.ourApproach.subtitle}
-        steps={cms?.ourApproach.steps}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <AboutHero
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          description={cms?.hero.description}
+          ctaLabel={cms?.hero.cta?.label}
+          ctaHref={cms?.hero.cta?.href}
+          imageSrc={cms?.hero.images?.[0]?.src}
+          imageAlt={cms?.hero.images?.[0]?.alt}
+        />
+      )}
+      {!isSectionHidden(sections, "counter") && (
+        <AboutCounter metrics={cms?.counter.metrics} />
+      )}
+      {!isSectionHidden(sections, "missionVision") && (
+        <MissionVisionSection
+          mission={cms?.missionVision.mission}
+          vision={cms?.missionVision.vision}
+        />
+      )}
+      {!isSectionHidden(sections, "whyChooseUs") && (
+        <WhyChooseUsSection
+          title={cms?.whyChooseUs.title}
+          description={cms?.whyChooseUs.subtitle}
+          features={cms?.whyChooseUs.items}
+        />
+      )}
+      {!isSectionHidden(sections, "ourApproach") && (
+        <OurApproachSection
+          title={cms?.ourApproach.title}
+          description={cms?.ourApproach.subtitle}
+          steps={cms?.ourApproach.steps}
+        />
+      )}
 
       {/* Lower Ambient Glows + CTA & FAQ (Figma 65002:10100) */}
       <div className="relative overflow-x-clip">
@@ -126,14 +137,18 @@ export function PageContent({ sections }: AboutPageContentProps) {
         </div>
 
         {/* CTA Banner matching Figma 64998:9596 */}
-        <section className="pt-[60px] lg:pt-[120px]">
-          <div className="container">
-            <PromoBanner {...promoProps} />
-          </div>
-        </section>
+        {!isSectionHidden(sections, "promoBanner") && (
+          <section className="pt-[60px] lg:pt-[120px]">
+            <div className="container">
+              <PromoBanner {...promoProps} />
+            </div>
+          </section>
+        )}
 
         {/* FAQ Section matching Figma 64984:8307 */}
-        <Faq data={faqData} className="pb-0 lg:pb-[100px]" />
+        {!isSectionHidden(sections, "faqs") && (
+          <Faq data={faqData} className="pb-0 lg:pb-[100px]" />
+        )}
       </div>
     </>
   );

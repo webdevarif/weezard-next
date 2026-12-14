@@ -55,7 +55,55 @@ export const templateSectionSchemas: Record<string, z.ZodTypeAny> = {
 };
 
 /**
+ * Re-attaches a sanitized `hiddenSections: string[]` array to a parsed sections object
+ * when present in the raw input, so Zod's object stripping does not drop visibility state.
+ */
+export function preserveHiddenSections(
+  rawSections: unknown,
+  parsedSections: Record<string, unknown>
+): Record<string, unknown> {
+  if (
+    !rawSections ||
+    typeof rawSections !== "object" ||
+    Array.isArray(rawSections) ||
+    !("hiddenSections" in rawSections)
+  ) {
+    return parsedSections;
+  }
+
+  const rawHidden = (rawSections as Record<string, unknown>).hiddenSections;
+  if (!Array.isArray(rawHidden)) return parsedSections;
+
+  const cleaned = Array.from(
+    new Set(
+      rawHidden.filter(
+        (item): item is string => typeof item === "string" && item.length > 0
+      )
+    )
+  );
+  if (cleaned.length === 0) return parsedSections;
+
+  return {
+    ...parsedSections,
+    hiddenSections: cleaned,
+  };
+}
+
+/**
+ * Checks whether a section key is marked hidden in a `sections` JSON payload.
+ */
+export function isSectionHidden(
+  sections: Record<string, unknown> | undefined | null,
+  sectionKey: string
+): boolean {
+  if (!sections || typeof sections !== "object") return false;
+  const hidden = sections.hiddenSections;
+  return Array.isArray(hidden) && hidden.includes(sectionKey);
+}
+
+/**
  * Validates JSON section payloads against the registered Zod schema for a template key.
+ * Preserves an optional `hiddenSections: string[]` list used by the CMS visibility toggle.
  */
 export function validateTemplateSections(
   templateKey: string,
@@ -85,6 +133,6 @@ export function validateTemplateSections(
 
   return {
     success: true,
-    data: parsed.data as Record<string, unknown>,
+    data: preserveHiddenSections(sections, parsed.data as Record<string, unknown>),
   };
 }

@@ -219,13 +219,13 @@ const CoreServices: React.FC<CoreServicesProps> = ({
                 <div className="grid grid-cols-1 gap-[20px] lg:grid-cols-[5fr_7fr] text-center lg:text-start">
                     <div className="grid_item space-y-[10px]">
                         <span className='text-blue bg-blue/10 text-[14px] inline-flex leading-[1.7] uppercase py-[5px] px-[14px] font-semibold rounded-full'>{badge}</span>
-                        <h3 ref={titleRef} className="text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
+                        <h3 ref={titleRef} className="text-[26px] sm:text-[32px] lg:text-[45px] leading-[1.2] font-dm-sans -tracking-[0.01em] text-navy font-bold">{title}</h3>
                     </div>
                     <div ref={descRef} className="grid_item">
                         <div className="lg:ps-[20px] relative before:content-[unset] lg:before:content-[''] before:w-[3px] before:h-full before:absolute before:start-0 before:top-0 before:bg-[linear-gradient(347.21deg,rgba(199,176,254,0.3)_-9.25%,_#903DD1_72.89%)]">
                             <ExpandableParagraph
                                 text={subtitle}
-                                className="text-[14px] leading-[21px] lg:text-heading-2 font-normal"
+                                className="text-[14px] leading-[21px] lg:text-heading-2 font-normal text-[#495162]"
                                 variant="blue"
                                 align="center"
                             />

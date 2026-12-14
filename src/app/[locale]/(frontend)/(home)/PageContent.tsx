@@ -16,6 +16,7 @@ import {
   adaptHomeSections,
   adaptPricingPlans,
 } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 import type { PublicBlogPostResult } from "@/lib/cms/public-readers";
 import type {
   SeedPortfolioItem,
@@ -306,7 +307,7 @@ export function PageContent({
                 ]
             },
         ],
-        description: "Choosing the right web design service can make all the difference in how your business is perceived online. At Weezard, we combine thoughtful design, reliable development, and marketing strategy to give small businesses a powerful digital presence. With our transparent pricing, dedicated support, and scalable solutions, we’re here to help you grow. No guesswork, no hidden fees. Whether you're starting from scratch or looking to upgrade, our website packages and affordable SEO packages for small businesses are designed to give you results without breaking the bank."
+        description: "At Weezard, we don’t just provide fully managed IT services, we create stories of success. Whether it’s designing a sleek, user-friendly website, building a custom development solution, or crafting a strategic marketing plan, our fully managed services are tailored to fit your needs. We’re here to support your business every step of the way"
     },
 
   }
@@ -324,78 +325,120 @@ export function PageContent({
     cms?.pricing.tiers
   );
 
-  const faqData = adaptFaqData(cms?.faqs, data.faqs);
+  const adaptedFaq = adaptFaqData(
+    cms?.faqs ? { ...cms.faqs, subtitle: undefined } : undefined,
+    data.faqs
+  );
+  const adaptedByName = new Map(
+    adaptedFaq.categories.map((cat) => [cat.name.toLowerCase(), cat])
+  );
+  const mergedCategories = data.faqs.categories.map(
+    (fallbackCat) =>
+      adaptedByName.get(fallbackCat.name.toLowerCase()) ?? fallbackCat
+  );
+  for (const cat of adaptedFaq.categories) {
+    if (
+      !mergedCategories.some(
+        (existing) => existing.name.toLowerCase() === cat.name.toLowerCase()
+      )
+    ) {
+      mergedCategories.push(cat);
+    }
+  }
+  const faqData = {
+    ...adaptedFaq,
+    categories: mergedCategories,
+    description: cms?.faqs?.subtitle || data.faqs.description,
+  };
 
   return (
     <>
-        <HeroBanner
-          badge={cms?.hero.badge}
-          headline={cms?.hero.headline}
-          highlightedWord={cms?.hero.highlightedWord}
-          subheadline={cms?.hero.subheadline}
-          primaryCta={cms?.hero.primaryCta}
-          secondaryCta={cms?.hero.secondaryCta}
-          heroImage={cms?.hero.heroImage}
-          badges={cms?.hero.badges}
-          floatingMetrics={cms?.hero.floatingMetrics}
-        />
-        <div className="relative overflow-x-clip">
-            {/* Mobile ambient cyan glow (Figma 64681:6058 "Ellipse 105") extending from hero seam into Core Services */}
-            <div className="block md:hidden absolute -top-[43px] -end-[113px] w-[230px] h-[230px] rounded-full bg-[#86DDF1] blur-[200px] pointer-events-none -z-[1]" />
-            {/* Mobile ambient purple glow (Figma 64684:6060 "Ellipse 105") behind Web Development card */}
-            <div className="block md:hidden absolute bottom-[913px] -start-[56px] w-[230px] h-[230px] rounded-full bg-[#903DD1] blur-[200px] pointer-events-none -z-[1]" />
-            {/* Mobile ambient yellow glow (Figma 64684:6061 "Ellipse 105") behind Digital Marketing card */}
-            <div className="block md:hidden absolute bottom-[220px] -end-[126px] w-[230px] h-[230px] rounded-full bg-[#EAD53F] blur-[200px] pointer-events-none -z-[1]" />
-            <CoreServices
-              title={cms?.coreServices.title}
-              subtitle={cms?.coreServices.subtitle}
-              items={cms?.coreServices.items}
-            />
-        </div>
-        <ResultsNumber
-          badge={cms?.results.badge}
-          title={cms?.results.title}
-          description={cms?.results.description}
-          bannerImage={cms?.results.bannerImage}
-          metrics={cms?.results.metrics}
-        />
-        <Portfolio
-          title={cms?.portfolio.title}
-          subtitle={cms?.portfolio.subtitle}
-          cta={cms?.portfolio.cta}
-          banners={cms?.portfolio.banners}
-          portfolioItems={portfolioItems}
-        />
-        <Pricing data={pricingData}/>
-        <TestimonialsSection
-          title={cms?.testimonials.title}
-          subtitle={cms?.testimonials.subtitle}
-          cta={cms?.testimonials.cta}
-          testimonials={testimonials}
-        />
-        <WorkProcess
-          title={cms?.workProcess.title}
-          subtitle={cms?.workProcess.subtitle}
-          steps={cms?.workProcess.steps}
-        />
-        <BlogSection
-          title={cms?.blogs.title}
-          subtitle={cms?.blogs.subtitle}
-          cta={cms?.blogs.cta}
-          teaserSlugs={cms?.blogs.teaserSlugs}
-          posts={blogPosts}
-        />
-        <CtaVision
-          title={cms?.ctaVision.title}
-          description={cms?.ctaVision.description}
-          primaryButton={
-            cms?.ctaVision.cta ?? {
-              label: "Book a Free Consultation",
-              href: "/contact-us",
+        {!isSectionHidden(sections, "hero") && (
+          <HeroBanner
+            badge={cms?.hero.badge}
+            headline={cms?.hero.headline}
+            highlightedWord={cms?.hero.highlightedWord}
+            subheadline={cms?.hero.subheadline}
+            primaryCta={cms?.hero.primaryCta}
+            secondaryCta={cms?.hero.secondaryCta}
+            heroImage={cms?.hero.heroImage}
+            badges={cms?.hero.badges}
+            floatingMetrics={cms?.hero.floatingMetrics}
+          />
+        )}
+        {!isSectionHidden(sections, "coreServices") && (
+          <div className="relative overflow-x-clip">
+              {/* Mobile ambient cyan glow (Figma 64681:6058 "Ellipse 105") extending from hero seam into Core Services */}
+              <div className="block md:hidden absolute -top-[43px] -end-[113px] w-[230px] h-[230px] rounded-full bg-[#86DDF1] blur-[200px] pointer-events-none -z-[1]" />
+              {/* Mobile ambient purple glow (Figma 64684:6060 "Ellipse 105") behind Web Development card */}
+              <div className="block md:hidden absolute bottom-[913px] -start-[56px] w-[230px] h-[230px] rounded-full bg-[#903DD1] blur-[200px] pointer-events-none -z-[1]" />
+              {/* Mobile ambient yellow glow (Figma 64684:6061 "Ellipse 105") behind Digital Marketing card */}
+              <div className="block md:hidden absolute bottom-[220px] -end-[126px] w-[230px] h-[230px] rounded-full bg-[#EAD53F] blur-[200px] pointer-events-none -z-[1]" />
+              <CoreServices
+                title={cms?.coreServices.title}
+                subtitle={cms?.coreServices.subtitle}
+                items={cms?.coreServices.items}
+              />
+          </div>
+        )}
+        {!isSectionHidden(sections, "results") && (
+          <ResultsNumber
+            badge={cms?.results.badge}
+            title={cms?.results.title}
+            description={cms?.results.description}
+            bannerImage={cms?.results.bannerImage}
+            metrics={cms?.results.metrics}
+          />
+        )}
+        {!isSectionHidden(sections, "portfolio") && (
+          <Portfolio
+            title={cms?.portfolio.title}
+            subtitle={cms?.portfolio.subtitle}
+            banners={cms?.portfolio.banners}
+            portfolioItems={portfolioItems}
+          />
+        )}
+        {!isSectionHidden(sections, "pricing") && (
+          <Pricing data={pricingData}/>
+        )}
+        {!isSectionHidden(sections, "testimonials") && (
+          <TestimonialsSection
+            title={cms?.testimonials.title}
+            subtitle={cms?.testimonials.subtitle}
+            cta={cms?.testimonials.cta}
+            testimonials={testimonials}
+          />
+        )}
+        {!isSectionHidden(sections, "workProcess") && (
+          <WorkProcess
+            title={cms?.workProcess.title}
+            subtitle={cms?.workProcess.subtitle}
+            steps={cms?.workProcess.steps}
+          />
+        )}
+        {!isSectionHidden(sections, "blogs") && (
+          <BlogSection
+            title={cms?.blogs.title}
+            subtitle={cms?.blogs.subtitle}
+            teaserSlugs={cms?.blogs.teaserSlugs}
+            posts={blogPosts}
+          />
+        )}
+        {!isSectionHidden(sections, "ctaVision") && (
+          <CtaVision
+            title={cms?.ctaVision.title}
+            description={cms?.ctaVision.description}
+            primaryButton={
+              cms?.ctaVision.cta ?? {
+                label: "Book a Free Consultation",
+                href: "/contact-us",
+              }
             }
-          }
-        />
-        <Faq data={faqData}/>
+          />
+        )}
+        {!isSectionHidden(sections, "faqs") && (
+          <Faq data={faqData}/>
+        )}
     </>
   );
 }

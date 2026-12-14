@@ -96,19 +96,32 @@ const DIGITAL_MARKETING_TIERS = [
 
 const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
   hero: {
-    badge: "Custom Web Design",
-    title: "Conversion Focused Web Design Built for Growth",
+    badge: "(4,5/5) Trusted by 500+ Businesses",
+    title: "All-In-One Web Design Packages for Small Businesses",
+    highlightedTitle: "Web Design Packages",
     subtitle:
-      "Stand out with bespoke UI/UX, mobile-first responsiveness, and clean visual storytelling crafted around your customers.",
-    cta: { label: "Start Your Design", href: "/contact-us" },
+      "Weezard offers affordable web design packages for small businesses in the UK and worldwide. Our beautifully crafted and user-friendly websites are meticulously designed to convert visitors into customers.",
+    cta: { label: "Audit Your Website for Free", href: "/contact-us" },
     heroImage: {
+      src: "/seed-assets/services/web-design/hero/image-2.png",
+      alt: "All-In-One Web Design Packages Showcase",
+    },
+    secondaryImage: {
       src: "/seed-assets/services/web-design/hero/image.png",
-      alt: "Web design showcase",
+      alt: "E-commerce web design showcase",
     },
     arcImage: {
       src: "/seed-assets/services/web-design/hero/hero-arc.png",
       alt: "Decorative hero arc",
     },
+    floatingPills: [
+      "SEO-Friendly",
+      "Visitor Analysis",
+      "Unlimited revision",
+      "Unique Designs",
+      "Mobile Responsive",
+      "Fast Loading",
+    ],
     badges: [
       { src: "/seed-assets/services/web-design/hero/Badges/Badge_01.png", alt: "Award 1" },
       { src: "/seed-assets/services/web-design/hero/Badges/Badge_02.png", alt: "Award 2" },
@@ -117,29 +130,55 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
     ],
   },
   whyChooseUs: {
-    title: "Why Choose Weezard for Web Design",
+    title: "Why Choose Our Web Design Packages?",
+    description:
+      "Your website is often the first impression your business makes. We specialize in creating websites that not only look great but also work perfectly. From design to launch, our team ensures your site is fast, responsive, secure, and designed to help your business grow online.",
+    cta: { label: "Talk to Our Experts", href: "/contact-us" },
     bannerImage: {
       src: "/seed-assets/services/web-design/why-choose-us/why-choose-banner.png",
       alt: "Why choose Weezard web design",
     },
     items: [
-      { title: "Brand Aligned Visuals", description: "Original layouts crafted specifically around your audience." },
-      { title: "Responsive Across Devices", description: "Pixel-accurate execution from mobile to 4K displays." },
-      { title: "Conversion Architecture", description: "Clear calls to action and frictionless user journeys." },
+      {
+        title: "Custom & Unique Designs",
+        description:
+          "We don’t use typical templates. Every design is customized to match your brand and your goals, making you stand out in your industry.",
+      },
+      {
+        title: "Fast Loading & SEO-Friendly",
+        description:
+          "We build websites that load quickly and are optimized for search engines, so your customers can find you easily.",
+      },
+      {
+        title: "Mobile Responsive",
+        description:
+          "Whether on a phone, tablet, or desktop—your website will look great and work smoothly on all screen sizes.",
+      },
+      {
+        title: "Secure & Scalable",
+        description:
+          "Your website will be protected with top-level security and built in a way that allows you to grow over time without starting over.",
+      },
     ],
   },
   stepProcess: {
-    title: "Our 4 Step Web Design Process",
-    hoverBg: "/seed-assets/services/web-design/case-study/case_study_photo_0.jpg",
+    title: "Our Step-by-Step Process for Building a Professional Website",
+    description:
+      "We follow a clear, step-by-step process to turn your ideas into a professional website. From understanding your business to launching a polished website, we take care of everything.",
+    cta: { label: "Kickstart Your Project", href: "/contact-us" },
+    hoverBg: "/seed-assets/services/web-design/step-process/step-card-hover-bg.jpg",
     steps: [
-      { step: 1, title: "Brand Discovery", description: "Audit your brand, competitors, and target buyers." },
-      { step: 2, title: "Wireframing", description: "Map key user flows and conversion hierarchy." },
-      { step: 3, title: "High Fidelity UI", description: "Design polished desktop and mobile screens in Figma." },
-      { step: 4, title: "Handoff & Launch", description: "Prepare production tokens and responsive builds." },
+      { step: 1, title: "Discovery & Strategy", description: "We study your business and map out the right direction" },
+      { step: 2, title: "Wireframing & UX", description: "We create a simple layout of your website to ensure easy navigation." },
+      { step: 3, title: "UI Design & Mockups", description: "We design each page with attention to detail and brand consistency." },
+      { step: 4, title: "Development & Testing", description: "We build your site and crosscheck it across devices for speed and performance." },
+      { step: 5, title: "Launch & Optimization", description: "Once live, we keep improving your site based on real user feedback." },
     ],
   },
   recentProjects: {
     title: "Our Recent Web Design Projects",
+    description:
+      "We’ve worked with a variety of small businesses, startups and SMEs to build websites. Our work is a reflection of what we can do for the growth of your brand. We design with purpose and clarity to ensure your project delivers lasting results.",
     projects: [
       {
         title: "Luxury Car Showcase",
@@ -164,7 +203,11 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
     ],
   },
   packageBreakdown: {
-    title: "What Every Design Package Includes",
+    badge: "Value Breakdown",
+    title: "What You Get with Weezard’s Web Design Services",
+    description:
+      "We bundle everything required to launch an authoritative, client-converting digital presence without nickel-and-diming for basic features.",
+    cta: { label: "Claim Your Web Package Today", href: "/contact-us" },
     items: [
       { title: "Figma Source Files", description: "Organized design system components and tokens." },
       { title: "Mobile & Tablet Views", description: "Dedicated breakpoints for every screen size." },
@@ -179,6 +222,8 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
   },
   comparisonTable: {
     title: "How Weezard Compares",
+    subtitle:
+      "Weezard is built for small businesses that want to do things right from the start. Every package we offer includes the core elements needed for an effective, modern website. No guesswork, no hidden gaps - just results-focused design.",
     logo: "/seed-assets/services/web-design/compare-table/weezard-white-logo.png",
     rows: [
       { feature: "Custom Design", weezard: "Included in all plans", freelancer: "Limited templates", agency: "But often expensive" },
@@ -195,6 +240,9 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
   },
   caseStudy: {
     title: "Real Results That Created Impact",
+    subtitle:
+      "Our work speaks through results. We've helped businesses improve traffic, generate more leads, and build trust online, all through a well-designed, performance-focused website",
+    cta: { label: "Read More Case Studies", href: "/portfolio" },
     items: [
       {
         slug: "case-study-1",
@@ -206,7 +254,7 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
           src: "/seed-assets/services/web-design/case-study/case_study_photo_0.jpg",
           alt: "Retail Business Analytics and Performance Charts",
         },
-        metrics: ["2× increase in page views", "40% lower bounce rate"],
+        metrics: ["2× increase in page views", "40% lower bounce rate", "Improved sales inquiries within weeks"],
       },
       {
         slug: "case-study-2",
@@ -235,7 +283,8 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
     ],
   },
   testimonials: {
-    title: "Client Feedback on Our Design Work",
+    title: "Listen Directly from Our Past Clients",
+    cta: { label: "See More Reviews", href: "/reviews" },
     ratingImage: "/seed-assets/services/web-design/testimonials/rating_bubble_stars.png",
     items: [
       {
@@ -277,6 +326,8 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
   },
   blogs: {
     title: "Dive into Our Resources for Greater Insights",
+    description:
+      "Explore practical guides, design tips, and digital strategy insights to help your small business grow online.",
     items: [
       {
         slug: "top-10-emerging-technologies-2025",
@@ -296,8 +347,10 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
     ],
   },
   ctaForm: {
-    title: "Request Your Custom Design Proposal",
-    subtitle: "Share your goals and get a tailored design roadmap.",
+    title: "Ready to Build a Website That Performs?",
+    subtitle:
+      "Let’s create something that not only looks great but drives real business results. Whether you're just starting out or looking to improve your current website, we're here to help.",
+    cta: { label: "Book Your Free Consultation", href: "/contact-us" },
     image: {
       src: "/seed-assets/services/web-design/cta-form/cta_consultation.webp",
       alt: "Consultation booking preview",
@@ -339,15 +392,16 @@ const WEB_DESIGN_SECTIONS: Record<string, unknown> = {
     ],
   },
   conclusion: {
-    title: "Ready for a Website That Stands Out?",
-    description: "Partner with Weezard for clean, conversion focused web design.",
-    cta: { label: "Get Started", href: "/contact-us" },
+    title: "Your website is more than just a digital address",
+    description:
+      "Your website is more than just a digital address, it’s the face of your business online. Whether you're starting fresh or upgrading an outdated site, we’re here to make the process simple, smart, and tailored to your goals. With user-friendly design, reliable support, and a strategy-first approach, our web design packages will help your small business to grow and convert visitors into loyal customers.",
+    cta: { label: "Book Your Free Consultation", href: "/contact-us" },
   },
 };
 
 const WEB_DEVELOPMENT_SECTIONS: Record<string, unknown> = {
   hero: {
-    badge: "Trusted by 500+ Businesses (4.5/5)",
+    badge: "(4,5/5) Trusted by 500+ Businesses",
     title: "Build a Website That Performs",
     subtitle:
       "Your business deserves more than just a beautiful website, it needs a high-performing platform that drives results. We build custom websites that are fast, functional, secure, and scalable to support your growth.",
@@ -525,7 +579,7 @@ const WEB_DEVELOPMENT_SECTIONS: Record<string, unknown> = {
     items: [
       {
         question: "How long does it take to build a website?",
-        answer: "Absolutely! All our websites are fully responsive, meaning they’ll look and work great on phones, tablets, and desktops.",
+        answer: "Most custom websites take 2 to 4 weeks depending on page count, integrations, and feedback turnaround.",
       },
       {
         question: "Will my website work on mobile phones and tablets?",
@@ -628,10 +682,10 @@ const DIGITAL_MARKETING_SECTIONS: Record<string, unknown> = {
     ],
   },
   pricing: {
-    title: "Explore Transparent and Predictable Marketing Packages",
+    title: "Explore Our Transparent and Affordable Pricing Tailored to Your Need",
     subtitle:
-      "No long-term lock-in traps or hidden markups. Choose a package tailored to your current stage, and upgrade seamlessly as your customer base scales.",
-    tiers: DIGITAL_MARKETING_TIERS,
+      "It’s universally understood that better service requires more effort, which often translates to higher costs. However, we are targeting our services for small businesses, startups, new ventures and SMEs, and we understand their budget and needs. That’s why we offer IT service in packages only, no random solutions or hidden fees. Whether you're just starting out or scaling up, our pricing is built to give you a collective, and data driven result within your budget. With packages starting from just $99, you can access expert design, development, and marketing support tailored to your growth stage. Choose a plan that aligns with your goals, and let our team handle the rest.",
+    tiers: CANONICAL_PRICING_TIER_SUMMARIES,
   },
   comparisonTable: {
     title: "What Makes Our Marketing Services Stand Out",
@@ -889,7 +943,7 @@ const DIGITAL_MARKETING_SECTIONS: Record<string, unknown> = {
     ],
   },
   blogs: {
-    title: "Latest Marketing Insights & Growth Guides",
+    title: "Dive into Our Resources for Greater Insights",
     items: [
       {
         slug: "how-small-businesses-win-local-search-2025",
@@ -999,7 +1053,7 @@ export const SEED_SERVICES: SeedService[] = [
     seoTitle: "Web Design Services | Custom Responsive Websites | Weezard",
     seoDescription:
       "Custom website design packages starting at $99. Mobile-ready, SEO friendly, and built to convert.",
-    heroImageUrl: "/seed-assets/services/web-design/hero/image.png",
+    heroImageUrl: "/seed-assets/services/web-design/hero/image-2.png",
     sections: WEB_DESIGN_SECTIONS,
   },
   {

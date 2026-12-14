@@ -15,14 +15,13 @@ import { ExpandableParagraph } from "@/app/[locale]/components/ui/expandable-par
 
 export interface RecentProjectsHeaderProps {
   title?: string;
+  description?: string;
 }
 
 export const RecentProjectsHeader: React.FC<RecentProjectsHeaderProps> = ({
   title = "Our Recent Web Design Projects",
+  description = "We’ve worked with a variety of small businesses, startups and SMEs to build websites. Our work is a reflection of what we can do for the growth of your brand. We design with purpose and clarity to ensure your project delivers lasting results.",
 }) => {
-  const descriptionText =
-    "We’ve worked with a variety of small businesses, startups and SMEs to build websites. Our work is a reflection of what we can do for the growth of your brand. We design with purpose and clarity to ensure your project delivers lasting results.";
-
   return (
     <motion.div
       variants={fadeInUp}
@@ -39,7 +38,7 @@ export const RecentProjectsHeader: React.FC<RecentProjectsHeaderProps> = ({
       {/* Subtitle Value Proposition with 3-line clamping on mobile */}
       <div className="mt-4 sm:mt-5">
         <ExpandableParagraph
-          text={descriptionText}
+          text={description}
           lines={3}
           variant="blue"
           align="center"

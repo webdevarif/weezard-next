@@ -141,34 +141,32 @@ export default function CtaVision({
     <section ref={sectionRef} className="py-[60px] lg:py-[120px]">
         <div className="container">
             
-            <div ref={cardRef} className="bg-blue text-blue-foreground rounded-[16px] py-[60px] lg:py-[85px] px-[20px] lg:px-[70px] relative z-[1] overflow-hidden">
+            <div ref={cardRef} className="bg-blue text-blue-foreground rounded-[16px] py-[44px] px-[18px] sm:py-[60px] sm:px-[24px] lg:py-[85px] lg:px-[70px] relative z-[1] overflow-hidden">
             {/* Decorative Elements */}
             <Image
                 ref={shape1Ref}
                 src={Shape1}
                 alt="ICON"
-                className="w-[40px] lg:w-[70px] absolute bottom-[190px] lg:bottom-[unset] lg:top-[40px] start-[40px] lg:start-[unset] end-[unset] lg:end-[30%] -z-[1]"
+                className="w-[40px] lg:w-[70px] absolute bottom-[190px] lg:bottom-[unset] lg:top-[41px] start-[40px] lg:start-[unset] end-[unset] lg:end-[32.2%] -z-[1]"
             />
             <Image
                 ref={shape2Ref}
                 src={Shape2}
                 alt="ICON"
-                className="w-[55px] absolute bottom-[180px] lg:bottom-[unset] top-[unset] lg:top-[20px] end-[20px] lg:end-[35px] -z-[1]"
+                className="w-[55px] lg:w-[79px] absolute bottom-[180px] lg:bottom-[unset] top-[unset] lg:top-[21px] end-[20px] lg:end-[35px] -z-[1]"
             />
             <Image
                 ref={shape3Ref}
                 src={Shape3}
                 alt="ICON"
-                className="w-[40px] lg:w-[57px] absolute bottom-[25px] lg:bottom-[85px] start-[40px] lg:start-[unset] end-[unset] lg:end-[27%] -z-[1]"
+                className="w-[40px] lg:w-[57px] absolute bottom-[25px] lg:bottom-[85px] start-[40px] lg:start-[unset] end-[unset] lg:end-[28.9%] -z-[1]"
             />
             <Image
                 ref={shape4Ref}
                 src={Shape4}
                 alt="ICON"
-                className="w-[40px] lg:w-[61px] absolute bottom-[45px] lg:bottom-[44px] end-[30px] lg:end-[80px] -z-[1]"
+                className="w-[40px] lg:w-[61px] absolute bottom-[45px] lg:bottom-[44px] end-[30px] lg:end-[81px] -z-[1]"
             />
-            <span className="absolute max-w-[50vw] w-[500px] aspect-[1] bg-white blur-[60px] lg:blur-[140px] rounded-full -top-[20%] lg:-top-[40%] -end-[10%] lg:-end-[20%] z-[-1] inline-block opacity-50"></span>
-            <span className="absolute max-w-[50vw] w-[500px] aspect-[1] bg-purple blur-[60px] lg:blur-[140px] rounded-full -bottom-[10%] lg:-bottom-[50%] -start-[20%] lg:-start-[20%] z-[-1] inline-block opacity-50"></span>
 
             {/* Content */}
             <div
@@ -183,7 +181,7 @@ export default function CtaVision({
                 <div
                 className={cn(
                     "pb-[24px] space-y-4 relative",
-                    isCentered ? "text-center max-w-[800px]" : "text-left max-w-[740px]"
+                    isCentered ? "text-center max-w-[800px]" : "text-left max-w-[800px]"
                 )}
                 >
                 {showBorder && (
@@ -192,7 +190,7 @@ export default function CtaVision({
                     className="absolute bottom-0 left-0 right-0 h-[3px] bg-[linear-gradient(90deg,#EAD53F_0%,rgba(234,213,63,0.05)_100%)]"
                   />
                 )}
-                <h2 ref={headingRef} className="text-[32px] lg:text-title-2 font-bold leading-tight font-dm-sans">
+                <h2 ref={headingRef} className="text-[26px] sm:text-[32px] leading-[1.2] lg:text-[45px] lg:leading-[54px] font-bold font-dm-sans">
                     {title}
                 </h2>
                 <div ref={descRef}>
@@ -201,7 +199,7 @@ export default function CtaVision({
                     lines={3}
                     variant="yellow"
                     align={isCentered ? "center" : "left"}
-                    className="text-[14px] leading-[22px] lg:text-[24px] lg:leading-[32px] font-normal font-manrope lg:font-dm-sans"
+                    className="text-[14px] leading-[22px] lg:text-[24px] lg:leading-[32px] font-normal font-dm-sans"
                   />
                 </div>
                 </div>
@@ -210,14 +208,14 @@ export default function CtaVision({
                 {(primaryButton) && (
                 <div className={cn(
                     "w-auto",
-                    isCentered ? "flex flex-row justify-center gap-4 flex-wrap" : "flex flex-col gap-4"
+                    isCentered ? "flex flex-row justify-center gap-4 flex-wrap" : "flex flex-col gap-4 lg:me-[18px]"
                     )}>
                     {primaryButton && (
                     <div ref={ctaButtonRef} className="inline-flex">
                       <Button
                           variant="yellow"
                           onClick={openConsultationModal}
-                          className="h-[auto] aspect-square text-[17.5px] leading-[23.45px] lg:text-heading-1 font-dm-sans text-navy font-bold w-[170px] lg:w-[232px] whitespace-normal flex flex-col gap-[5px] justify-center items-center text-center p-4 cursor-pointer bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgdmlld0JveD0iMCAwIDE3MCAxNzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9Ijg1IiBmaWxsPSIjRUFENTNGIi8+CjxjaXJjbGUgY3g9Ijg0Ljk5OTUiIGN5PSI4NS4wMDE1IiByPSI3NS40NzQxIiBzdHJva2U9InVybCgjcGFpbnQwX2xpbmVhcl82NDY4MV8xNDQ5KSIgc3Ryb2tlLXdpZHRoPSIxLjA5OTE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjYuNTkgNi41OSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzY0NjgxXzE0NDkiIHgxPSIxNTMuODciIHkxPSIxNTMuODcyIiB4Mj0iLTE5LjExMDEiIHkyPSIzMy4xMzY4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNDN0IwRkUiIHN0b3Atb3BhY2l0eT0iMC4xMyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMDVDRDgiIHN0b3Atb3BhY2l0eT0iMC40NiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=')] bg-cover bg-center bg-no-repeat"
+                          className="h-[auto] aspect-square text-[15px] leading-[20px] sm:text-[17.5px] sm:leading-[23.45px] lg:text-[24px] lg:leading-[32px] font-dm-sans text-navy font-bold w-[148px] sm:w-[170px] lg:w-[232px] whitespace-normal flex flex-col gap-[5px] justify-center items-center text-center p-4 cursor-pointer bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgdmlld0JveD0iMCAwIDE3MCAxNzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9Ijg1IiBmaWxsPSIjRUFENTNGIi8+CjxjaXJjbGUgY3g9Ijg0Ljk5OTUiIGN5PSI4NS4wMDE1IiByPSI3NS40NzQxIiBzdHJva2U9InVybCgjcGFpbnQwX2xpbmVhcl82NDY4MV8xNDQ5KSIgc3Ryb2tlLXdpZHRoPSIxLjA5OTE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjYuNTkgNi41OSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzY0NjgxXzE0NDkiIHgxPSIxNTMuODciIHkxPSIxNTMuODcyIiB4Mj0iLTE5LjExMDEiIHkyPSIzMy4xMzY4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNDN0IwRkUiIHN0b3Atb3BhY2l0eT0iMC4xMyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMDVDRDgiIHN0b3Atb3BhY2l0eT0iMC40NiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=')] bg-cover bg-center bg-no-repeat"
                       >
                           <span>{primaryButton.label}</span>
                           <GoArrowUpRight className="h-[30px] w-[30px] lg:!h-[40px] lg:!w-[40px]" />

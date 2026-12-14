@@ -41,6 +41,7 @@ import {
   adaptPricingSections,
   adaptPromoBanner,
 } from "@/lib/cms/page-adapters";
+import { isSectionHidden } from "@/lib/validation/templates";
 import type { SeedPricingPlan } from "@/lib/seed-data";
 
 export interface PricingPageContentProps {
@@ -82,68 +83,86 @@ export function PageContent({ sections, pricingPlans }: PricingPageContentProps)
   return (
     <main className="overflow-x-hidden">
       {/* 1. Hero Section */}
-      <PricingHeroSection
-        badge={cms?.hero.badge}
-        title={cms?.hero.title}
-        subtitle={cms?.hero.subtitle}
-        accentImage={cms?.hero.accentImage}
-        floatingImages={cms?.hero.floatingImages}
-      />
+      {!isSectionHidden(sections, "hero") && (
+        <PricingHeroSection
+          badge={cms?.hero.badge}
+          title={cms?.hero.title}
+          subtitle={cms?.hero.subtitle}
+          accentImage={cms?.hero.accentImage}
+          floatingImages={cms?.hero.floatingImages}
+        />
+      )}
 
       {/* 2. Every Plan Comes Fully Loaded */}
-      <EveryPackageSection
-        title={cms?.everyPackage.title}
-        description={cms?.everyPackage.description}
-        photo={cms?.everyPackage.photo}
-        priceTag={cms?.everyPackage.priceTag}
-        items={cms?.everyPackage.items}
-      />
+      {!isSectionHidden(sections, "everyPackage") && (
+        <EveryPackageSection
+          title={cms?.everyPackage.title}
+          description={cms?.everyPackage.description}
+          photo={cms?.everyPackage.photo}
+          priceTag={cms?.everyPackage.priceTag}
+          items={cms?.everyPackage.items}
+        />
+      )}
 
       {/* 3. Pricing Plans (Starter, Growth, Scale) */}
-      <div id="pricing-plans" className="scroll-mt-20">
-        <Pricing data={tiersData} />
-      </div>
+      {!isSectionHidden(sections, "tiers") && (
+        <div id="pricing-plans" className="scroll-mt-20">
+          <Pricing data={tiersData} />
+        </div>
+      )}
 
       {/* 4. Side-by-Side Comparison Table */}
-      <ComparisonTableSection
-        title={cms?.comparisonTable.title}
-        subtitle={cms?.comparisonTable.subtitle}
-        rows={adaptedRows}
-      />
+      {!isSectionHidden(sections, "comparisonTable") && (
+        <ComparisonTableSection
+          title={cms?.comparisonTable.title}
+          subtitle={cms?.comparisonTable.subtitle}
+          rows={adaptedRows}
+        />
+      )}
 
       {/* 5. Consultation CTA Banner */}
-      <section className="pb-[60px] sm:pb-[80px] lg:pb-[120px] bg-white">
-        <div className="container">
-          <PromoBanner {...ctaBannerProps} />
-        </div>
-      </section>
+      {!isSectionHidden(sections, "ctaBanner") && (
+        <section className="pb-[60px] sm:pb-[80px] lg:pb-[120px] bg-white">
+          <div className="container">
+            <PromoBanner {...ctaBannerProps} />
+          </div>
+        </section>
+      )}
 
       {/* 6. Why Choose Weezard Over Others */}
-      <WhyChooseSection
-        title={cms?.whyChoose.title}
-        items={cms?.whyChoose.items}
-      />
+      {!isSectionHidden(sections, "whyChoose") && (
+        <WhyChooseSection
+          title={cms?.whyChoose.title}
+          items={cms?.whyChoose.items}
+        />
+      )}
 
       {/* 7. Beyond Websites: Services Highlight */}
-      <ServicesHighlightSection
-        title={cms?.servicesHighlight.title}
-        visual={cms?.servicesHighlight.visual}
-        items={cms?.servicesHighlight.items}
-      />
+      {!isSectionHidden(sections, "servicesHighlight") && (
+        <ServicesHighlightSection
+          title={cms?.servicesHighlight.title}
+          visual={cms?.servicesHighlight.visual}
+          items={cms?.servicesHighlight.items}
+        />
+      )}
 
       {/* 8. Solutions: Built to Grow With You */}
-      <SolutionsSection
-        title={cms?.solutions.title}
-        subtitle={cms?.solutions.subtitle}
-        items={cms?.solutions.items}
-      />
+      {!isSectionHidden(sections, "solutions") && (
+        <SolutionsSection
+          title={cms?.solutions.title}
+          subtitle={cms?.solutions.subtitle}
+          items={cms?.solutions.items}
+        />
+      )}
 
       {/* 9. Want a Custom Plan? Banner */}
-      <CustomPlanSection
-        title={cms?.customPlan.title}
-        description={cms?.customPlan.description}
-        cta={cms?.customPlan.cta}
-      />
+      {!isSectionHidden(sections, "customPlan") && (
+        <CustomPlanSection
+          title={cms?.customPlan.title}
+          description={cms?.customPlan.description}
+          cta={cms?.customPlan.cta}
+        />
+      )}
 
       {/* 10-12. Ready to Build, Limited Offer & FAQ with Figma 65237:7064 Ambient Gradient Orbs */}
       <div className="relative overflow-hidden bg-white">
@@ -157,37 +176,43 @@ export function PageContent({ sections, pricingPlans }: PricingPageContentProps)
 
         <div className="relative z-10">
           {/* 10. Ready to Build Showcase */}
-          <ReadyToBuildSection
-            title={cms?.readyToBuild.title}
-            description={cms?.readyToBuild.description}
-            cta={cms?.readyToBuild.cta}
-            bannerImage={cms?.readyToBuild.bannerImage}
-          />
+          {!isSectionHidden(sections, "readyToBuild") && (
+            <ReadyToBuildSection
+              title={cms?.readyToBuild.title}
+              description={cms?.readyToBuild.description}
+              cta={cms?.readyToBuild.cta}
+              bannerImage={cms?.readyToBuild.bannerImage}
+            />
+          )}
 
           {/* 11. 50% Off Growth Plan Limited Offer */}
-          <LimitedOfferSection
-            badge={cms?.limitedOffer.badge}
-            title={cms?.limitedOffer.title}
-            description={cms?.limitedOffer.description}
-            cta={cms?.limitedOffer.cta}
-            priceTagImage={cms?.limitedOffer.priceTagImage}
-          />
+          {!isSectionHidden(sections, "limitedOffer") && (
+            <LimitedOfferSection
+              badge={cms?.limitedOffer.badge}
+              title={cms?.limitedOffer.title}
+              description={cms?.limitedOffer.description}
+              cta={cms?.limitedOffer.cta}
+              priceTagImage={cms?.limitedOffer.priceTagImage}
+            />
+          )}
 
           {/* 12. FAQ & Conclusion with 65237:7067 (#903DD1) & 65237:7066 (#EAD53F) anchored directly to FAQ */}
-          <Faq
-            data={faqData}
-            className="bg-transparent"
-            shapes={
-              <>
-                {/* 65237:7067 — Purple Glow at left edge of FAQ (454x454, #903DD1, x=-1225 => left-0) */}
-                <span className="hidden lg:inline-block bg-[#903DD1] w-[454px] h-[454px] rounded-full opacity-40 blur-[300px] absolute top-0 left-0 -z-[1]" />
-                {/* 65237:7066 — Yellow Glow at right edge of FAQ (506x506, #EAD53F, x=376 => -right-[10vw]) */}
-                <span className="hidden lg:inline-block bg-[#EAD53F] w-[506px] h-[506px] rounded-full opacity-50 blur-[250px] absolute top-[32px] -right-[10vw] -z-[1]" />
-                {/* Mobile purple glow */}
-                <span className="inline-block lg:hidden bg-purple h-[230px] w-[230px] rounded-[50%] blur-[160px] absolute bottom-[20%] start-0 -z-[1] opacity-20" />
-              </>
-            }
-          />
+          {!isSectionHidden(sections, "faqs") && (
+            <Faq
+              data={faqData}
+              className="bg-transparent"
+              shapes={
+                <>
+                  {/* 65237:7067 — Purple Glow at left edge of FAQ (454x454, #903DD1, x=-1225 => left-0) */}
+                  <span className="hidden lg:inline-block bg-[#903DD1] w-[454px] h-[454px] rounded-full opacity-40 blur-[300px] absolute top-0 left-0 -z-[1]" />
+                  {/* 65237:7066 — Yellow Glow at right edge of FAQ (506x506, #EAD53F, x=376 => -right-[10vw]) */}
+                  <span className="hidden lg:inline-block bg-[#EAD53F] w-[506px] h-[506px] rounded-full opacity-50 blur-[250px] absolute top-[32px] -right-[10vw] -z-[1]" />
+                  {/* Mobile purple glow */}
+                  <span className="inline-block lg:hidden bg-purple h-[230px] w-[230px] rounded-[50%] blur-[160px] absolute bottom-[20%] start-0 -z-[1] opacity-20" />
+                </>
+              }
+            />
+          )}
         </div>
       </div>
     </main>

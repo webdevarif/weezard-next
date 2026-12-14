@@ -104,6 +104,22 @@ export default function ServiceBuilderForm({
         onToggleSection={(key) =>
           state.setExpandedMap((prev) => ({ ...prev, [key]: !prev[key] }))
         }
+        onToggleVisibilitySection={(key) =>
+          state.setSections((prev) => {
+            const current = Array.isArray(prev.hiddenSections)
+              ? prev.hiddenSections.filter((item): item is string => typeof item === "string")
+              : [];
+            const nextHidden = current.includes(key)
+              ? current.filter((item) => item !== key)
+              : [...current, key];
+            if (nextHidden.length === 0) {
+              const rest = { ...prev };
+              delete rest.hiddenSections;
+              return rest;
+            }
+            return { ...prev, hiddenSections: nextHidden };
+          })
+        }
         onResetSection={state.handleResetSection}
         onChangeSection={(key, nextVal) =>
           state.setSections((prev) => ({ ...prev, [key]: nextVal }))

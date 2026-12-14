@@ -37,15 +37,29 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
     hero: {
       key: "hero",
       label: "Web Design Hero",
-      description: "Hero headline, CTA button, primary showcase visual, decorative arc, and trust badges.",
+      description:
+        "Hero headline, highlighted title segment, CTA button, right-side showcase visuals, floating feature pills, decorative arc, and trust badges.",
       kind: "object",
       fields: [
         { key: "badge", label: "Badge", kind: "text" },
         { key: "title", label: "Title", kind: "text", required: true },
+        {
+          key: "highlightedTitle",
+          label: "Highlighted Title Text (Blue)",
+          kind: "text",
+          placeholder: "Web Design Packages",
+        },
         { key: "subtitle", label: "Subtitle", kind: "textarea", required: true },
         { key: "cta", label: "Call to Action", kind: "ctaLink", required: true },
-        { key: "heroImage", label: "Hero Showcase Image", kind: "imageRef" },
+        { key: "heroImage", label: "Right Side Main Image (Front Card)", kind: "imageRef" },
+        { key: "secondaryImage", label: "Right Side Secondary Image (Tilted Back Card)", kind: "imageRef" },
         { key: "arcImage", label: "Decorative Arc Image", kind: "imageRef" },
+        {
+          key: "floatingPills",
+          label: "Floating Feature Pills",
+          kind: "stringList",
+          itemLabel: "Pill",
+        },
         serviceImageRefArrayField("badges", "Award & Trust Badges", "Badge"),
       ],
     },
@@ -56,6 +70,8 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "description", label: "Description", kind: "textarea" },
+        { key: "cta", label: "Banner CTA Button", kind: "ctaLink" },
         { key: "bannerImage", label: "Banner Image", kind: "imageRef" },
         {
           key: "items",
@@ -74,6 +90,8 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "description", label: "Description", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         { key: "hoverBg", label: "Hover Background Image", kind: "url", mediaPicker: true },
         {
           key: "steps",
@@ -92,6 +110,7 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "description", label: "Description", kind: "textarea" },
         {
           key: "projects",
           label: "Projects",
@@ -113,7 +132,10 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       description: "Core deliverables included across web design packages.",
       kind: "object",
       fields: [
+        { key: "badge", label: "Badge", kind: "text" },
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "description", label: "Description", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "items",
           label: "Included Items",
@@ -149,6 +171,7 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
         { key: "logo", label: "Weezard Column Logo", kind: "url", mediaPicker: true },
         {
           key: "rows",
@@ -167,6 +190,8 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "items",
           label: "Case Studies",
@@ -184,6 +209,7 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         { key: "ratingImage", label: "Rating Graphic", kind: "url", mediaPicker: true },
         {
           key: "items",
@@ -202,6 +228,7 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "description", label: "Description", kind: "textarea" },
         {
           key: "items",
           label: "Articles",
@@ -219,6 +246,7 @@ export const WEB_DESIGN_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
         { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         { key: "image", label: "Consultation Image", kind: "imageRef" },
       ],
     },

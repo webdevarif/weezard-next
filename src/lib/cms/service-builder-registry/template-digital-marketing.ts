@@ -55,6 +55,8 @@ export const DIGITAL_MARKETING_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry =
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "items",
           label: "Benefit Cards",
@@ -72,6 +74,8 @@ export const DIGITAL_MARKETING_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry =
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "steps",
           label: "Service Deliverables",
@@ -89,6 +93,8 @@ export const DIGITAL_MARKETING_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry =
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "steps",
           label: "Strategy Steps",
@@ -141,6 +147,8 @@ export const DIGITAL_MARKETING_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry =
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "tabs",
           label: "Case Study Tabs",
@@ -174,6 +182,7 @@ export const DIGITAL_MARKETING_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry =
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "subtitle", label: "Subtitle", kind: "textarea" },
         {
           key: "items",
           label: "Testimonials",

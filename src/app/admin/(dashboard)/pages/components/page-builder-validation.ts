@@ -10,7 +10,10 @@ import {
   type PageDetailDto,
   type PublishStatusDto,
 } from "@/lib/validation/pages";
-import { templateSectionSchemas } from "@/lib/validation/templates";
+import {
+  preserveHiddenSections,
+  templateSectionSchemas,
+} from "@/lib/validation/templates";
 import {
   mapZodIssuesToFieldErrors,
   parseApiErrorToFieldMap as parseRawApiErrorToFieldMap,
@@ -65,7 +68,10 @@ export function validatePageBuilderForm(
         mapZodIssuesToFieldErrors(sectionParse.error, "sections")
       );
     } else {
-      validatedSections = sectionParse.data as Record<string, unknown>;
+      validatedSections = preserveHiddenSections(
+        args.sections,
+        sectionParse.data as Record<string, unknown>
+      );
     }
   }
 

@@ -11,6 +11,8 @@ import { CaseStudyMobileSlider } from "./components/CaseStudyMobileSlider";
 export interface CaseStudySectionProps {
   data?: {
     title?: string;
+    subtitle?: string;
+    cta?: { label: string; href: string };
     items?: CaseStudyItem[];
   };
 }
@@ -72,7 +74,11 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ data }) => {
 
       <div className="relative z-10 container mx-auto px-4 max-w-[1320px]">
         {/* Section Heading & CTA */}
-        <CaseStudyHeader title={data?.title} />
+        <CaseStudyHeader
+          title={data?.title}
+          subtitle={data?.subtitle}
+          cta={data?.cta}
+        />
 
         <div ref={showcaseRef}>
           {/* Desktop 2-Column Showcase (Left Details Card + Right Photo) */}
@@ -95,7 +101,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ data }) => {
 
           {/* Mobile Responsive Dot Slider */}
           <div className="block lg:hidden">
-            <CaseStudyMobileSlider items={items} />
+            <CaseStudyMobileSlider items={items} cta={data?.cta} />
           </div>
         </div>
       </div>

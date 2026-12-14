@@ -164,7 +164,7 @@ export const DEFAULT_SITE_CHROME: PublicSiteChrome = {
       { platform: "x", label: "X", url: "https://x.com" },
       { platform: "linkedin", label: "LinkedIn", url: "https://linkedin.com" },
     ],
-    copyright: "© {year} Weezard. All Rights Reserved.",
+    copyright: "© 2025 Weezard. All Rights Reserved.",
   },
 };
 
