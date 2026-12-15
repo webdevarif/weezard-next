@@ -67,6 +67,7 @@ export const WEB_DEVELOPMENT_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       kind: "object",
       fields: [
         { key: "title", label: "Section Title", kind: "text", required: true },
+        { key: "cta", label: "Call to Action", kind: "ctaLink" },
         {
           key: "steps",
           label: "Process Steps",
@@ -83,6 +84,8 @@ export const WEB_DEVELOPMENT_TEMPLATE_REGISTRY: ServiceTemplateRegistryEntry = {
       description: "Transparent service tiers and included engineering features.",
       kind: "object",
       fields: [
+        { key: "badge", label: "Badge", kind: "text", placeholder: "Web Development Pricing" },
+        { key: "hideBadge", label: "Hide Badge", kind: "boolean" },
         { key: "title", label: "Section Title", kind: "text", required: true },
         { key: "subtitle", label: "Subtitle", kind: "textarea" },
         {

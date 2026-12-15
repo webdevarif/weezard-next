@@ -658,7 +658,9 @@ export function adaptWebDevelopmentSections(
     cms.pricing.tiers,
     defaults.pricing as PricingSectionDataProps,
     {
-      caption: defaults.pricing.header.caption,
+      caption: cms.pricing.hideBadge
+        ? ""
+        : cms.pricing.badge || defaults.pricing.header.caption,
       title: cms.pricing.title,
       content: cms.pricing.subtitle ?? defaults.pricing.header.content,
     }
@@ -705,7 +707,7 @@ export function adaptWebDevelopmentSections(
         title: s.title,
         description: s.description,
       })),
-      cta: cms.conclusion.cta ?? defaults.process.cta,
+      cta: cms.stepProcess.cta ?? cms.conclusion.cta ?? defaults.process.cta,
     },
     pricing: mappedPricing,
     caseStudies: {
@@ -939,7 +941,7 @@ export function adaptDigitalMarketingSections(
     cms.pricing.tiers,
     defaults.pricing as PricingSectionDataProps,
     {
-      caption: defaults.pricing.header.caption,
+      caption: cms.pricing.badge || defaults.pricing.header.caption,
       title: cms.pricing.title,
       content: cms.pricing.subtitle ?? defaults.pricing.header.content,
     }

@@ -84,6 +84,7 @@ export const webDesignSectionsSchema = z.object({
     items: z.array(featureCardSchema).min(1),
   }),
   pricing: z.object({
+    badge: z.string().optional(),
     title: z.string().min(1),
     subtitle: z.string().optional(),
     tiers: z.array(pricingTierSummarySchema).min(1),
@@ -152,9 +153,12 @@ export const webDevelopmentSectionsSchema = z.object({
   }),
   stepProcess: z.object({
     title: z.string().min(1),
+    cta: ctaLinkSchema.optional(),
     steps: z.array(processStepSchema).min(1),
   }),
   pricing: z.object({
+    badge: z.string().optional(),
+    hideBadge: z.boolean().optional(),
     title: z.string().min(1),
     subtitle: z.string().optional(),
     tiers: z.array(pricingTierSummarySchema).min(1),
@@ -206,6 +210,7 @@ export const digitalMarketingSectionsSchema = z.object({
     steps: z.array(processStepSchema).min(1),
   }),
   pricing: z.object({
+    badge: z.string().optional(),
     title: z.string().min(1),
     subtitle: z.string().optional(),
     tiers: z.array(pricingTierSummarySchema).min(1),

@@ -38,6 +38,9 @@ export interface FeaturesSectionProps {
 export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const defaultActiveId =
+    data.items.find((item) => item.isHovered)?.id ?? data.items[0]?.id ?? null;
+  const [activeCardId, setActiveCardId] = useState<string | null>(defaultActiveId);
 
   // Sync scroll position with active dot
   const handleScroll = () => {
@@ -63,7 +66,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
       {/* Background Ambient Glow & Light Accents */}
       <FeaturesBackground />
 
-      <div className="max-w-[1320px] 2xl:max-w-[1360px] mx-auto px-4 sm:px-10 lg:px-12 xl:px-14">
+      <div className="max-w-[1400px] 2xl:max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-0">
         {/* Section Header with Expandable Paragraph */}
         <FeaturesHeader
           title={data.header.title}
@@ -101,31 +104,50 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
         </div>
 
         {/* --- DESKTOP VIEW: 2-Column Grid (>= md) --- */}
-        <div className="hidden md:grid md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7">
+        <div
+          className="hidden md:grid md:grid-cols-2 gap-[20px]"
+          onMouseLeave={() => setActiveCardId(defaultActiveId)}
+        >
           {data.items.map((item) => {
+            const isActive = activeCardId === item.id;
             return (
               <div
                 key={item.id}
-                className="group relative p-[1px] rounded-2xl cursor-pointer transition-all duration-300 ease-out bg-gradient-to-r from-[#305CD8] to-[#903DD1] hover:bg-none hover:bg-[#305CD8] hover:shadow-[0_14px_36px_rgba(48,92,216,0.28)] hover:-translate-y-1 will-change-transform"
+                onMouseEnter={() => setActiveCardId(item.id)}
+                className={`group relative p-[1px] rounded-[12px] min-h-[132px] cursor-pointer transition-all duration-300 ease-out will-change-transform ${
+                  isActive
+                    ? "bg-[#305CD8] shadow-[0_8px_40px_rgba(0,87,255,0.2)]"
+                    : "bg-gradient-to-r from-[#305CD8] to-[#903DD1]"
+                }`}
               >
                 {/* Inner Card Container */}
-                <div className="w-full h-full flex items-center p-6 sm:p-7 rounded-[15px] bg-white text-[#092856] transition-colors duration-300 ease-out group-hover:bg-[#305CD8] group-hover:text-white">
+                <div
+                  className={`w-full h-full flex items-center gap-4 p-[20px] rounded-[11px] transition-colors duration-300 ease-out ${
+                    isActive
+                      ? "bg-[#305CD8] text-white"
+                      : "bg-white text-[#092856]"
+                  }`}
+                >
                   {/* Left Illustrated 3D Icon */}
-                  <div className="flex-shrink-0 w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] rounded-2xl flex items-center justify-center mr-5 sm:mr-6 transition-transform duration-300 ease-out group-hover:scale-105">
+                  <div
+                    className={`flex-shrink-0 w-[64px] h-[64px] lg:w-[75px] lg:h-[75px] flex items-center justify-center transition-transform duration-300 ease-out ${
+                      isActive ? "scale-105" : ""
+                    }`}
+                  >
                     {typeof item.icon === "string" ? (
                       <SafeMediaImage
                         asset={{ secureUrl: item.icon, altText: item.title }}
                         alt={item.title}
-                        width={80}
-                        height={80}
+                        width={75}
+                        height={75}
                         className="object-contain w-full h-full"
                       />
                     ) : (
                       <Image
                         src={item.icon}
                         alt={item.title}
-                        width={80}
-                        height={80}
+                        width={75}
+                        height={75}
                         className="object-contain w-full h-full"
                       />
                     )}
@@ -133,10 +155,18 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
 
                   {/* Right Content */}
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-lg sm:text-xl font-bold font-dm-sans tracking-tight mb-2 text-[#092856] transition-colors duration-300 group-hover:text-white">
+                    <h3
+                      className={`text-[20px] lg:text-[24px] lg:leading-[32px] font-bold font-dm-sans mb-[6px] transition-colors duration-300 ${
+                        isActive ? "text-white" : "text-[#092856]"
+                      }`}
+                    >
                       {item.title}
                     </h3>
-                    <p className="text-sm sm:text-base font-manrope leading-relaxed text-[#556987] transition-colors duration-300 group-hover:text-white/90">
+                    <p
+                      className={`text-[15px] lg:text-[18px] lg:leading-[27px] font-manrope transition-colors duration-300 ${
+                        isActive ? "text-white" : "text-[#495162]"
+                      }`}
+                    >
                       {item.description}
                     </p>
                   </div>

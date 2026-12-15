@@ -64,7 +64,7 @@ export const ProcessStepCard: React.FC<ProcessStepCardProps> = ({
       </div>
 
       {/* 3. Card Content */}
-      <div className="relative z-10 pt-[24px] px-[20px] pb-[16px] flex flex-col h-full pointer-events-auto">
+      <div className="relative z-10 pt-[24px] px-[16px] pb-[16px] flex flex-col h-full pointer-events-auto">
         {/* Title Container: Frame 1686558288 (Auto height to tightly wrap title text) */}
         <div
           className="w-full min-h-[54px] rounded-[8px] flex flex-row items-center justify-start py-[8px] px-[10px] mb-[12px]"
@@ -81,7 +81,7 @@ export const ProcessStepCard: React.FC<ProcessStepCardProps> = ({
         </div>
 
         {/* Description */}
-        <p className="font-manrope font-normal text-[14px] leading-[22px] text-[#556987] px-1">
+        <p className="font-manrope font-normal text-[16px] leading-[24px] text-[#556987]">
           {step.description}
         </p>
       </div>

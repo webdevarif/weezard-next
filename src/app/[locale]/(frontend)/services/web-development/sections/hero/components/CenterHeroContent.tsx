@@ -30,7 +30,7 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
   const resolvedCenterImage = centerImage ?? laptopWebp;
 
   return (
-    <div className="relative z-30 flex flex-col items-center text-center max-w-[390px] sm:max-w-[680px] lg:max-w-[720px] mx-auto pt-[215px] sm:pt-10 pb-[235px] sm:pb-8 px-2 sm:px-4">
+    <div className="relative z-30 flex flex-col items-center text-center max-w-[390px] sm:max-w-[680px] lg:max-w-[920px] mx-auto pt-[215px] sm:pt-10 pb-[235px] sm:pb-8 px-2 sm:px-4">
       {/* 1. Dynamic Star Rating display (Figma Y=235px) */}
       <div className="inline-flex items-center gap-1.5 mb-2.5 sm:mb-5">
         <div className="flex items-center gap-0.5 text-[#FF9900]">
@@ -46,12 +46,12 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
       </div>
 
       {/* 2. Dynamic Headline matching Figma structure (Figma Y=262px) */}
-      <h1 className="font-dm-sans text-[42px] sm:text-5xl lg:text-[72px] font-bold text-[#092856] tracking-[-0.02em] leading-[1.14] lg:leading-[85px] mb-3 sm:mb-5">
+      <h1 className="font-dm-sans text-[42px] sm:text-5xl lg:text-[60px] xl:text-[72px] font-bold text-[#092856] tracking-[-0.02em] leading-[1.14] lg:leading-[1.15] xl:leading-[84px] mb-3 sm:mb-5">
         <span className="text-[#305CD8] block sm:inline">{title.primary}</span>
         {title.accent || title.highlight ? (
           <>
-            <span className="inline-flex items-center align-middle mx-1 translate-y-[-2px] sm:translate-y-[-4px] lg:translate-y-[-6px]">
-              <span className="relative w-[56.35px] h-[36.97px] sm:w-[84px] sm:h-[55px] lg:w-[105.42px] lg:h-[69.17px] inline-block -rotate-[15deg]">
+            <span className="inline-flex items-center align-middle mx-2 sm:mx-3 translate-y-[-2px] sm:translate-y-[-4px] lg:translate-y-[-6px]">
+              <span className="relative w-[56.35px] h-[36.97px] sm:w-[84px] sm:h-[55px] lg:w-[96px] lg:h-[63px] xl:w-[105.42px] xl:h-[69.17px] inline-block -rotate-[15deg]">
                 {typeof resolvedCenterImage === "string" ? (
                   <SafeMediaImage
                     asset={{
@@ -84,7 +84,7 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
       </h1>
 
       {/* 3. Dynamic Subtitle / Description (Figma Y=384px) */}
-      <p className="font-manrope text-[15px] sm:text-base lg:text-[17px] text-[#495162] max-w-[390px] sm:max-w-[560px] leading-[26px] sm:leading-[27px] mb-5 sm:mb-8 font-normal">
+      <p className="font-manrope text-[15px] sm:text-base lg:text-[24px] text-[#495162] max-w-[390px] sm:max-w-[640px] lg:max-w-[880px] leading-[26px] lg:leading-[36px] mb-6 sm:mb-9 font-normal">
         {description}
       </p>
 
@@ -92,10 +92,10 @@ export const CenterHeroContent: React.FC<CenterHeroContentProps> = ({
       <div className="w-full flex justify-center">
         <Link
           href={cta.href}
-          className="group relative inline-flex items-center justify-center gap-2 w-full max-w-[390px] sm:w-auto h-[48px] px-6 sm:px-8 py-3 rounded-full bg-[#305CD8] hover:bg-[#2049b8] text-white font-manrope font-semibold text-sm sm:text-base shadow-[0px_9px_45px_rgba(0,95,200,0.17)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+          className="group relative inline-flex items-center justify-center gap-2 w-full max-w-[390px] sm:w-auto h-[48px] lg:h-[54px] px-6 sm:px-8 py-3 rounded-full bg-[#305CD8] hover:bg-[#2049b8] text-white font-manrope font-semibold text-sm sm:text-base lg:text-[18px] shadow-[0px_9px_45px_rgba(0,95,200,0.17)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
         >
           <span>{cta.label}</span>
-          <ArrowUpRight className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="w-4 h-4 lg:w-5 lg:h-5 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
     </div>

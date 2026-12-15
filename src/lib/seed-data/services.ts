@@ -449,6 +449,7 @@ const WEB_DEVELOPMENT_SECTIONS: Record<string, unknown> = {
   },
   stepProcess: {
     title: "Our Development Process",
+    cta: { label: "Kickstart Your Project", href: "/contact-us" },
     steps: [
       { step: 1, title: "Discovery & Planning", description: "We understand your business goals and map out the website structure." },
       { step: 2, title: "Architecture & Tech Setup", description: "We build a strong foundation using the right technology suited to your project." },
@@ -458,6 +459,7 @@ const WEB_DEVELOPMENT_SECTIONS: Record<string, unknown> = {
     ],
   },
   pricing: {
+    badge: "Web Development Pricing",
     title: "Explore Our Transparent and Affordable Pricing Tailored to Your Need",
     subtitle:
       "It's universally understood that better service requires more effort, which often translates to higher costs. However, we are targeting our services for small businesses, startups, new ventures and SMEs, and we understand their budget and needs. That's why we offer IT service in packages only, no random solutions or hidden fees. Whether you're just starting out or scaling up, our pricing is built to give you a collective, and data driven result within your budget. With packages starting from just $99, you can access expert design, development, and marketing support tailored to your growth stage. Choose a plan that aligns with your goals, and let our team handle the rest.",
