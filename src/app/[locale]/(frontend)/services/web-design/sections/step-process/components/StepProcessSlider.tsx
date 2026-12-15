@@ -10,6 +10,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
+import type { StaticImageData } from "next/image";
 import { StepItemData } from "../types";
 import StepTimelineNode from "./StepTimelineNode";
 import StepCardItem from "./StepCardItem";
@@ -68,7 +69,15 @@ const STEPS: StepItemData[] = [
   },
 ];
 
-export const StepProcessSlider: React.FC = () => {
+export interface StepProcessSliderProps {
+  steps?: StepItemData[];
+  hoverBg?: StaticImageData | string;
+}
+
+export const StepProcessSlider: React.FC<StepProcessSliderProps> = ({
+  steps = STEPS,
+  hoverBg,
+}) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -177,8 +186,8 @@ export const StepProcessSlider: React.FC = () => {
         className={`flex items-start gap-5 sm:gap-6 overflow-x-auto overflow-y-hidden pb-6 pt-2 cursor-grab active:cursor-grabbing select-none scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`}
         style={{ scrollBehavior: isDragging ? "auto" : "smooth" }}
       >
-        {STEPS.map((step, index) => {
-          const isLast = index === STEPS.length - 1;
+        {steps.map((step, index) => {
+          const isLast = index === steps.length - 1;
           return (
             <div key={step.stepNumber} className="flex flex-col flex-shrink-0">
               {/* Step Circle & Connector Arrow */}
@@ -188,7 +197,7 @@ export const StepProcessSlider: React.FC = () => {
               />
 
               {/* Step Process Card (White by default, holographic texture on hover) */}
-              <StepCardItem step={step} />
+              <StepCardItem step={step} hoverBg={hoverBg} />
             </div>
           );
         })}

@@ -35,16 +35,16 @@ export const CaseStudyDetails: React.FC<CaseStudyDetailsProps> = ({
 
   return (
     <div
-      className="flex-1 w-full lg:max-w-[744px] bg-gradient-to-br from-[#F6F9FF] to-[#FFFFFF] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-between transition-all duration-300"
+      className="flex-1 w-full lg:max-w-[744px] lg:h-[640px] bg-gradient-to-br from-[#F6F9FF] to-[#FFFFFF] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-between transition-all duration-300"
       style={{ border: "1.5px solid #CAD6F4" }}
     >
       <div>
         {/* Header: Title and Date */}
         <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]/70">
-          <h3 className="text-[#092856] font-dm-sans font-bold text-2xl sm:text-3xl tracking-tight">
+          <h3 className="min-w-0 flex-1 max-w-[380px] sm:max-w-[440px] truncate text-[#092856] font-dm-sans font-bold text-2xl sm:text-3xl tracking-tight">
             {caseStudy.badgeTitle}
           </h3>
-          <div className="flex items-center gap-2 text-[#495162] font-dm-sans text-sm sm:text-base font-normal">
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[#495162] font-dm-sans text-sm sm:text-base font-normal">
             <CalendarIcon className="w-5 h-5 text-[#495162] flex-shrink-0" />
             <span>{caseStudy.date}</span>
           </div>
@@ -57,7 +57,7 @@ export const CaseStudyDetails: React.FC<CaseStudyDetailsProps> = ({
             <h4 className="text-[#092856] font-dm-sans font-bold text-base sm:text-lg mb-1.5">
               {caseStudy.problem.title}
             </h4>
-            <p className="text-[#495162] font-dm-sans text-sm sm:text-[15px] leading-relaxed">
+            <p className="text-[#495162] font-dm-sans text-sm sm:text-[15px] leading-relaxed line-clamp-3 min-h-[73px]">
               {caseStudy.problem.description}
             </p>
           </div>
@@ -67,7 +67,7 @@ export const CaseStudyDetails: React.FC<CaseStudyDetailsProps> = ({
             <h4 className="text-[#092856] font-dm-sans font-bold text-base sm:text-lg mb-1.5">
               {caseStudy.solution.title}
             </h4>
-            <p className="text-[#495162] font-dm-sans text-sm sm:text-[15px] leading-relaxed">
+            <p className="text-[#495162] font-dm-sans text-sm sm:text-[15px] leading-relaxed line-clamp-3 min-h-[73px]">
               {caseStudy.solution.description}
             </p>
           </div>
@@ -77,7 +77,7 @@ export const CaseStudyDetails: React.FC<CaseStudyDetailsProps> = ({
             <h4 className="text-white font-dm-sans font-bold text-base sm:text-lg mb-1.5">
               {caseStudy.result.title}
             </h4>
-            <p className="text-white/95 font-dm-sans text-sm sm:text-[15px] leading-relaxed font-medium">
+            <p className="text-white/95 font-dm-sans text-sm sm:text-[15px] leading-relaxed font-medium line-clamp-3 min-h-[73px]">
               {caseStudy.result.description}
             </p>
           </div>

@@ -22,10 +22,10 @@ export interface BlogArticle {
   title: string;
   category: string;
   date: string;
-  comments: string;
+  comments?: string;
   readTime: string;
   excerpt?: string;
-  image: StaticImageData;
+  image: StaticImageData | string | null;
 }
 
 export const featuredBlog: BlogArticle = {

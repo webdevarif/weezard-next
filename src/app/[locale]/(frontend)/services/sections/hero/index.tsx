@@ -18,39 +18,67 @@ import { staggerContainer } from "@/lib/animations/framer";
 import { HeroContent } from "./components/HeroContent";
 import { HeroGraphic } from "./components/HeroGraphic";
 
-export const HeroSection: React.FC = () => {
+export interface ServicesHeroSectionProps {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  heroImage?: { src: string; alt?: string };
+  floatingIcons?: { src: string; alt?: string }[];
+}
+
+export const HeroSection: React.FC<ServicesHeroSectionProps> = ({
+  badge,
+  title,
+  subtitle,
+  heroImage,
+  floatingIcons,
+}) => {
   return (
     <motion.section
-      className="relative z-0 overflow-hidden pt-[40px] pb-[50px] sm:pt-[65px] sm:pb-[75px] lg:pt-[90px] lg:pb-[110px] bg-[linear-gradient(180deg,_#FFFFFF_0%,_#F6F8FA_100%)]"
+      className="relative z-0 overflow-hidden pt-[40px] pb-[50px] sm:pt-[65px] sm:pb-[75px] lg:pt-[79px] lg:pb-0 lg:min-h-[800px] lg:flex lg:items-end bg-[linear-gradient(180deg,_#FFFFFF_0%,_#F5F7FA_100%)]"
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
     >
-      {/* Top ambient background horizontal bar glow */}
-      <div className="absolute w-[90vw] md:w-[80vw] h-[25px] sm:h-[35px] -top-2 start-1/2 -translate-x-1/2 rounded-[50%] bg-[linear-gradient(272.91deg,#C7B0FE_17.7%,#305CD8_88.86%)] blur-[35px] sm:blur-[55px] -z-[1] pointer-events-none" />
+      {/* Mobile top ambient background horizontal bar glow */}
+      <div className="lg:hidden absolute w-[90vw] md:w-[80vw] h-[25px] sm:h-[35px] -top-2 start-1/2 -translate-x-1/2 rounded-[50%] bg-[linear-gradient(272.91deg,#C7B0FE_17.7%,#305CD8_88.86%)] blur-[35px] sm:blur-[55px] -z-[1] pointer-events-none" />
 
-      {/* Top-left ambient soft glow matching Figma paint1/paint2 */}
-      <div 
-        className="absolute -top-[100px] sm:-top-[120px] -left-[80px] sm:-left-[100px] w-[320px] sm:w-[450px] lg:w-[520px] h-[320px] sm:h-[450px] lg:h-[520px] rounded-full bg-gradient-to-br from-[#9578FE]/20 via-[#78BDF6]/15 to-transparent blur-[60px] sm:blur-[85px] pointer-events-none -z-[1]"
-        aria-hidden="true"
-      />
-
-      {/* Angled backdrop card on the right matching Figma: x=1260 y=307 w=1078 h=899 rx=141 deg=21.13 */}
+      {/* Full-bleed Figma 68297:36793 gradient washes (top-left violet/sky, top-right blue, bottom-left soft tint) */}
       <div
-        className="hidden lg:block absolute -right-[120px] xl:-right-[60px] top-[140px] xl:top-[160px] w-[780px] xl:w-[940px] h-[640px] xl:h-[780px] rounded-[120px] xl:rounded-[141px] rotate-[21.13deg] bg-gradient-to-br from-[#305CD8] to-[#903DD1] opacity-[0.09] pointer-events-none -z-[1]"
+        className="hidden lg:block absolute inset-0 bg-[linear-gradient(315deg,_rgba(149,120,254,0)_45%,_rgba(149,120,254,0.20)_74%,_rgba(120,189,246,0.42)_100%)] pointer-events-none -z-[2]"
+        aria-hidden="true"
+      />
+      <div
+        className="hidden lg:block absolute inset-0 bg-[linear-gradient(45deg,_rgba(0,104,255,0)_62%,_rgba(0,104,255,0.22)_100%)] pointer-events-none -z-[2]"
+        aria-hidden="true"
+      />
+      <div
+        className="hidden lg:block absolute inset-0 bg-[linear-gradient(200deg,_rgba(0,104,255,0)_55%,_rgba(0,104,255,0.06)_100%)] pointer-events-none -z-[2]"
         aria-hidden="true"
       />
 
-      <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] xl:grid-cols-[1fr_1.15fr] gap-y-[32px] sm:gap-y-[40px] gap-x-[30px] lg:gap-x-[40px] xl:gap-x-[60px] items-center">
-          {/* Left Column: Heading, Subtitle, Button */}
-          <div className="w-full">
-            <HeroContent />
+      {/* Mobile soft top-left glow */}
+      <div
+        className="lg:hidden absolute -top-[100px] -left-[80px] w-[320px] sm:w-[450px] h-[320px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#9578FE]/20 via-[#78BDF6]/15 to-transparent blur-[60px] sm:blur-[85px] pointer-events-none -z-[1]"
+        aria-hidden="true"
+      />
+
+      {/* Angled backdrop card on the right matching Figma 68297:36796 (behind man's shoulder/neck) */}
+      <div
+        className="hidden lg:block absolute left-[55%] top-[445px] w-[1330px] h-[1227px] rounded-[141px] rotate-[21.13deg] bg-[linear-gradient(135deg,_#305CD8_0%,_#903DD1_100%)] opacity-[0.07] pointer-events-none -z-[1]"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 min-[1360px]:px-0">
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-y-[32px] sm:gap-y-[40px] lg:gap-x-[36px]">
+          {/* Left Column: Heading, Subtitle, Button (expanded width for crisp 2-line title) */}
+          <div className="w-full lg:w-[560px] min-[1220px]:w-[650px] shrink-0 lg:self-center lg:pb-[73px]">
+            <HeroContent badge={badge} title={title} subtitle={subtitle} />
           </div>
 
-          {/* Right Column: Hero Graphic */}
-          <div className="w-full">
-            <HeroGraphic />
+          {/* Right Column: Hero Graphic (649px wide, flush to bottom of 800px hero matching Figma 68297:36896) */}
+          <div className="w-full lg:w-[520px] min-[1220px]:w-[649px] shrink-0 lg:self-end">
+            <HeroGraphic heroImage={heroImage} floatingIcons={floatingIcons} />
           </div>
         </div>
       </div>

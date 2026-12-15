@@ -51,7 +51,7 @@ export function PageContent() {
   return (
     <>
     
-    <Faq data={data.faqs} />
+    <Faq data={data.faqs} className="pb-0 lg:pb-[100px]" />
     </>
   );
 }
